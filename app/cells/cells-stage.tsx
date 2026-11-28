@@ -54,6 +54,9 @@ export function CellsStage({ tuneByDefault = true }: { tuneByDefault?: boolean }
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
+    // A page may choose its own formation sequence: <main data-formations="field,logo,logo-solid">.
+    const seqAttr = document.querySelector<HTMLElement>('[data-formations]')?.dataset.formations;
+    scene.setSequence(seqAttr ? seqAttr.split(',').map((s) => s.trim()) : null);
     const morphs = chapters.map((c) => {
       const m = (c.dataset.morph ?? '').split(',').map(Number);
       return m.length === 2 && m.every(Number.isFinite) ? (m as [number, number]) : undefined;
@@ -65,7 +68,9 @@ export function CellsStage({ tuneByDefault = true }: { tuneByDefault?: boolean }
     let sizedW = 0;
     let sizedH = 0;
     const paid = document.getElementById('cells-h-paid');
-    const logoChapter = chapters.findIndex((c) => c.dataset.chapter === 'horizon');
+    // The chapter that finishes forming the logo: marked data-logo, else the horizon chapter.
+    const marked = chapters.findIndex((c) => c.hasAttribute('data-logo'));
+    const logoChapter = marked >= 0 ? marked : chapters.findIndex((c) => c.dataset.chapter === 'horizon');
     let paidCentreY = Number.NaN;
     let afterTop = 0;
     const measure = () => {

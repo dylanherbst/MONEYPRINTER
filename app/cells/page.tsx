@@ -31,15 +31,15 @@ export default function CellsPage() {
 
       <SiteHeader current="/" />
 
-      <main>
-        <section className="cells-ch cells-ch-hero" data-chapter="field" aria-labelledby="cells-h1">
+      <main data-formations="field,logo,logo-solid">
+        <section className="cells-ch cells-ch-hero" data-chapter="field" data-logo="" aria-labelledby="cells-h1">
           <div className="cells-copy">
             <p className="cells-kicker"><span className="cells-dot" aria-hidden="true" />{site.name}: {site.descriptor}</p>
             <h1 id="cells-h1">Build your Agentic workforce or get left behind.</h1>
             <p className="cells-lede">A team of AI agents that answer enquiries, quote, chase payments and find where your business is losing money. Built for sole traders and small businesses.</p>
             <div className="cells-actions">
               <a className="cells-btn" href={SIGNUP}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>
-              <a className="cells-link" href="#how">See how it works</a>
+              <a className="cells-link" href="/how-it-works">See how it works</a>
             </div>
           </div>
           <div className="cells-points" aria-labelledby="cells-points-h">
@@ -65,30 +65,6 @@ export default function CellsPage() {
           </div>
           <a className="cells-link" href="/ecosystem">See the full ecosystem</a>
         </section>
-        <section className="cells-ch cells-ch-low" data-chapter="vortex" id="how" aria-label="Understand">
-          <div className="cells-stat">
-            <p className="cells-label">Step 1 of 3 · Understand</p>
-            <p className="cells-big">1</p>
-            <p>business profile: answer three quick questions and confirm your services and prices.</p>
-          </div>
-        </section>
-
-        <section className="cells-ch cells-ch-mid" data-chapter="helix" aria-label="Activate">
-          <div className="cells-stat">
-            <p className="cells-label">Step 2 of 3 · Activate</p>
-            <p className="cells-big">7</p>
-            <p>AI agents, one team: Sales, Job Manager, Business Optimisation, Integrations, Receptionist and Socials &amp; Marketing.</p>
-          </div>
-        </section>
-
-        <section className="cells-ch cells-ch-top" data-chapter="horizon" aria-label="Grow">
-          <div className="cells-stat">
-            <p className="cells-label">Step 3 of 3 · Grow</p>
-            <p className="cells-big">1</p>
-            <p>place to run it all: enquiries, quotes, payments and weekly fixes, with every action waiting for your OK.</p>
-          </div>
-        </section>
-
         <section className="cells-ch cells-ch-split" data-chapter="ring" aria-labelledby="cells-h-paid">
           <div className="cells-copy">
             <p className="cells-label">From enquiry to paid</p>

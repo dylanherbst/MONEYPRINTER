@@ -202,7 +202,15 @@ export class CellsScene {
     this.scene.add(this.solid);
   }
 
-  get formationCount(): number { return formations.length; }
+  /** Indices into `formations` this page morphs through, in order (default: all of them). */
+  private seq: number[] = formations.map((_, i) => i);
+  /** A page can name its own sequence of formation ids, e.g. ['field', 'logo', 'logo-solid']. */
+  setSequence(ids: string[] | null): void {
+    const picked = (ids ?? []).map((id) => formations.findIndex((f) => f.id === id)).filter((i) => i >= 0);
+    this.seq = picked.length >= 2 ? picked : formations.map((_, i) => i);
+    this.segment = -1;
+  }
+  get formationCount(): number { return this.seq.length; }
 
   /** Rebuilds the cloud when the number of cells changes; colours and sizes are just uniforms. */
   apply(s: CellSettings, darkBackground: boolean): void {
@@ -269,17 +277,17 @@ export class CellsScene {
    */
   render(progress: number, time: number, ending?: { fuse: number; brand: number }): void {
     if (!this.points) return;
-    const last = formations.length - 1;
+    const last = this.seq.length - 1;
     const p = Math.min(last, Math.max(0, progress));
     const seg = Math.min(last - 1, Math.floor(p));
     if (seg !== this.segment) {
       this.segment = seg;
       const g = this.points.geometry;
-      (g.getAttribute('position') as THREE.BufferAttribute).copyArray(this.shapes[seg]).needsUpdate = true;
-      (g.getAttribute('aTarget') as THREE.BufferAttribute).copyArray(this.shapes[seg + 1]).needsUpdate = true;
+      (g.getAttribute('position') as THREE.BufferAttribute).copyArray(this.shapes[this.seq[seg]]).needsUpdate = true;
+      (g.getAttribute('aTarget') as THREE.BufferAttribute).copyArray(this.shapes[this.seq[seg + 1]]).needsUpdate = true;
     }
     const u = this.material.uniforms;
-    const a = formations[seg]; const b = formations[seg + 1];
+    const a = formations[this.seq[seg]]; const b = formations[this.seq[seg + 1]];
     u.uMix.value = p - seg;
     this.waveMaterial.uniforms.uTime.value = time;
     this.waveMaterial.uniforms.uProg.value = p;
