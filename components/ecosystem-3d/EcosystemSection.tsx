@@ -15,7 +15,7 @@ const PremiumLayeredEcosystem = dynamic(() => import('./PremiumLayeredEcosystem'
 
 // Homepage: tiles only, no layer names beside the stack. Layers a little closer and seen more from above, so the
 // camera zooms in further and the printed labels are easier to read.
-const BARE_LOOK = { sideLabels: false, maxGap: 3.3, elevation: 40, azimuth: -22 }
+const BARE_LOOK = { sideLabels: false, maxGap: 3.3, elevation: 40, azimuth: -22, fitWidth: 0.85 }
 
 export function EcosystemSection({ dark = false }: { dark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)

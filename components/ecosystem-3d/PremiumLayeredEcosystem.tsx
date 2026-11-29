@@ -37,6 +37,8 @@ export interface EcosystemLook {
   sideLabels: boolean
   /** Play the launch sequence (front-on → tilt → staggered separation) when first on screen. */
   intro: boolean
+  /** If set, size the stack to fill this share of the canvas width (e.g. 0.85); the host sets the canvas height. */
+  fitWidth?: number
 }
 
 export const DEFAULT_LOOK: EcosystemLook = {
@@ -601,7 +603,7 @@ function Rig({ anim, look, reduced, motionOn }: { anim: React.MutableRefObject<A
     const projW = SLAB.w * Math.cos(az0(azim)) + SLAB.d * Math.abs(Math.sin(az0(azim))) + (look.sideLabels && size.width > 760 ? 4.2 : 0.4)
     const distV = (projH * 0.585) / Math.tan(vFov / 2)
     const distH = (projW * 0.52) / Math.tan(hFov / 2)
-    const dist = Math.max(distV, distH)
+    const dist = look.fitWidth ? 1.062 * ((projW - 0.4) / (2 * look.fitWidth)) / Math.tan(hFov / 2) /* 1.062: perspective makes the near corners spread wider */ : Math.max(distV, distH)
     const az = THREE.MathUtils.degToRad(azim)
     const cam = camera as THREE.PerspectiveCamera
     if (cam.fov !== look.fov) { cam.fov = look.fov; cam.updateProjectionMatrix() }

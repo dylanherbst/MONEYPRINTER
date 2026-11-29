@@ -54,12 +54,12 @@ export const LAYERS: EcoLayer[] = [
     id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Six specialist agents',
     tiles: [
       // Six agents in three rows of two (wide tiles, so the names print large).
-      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.5, z: -0.7692, w: 0.47, d: 1, availability: 'available', blurb: 'Replies to enquiries with drafts you approve.' },
-      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: 0.5, z: -0.7692, w: 0.47, d: 1, availability: 'available', blurb: 'Turns enquiries into quotes and jobs.' },
-      { id: 'optimisation', label: 'Business Optimisation', icon: 'chart', x: -0.5, z: 0.1538, w: 0.47, d: 1, availability: 'available', blurb: 'Finds what to fix first, from your own records.' },
-      { id: 'integrations', label: 'Integrations', icon: 'plug', x: 0.5, z: 0.1538, w: 0.47, d: 1, availability: 'available', blurb: 'Keeps your tools in step.' },
-      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.5, z: 1.0769, w: 0.47, d: 1, availability: 'available', blurb: 'Answers and books calls.' },
-      { id: 'socials', label: 'Socials & Marketing', icon: 'megaphone', x: 0.5, z: 1.0769, w: 0.47, d: 1, availability: 'available', blurb: 'Plans and drafts posts for you to approve.' },
+      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.5, z: -0.6538, w: 0.47, d: 1, availability: 'available', blurb: 'Replies to enquiries with drafts you approve.' },
+      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: 0.5, z: -0.6538, w: 0.47, d: 1, availability: 'available', blurb: 'Turns enquiries into quotes and jobs.' },
+      { id: 'optimisation', label: 'Business Optimisation', icon: 'chart', x: -0.5, z: 0.2692, w: 0.47, d: 1, availability: 'available', blurb: 'Finds what to fix first, from your own records.' },
+      { id: 'integrations', label: 'Integrations', icon: 'plug', x: 0.5, z: 0.2692, w: 0.47, d: 1, availability: 'available', blurb: 'Keeps your tools in step.' },
+      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.5, z: 1.1923, w: 0.47, d: 1, availability: 'available', blurb: 'Answers and books calls.' },
+      { id: 'socials', label: 'Socials & Marketing', icon: 'megaphone', x: 0.5, z: 1.1923, w: 0.47, d: 1, availability: 'available', blurb: 'Plans and drafts posts for you to approve.' },
     ],
   },
   {
