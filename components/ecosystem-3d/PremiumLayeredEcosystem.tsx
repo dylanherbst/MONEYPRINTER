@@ -69,6 +69,9 @@ export interface PremiumLayeredEcosystemProps {
    * leaves the screen. Off with reduced motion (the stack stays open).
    */
   scrollLinked?: boolean
+  /** Tiles only: no toolbar, frame, background, side labels or captions. The text panel stays available to keyboard
+   *  and screen-reader users and appears when it receives focus. */
+  bare?: boolean
   className?: string
   style?: CSSProperties
 }
@@ -871,7 +874,7 @@ function ExpandedProjector({ group, project }: { group: React.MutableRefObject<T
 }
 
 /* ------------------------------------------------------------------ the component */
-export function PremiumLayeredEcosystem({ look: lookIn, studio: studioIn = false, onStudioChange, reducedMotion, introKey = 0, scrollLinked = false, className = '', style }: PremiumLayeredEcosystemProps) {
+export function PremiumLayeredEcosystem({ look: lookIn, studio: studioIn = false, onStudioChange, reducedMotion, introKey = 0, scrollLinked = false, bare = false, className = '', style }: PremiumLayeredEcosystemProps) {
   const look = useMemo(() => ({ ...DEFAULT_LOOK, ...lookIn }), [lookIn])
   const uid = useId().replace(/[^a-z0-9]/gi, '')
   const wrap = useRef<HTMLDivElement>(null)
@@ -1069,8 +1072,8 @@ export function PremiumLayeredEcosystem({ look: lookIn, studio: studioIn = false
   const focusRelated = focused ? [...related(focused)].filter((id) => id !== focused).map((id) => ALL_TILES.find((t) => t.id === id)!) : []
 
   return (
-    <section ref={wrap} className={`eco ${studio ? 'eco-studio' : ''} ${narrow ? 'eco-narrow' : ''} ${className}`} style={style} aria-labelledby={`${uid}-h`}>
-      <div className="eco-toolbar" role="toolbar" aria-label="Ecosystem view">
+    <section ref={wrap} className={`eco ${studio ? 'eco-studio' : ''} ${narrow ? 'eco-narrow' : ''} ${bare ? 'eco-bare' : ''} ${className}`} style={style} aria-labelledby={`${uid}-h`}>
+      {!bare && <div className="eco-toolbar" role="toolbar" aria-label="Ecosystem view">
         <div className="eco-group">
           <button type="button" className="eco-btn" aria-pressed={separation > 0.5} onClick={() => { manualHold.current = true; setSeparation(1); setSep(1) }}>Exploded view</button>
           <button type="button" className="eco-btn" aria-pressed={separation <= 0.5} onClick={() => { manualHold.current = true; setSeparation(0); setSep(0) }}>Assemble</button>
@@ -1086,7 +1089,7 @@ export function PremiumLayeredEcosystem({ look: lookIn, studio: studioIn = false
           <button type="button" className="eco-btn" aria-pressed={studio} onClick={() => { const next = !studio; setStudio(next); onStudioChange?.(next) }}>Studio lighting</button>
           <button type="button" className="eco-btn" aria-pressed={paused} onClick={() => setPaused((p) => !p)} disabled={reduced}>{paused ? 'Play motion' : 'Pause motion'}</button>
         </div>
-      </div>
+      </div>}
 
       <div className="eco-body">
         <div className={`eco-stage ${focused || expanded !== null ? 'is-focus' : ''}`}>
@@ -1245,7 +1248,7 @@ export function PremiumLayeredEcosystem({ look: lookIn, studio: studioIn = false
           <p className="eco-fine">Illustrative architecture and connections. No live account data or real activity is shown. Customer-facing actions stay subject to your approval controls.</p>
         </aside>
       </div>
-      <p className="eco-foot">Select a layer again to restore the full stack.</p>
+      {!bare && <p className="eco-foot">Select a layer again to restore the full stack.</p>}
     </section>
   )
 }

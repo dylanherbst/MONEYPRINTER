@@ -482,5 +482,4 @@
 
 /* Home: slot for the layered 3D ecosystem (components/ecosystem-3d). No filter, opacity or overflow clipping here:
    the component's own glass blur and tile cards need them left alone. */
-.cells-eco3d { width: 100%; max-width: 1240px; text-align: left; --eco-slot-h: 1560px; }
-@media (min-width: 1024px) { .cells-eco3d { --eco-slot-h: 972px; } }
+.cells-eco3d { width: 100%; max-width: 1240px; text-align: left; --eco-slot-h: 780px; }

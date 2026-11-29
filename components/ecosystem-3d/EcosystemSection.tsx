@@ -13,6 +13,9 @@ const PremiumLayeredEcosystem = dynamic(() => import('./PremiumLayeredEcosystem'
   loading: () => <div style={SLOT} aria-hidden="true" />,
 })
 
+// Homepage: tiles only, no layer names beside the stack.
+const BARE_LOOK = { sideLabels: false }
+
 export function EcosystemSection({ dark = false }: { dark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
@@ -29,7 +32,7 @@ export function EcosystemSection({ dark = false }: { dark?: boolean }) {
 
   return (
     <div ref={ref}>
-      {near ? <PremiumLayeredEcosystem studio={dark} scrollLinked /> : <div style={SLOT} aria-hidden="true" />}
+      {near ? <PremiumLayeredEcosystem studio={dark} scrollLinked bare look={BARE_LOOK} /> : <div style={SLOT} aria-hidden="true" />}
     </div>
   )
 }
