@@ -42,12 +42,16 @@ export const STEPS = [
   { title: 'You approve', body: 'Nothing is sent, booked or charged without your OK.' },
 ];
 
-/** Plans and the founding offer (prices in AUD). */
-export const PLANS = [
-  { title: 'Starter', price: 'A$79/month', founding: 'A$49', body: 'Sales, Job Manager and Business Optimisation.' },
-  { title: 'Growth', price: 'A$149/month', founding: 'A$99', body: 'Everything in Starter, plus Integrations. Receptionist included when it launches.' },
+/** Plans (prices in AUD per month). Shown on the sign-up page and on How it works. */
+export const PLANS: { title: string; price: string; body: string; includes: string[]; popular?: boolean }[] = [
+  { title: 'Starter', price: 'A$249', body: 'Answer every enquiry, quote fast and get paid.',
+    includes: ['Sales', 'Job Manager', 'Business Optimisation'] },
+  { title: 'Growth', price: 'A$299', popular: true, body: 'Connect your tools and keep your socials busy.',
+    includes: ['Everything in Starter', 'Integrations', 'Socials & Marketing'] },
+  { title: 'Pro', price: 'A$349', body: 'Your full Agentic AI team, phones included.',
+    includes: ['Everything in Growth', 'Receptionist', 'All six agents kept in sync by the Growth Manager'] },
 ];
-export const OFFER_NOTE = 'Founding price locked for 12 months for the first 25 businesses. 14-day free trial, a reminder before your first charge, cancel in two taps. Prices in AUD.';
+export const OFFER_NOTE = 'Prices are per month in AUD. Founders list members get our founders discount for their whole first year. 14-day free trial, a reminder before your first charge, cancel in two taps.';
 
 export const FAQS = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },

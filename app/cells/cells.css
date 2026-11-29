@@ -483,3 +483,30 @@
 /* Home: slot for the layered 3D ecosystem (components/ecosystem-3d). No filter, opacity or overflow clipping here:
    the component's own glass blur and tile cards need them left alone. */
 .cells-eco3d { width: 100%; max-width: 1240px; text-align: left; --eco-slot-h: 780px; }
+/* Sign-up page: plan cards above the founders list. Same glass card language as .cells-card. */
+.cells-prices { width: min(100%, 66rem); display: grid; gap: 14px; justify-items: center; }
+.cells-price-grid { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 14px; grid-template-columns: 1fr; text-align: left; }
+.cells-price { position: relative; display: grid; align-content: start; gap: 10px; padding: 24px 22px 22px; border-radius: 24px;
+  border: 1px solid var(--cells-line); background: color-mix(in srgb, var(--cells-bg) 82%, #f3efff);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(29, 22, 56, .07); color: var(--cells-ink); }
+.cells-price.is-popular { border: 1.5px solid color-mix(in srgb, var(--cells-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--cells-bg) 74%, #ede4ff); box-shadow: 0 18px 44px rgba(91, 33, 182, .16); }
+.cells-price-tag { position: absolute; top: 0; left: 22px; translate: 0 -50%; padding: 4px 10px; border-radius: 999px; background: var(--cells-accent); color: #fff; font: 600 .78rem var(--cells-font); }
+.cells-price-name { margin: 0; font-family: var(--cells-head); font-size: 1.3rem !important; font-weight: 600; letter-spacing: -0.01em; }
+.cells-price-amount { margin: 0; display: flex; align-items: baseline; gap: 4px; }
+.cells-price-amount b { font-family: var(--cells-head); font-size: 2.5rem; font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
+.cells-price-amount span { color: var(--cells-ink-2); font-size: 1rem; }
+.cells-price-body { margin: 0; color: var(--cells-ink-2); font-size: 1rem; line-height: 1.45; }
+.cells-price-list { list-style: none; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--cells-line); display: grid; gap: 8px; }
+.cells-price-list li { position: relative; padding-left: 26px; font-size: .98rem; line-height: 1.4; }
+.cells-price-list li::before { content: ''; position: absolute; left: 0; top: .2em; width: 17px; height: 17px; border-radius: 50%;
+  background: color-mix(in srgb, var(--cells-accent) 14%, transparent) no-repeat center / 11px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%236d28d9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cells-prices .cells-note { text-align: center; max-width: 40rem; color: var(--cells-ink-2); }
+@media (min-width: 860px) {
+  .cells-price-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+
+/* How it works: plan cards reuse the sign-up tick list. */
+.cells-card .cells-price-list { margin-top: 6px; }
+#pricing .cells-card { align-content: start; }

@@ -5,7 +5,7 @@ import { AGENTS, OFFER_NOTE, PLANS, ROUTES, SIGNUP, STEPS } from '../cells/conte
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
-  description: 'Sales replies, Job Manager quotes and chases payments, Business Optimisation finds lost money. You approve everything. Founding price from A$49/month.',
+  description: 'Sales replies, Job Manager quotes and chases payments, Business Optimisation finds lost money. You approve everything. Plans from A$249/month.',
   alternates: siteUrl() ? { canonical: siteUrl('/how-it-works') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
@@ -58,12 +58,15 @@ export default function HowItWorksPage() {
 
       <section className="cells-sec" data-chapter="" id="pricing" aria-labelledby="cells-h-pricing">
         <p className="cells-label">Pricing</p>
-        <h2 id="cells-h-pricing">Founding price for the first 25 businesses.</h2>
-        <ul className="cells-cards cells-cards-2">
+        <h2 id="cells-h-pricing">Simple monthly plans.</h2>
+        <ul className="cells-cards cells-cards-3">
           {PLANS.map((p) => (
             <li key={p.title} className="cells-card">
-              <b>{p.title}: {p.founding}/month</b>
-              <span>Then {p.price}. {p.body}</span>
+              <b>{p.title}: {p.price}/month</b>
+              <span>{p.body}</span>
+              <ul className="cells-price-list">
+                {p.includes.map((x) => <li key={x}>{x}</li>)}
+              </ul>
             </li>
           ))}
         </ul>
