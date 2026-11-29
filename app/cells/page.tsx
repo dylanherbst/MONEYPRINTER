@@ -3,7 +3,7 @@ import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { fontVars } from '../plant-lab/fonts';
 import { CellsStage } from './cells-stage';
 import { CTA, SIGNUP } from './content';
-import { EcosystemDiagram } from '../ecosystem/ecosystem-diagram';
+import { EcosystemSection } from '@/components/ecosystem-3d/EcosystemSection';
 import { SiteHeader } from './site-header';
 import './cells.css';
 
@@ -54,14 +54,14 @@ export default function CellsPage() {
         </section>
 
 
-        {/* Not a chapter: while it is read the cells are still out of sight, gathering for step 1. Animated map of the AI team (same component as /ecosystem). */}
-        <section className="cells-pain cells-eco" aria-labelledby="cells-h-eco">
+        {/* Not a chapter. The layered 3D ecosystem (components/ecosystem-3d); the circular map stays on /ecosystem. */}
+        <section className="cells-pain cells-eco" id="ecosystem" aria-labelledby="cells-h-eco">
           <div className="cells-copy">
             <p className="cells-label">Your AI team</p>
             <h2 id="cells-h-eco">Seven AI employees. One connected team.</h2>
           </div>
-          <div className="cells-eco-map">
-            <EcosystemDiagram siteName={site.name} />
+          <div className="cells-eco3d">
+            <EcosystemSection />
           </div>
           <a className="cells-link" href="/ecosystem">See the full ecosystem</a>
         </section>

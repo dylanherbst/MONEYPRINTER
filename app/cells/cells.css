@@ -309,9 +309,9 @@
 .cells-ea-done { font-size: 1.1rem; font-weight: 600; color: var(--cells-ink); margin: 6px 0 0; }
 
 /* Ecosystem page: animated, interactive map (app/ecosystem/ecosystem-diagram.tsx). */
-.eco-with { font-size: .9rem !important; color: var(--cells-accent) !important; font-weight: 600; }
-.eco-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.eco-chips li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--cells-line); background: #fff; font-size: .95rem; font-weight: 600; }
+.cells-sec .eco-with { font-size: .9rem !important; color: var(--cells-accent) !important; font-weight: 600; }
+.cells-sec .eco-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cells-sec .eco-chips li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--cells-line); background: #fff; font-size: .95rem; font-weight: 600; }
 
 .eco2 { margin-top: 8px; display: grid; gap: 14px; }
 .eco2-svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -479,3 +479,8 @@
   .eco2[data-layout="tall"] .eco2-node[data-ia-active="true"] .eco2-surface { transform: none; transition: none; }
   .eco2-pause { display: none; }
 }
+
+/* Home: slot for the layered 3D ecosystem (components/ecosystem-3d). No filter, opacity or overflow clipping here:
+   the component's own glass blur and tile cards need them left alone. */
+.cells-eco3d { width: 100%; max-width: 1240px; text-align: left; --eco-slot-h: 1560px; }
+@media (min-width: 1024px) { .cells-eco3d { --eco-slot-h: 972px; } }
