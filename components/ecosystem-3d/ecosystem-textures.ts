@@ -80,15 +80,16 @@ export function tileTexture(label: string, icon: IconName, aspect: number, p: Pa
     g.stroke(new Path2D(ICONS[icon]))
     g.restore()
     const tx = bx + b + pad * 0.75
-    const maxW = W - tx - pad * (availability === 'none' ? 1 : 2.2)
-    let size = Math.min(H * 0.27, 96)
+    const maxW = W - tx - pad * (availability === 'none' ? 1 : 1.4) // the status dot sits on the tile's top corner, not in the text line
+    let size = Math.min(H * 0.31, 110)
     g.font = `600 ${size}px ${DISPLAY}`
     let lines = wrap(g, label, maxW)
-    while (lines.length > 1 && size > H * 0.2) {
+    // Keep the large size when the name fits on two lines; shrink only if it needs more lines or a word is too wide.
+    const tooBig = () => lines.length > 2 || lines.some((ln) => g.measureText(ln).width > maxW)
+    while (tooBig() && size > H * 0.16) {
       size -= 2
       g.font = `600 ${size}px ${DISPLAY}`
       lines = wrap(g, label, maxW)
-      if (lines.length === 1 || g.measureText(label).width <= maxW) break
     }
     g.fillStyle = hero ? '#ffffff' : p.ink
     g.textBaseline = 'middle'

@@ -483,6 +483,8 @@
 /* Home: slot for the layered 3D ecosystem (components/ecosystem-3d). No filter, opacity or overflow clipping here:
    the component's own glass blur and tile cards need them left alone. */
 .cells-eco3d { width: 100%; max-width: 1240px; text-align: left; --eco-slot-h: 780px; }
+/* Taller stage on larger screens so the stack (and its labels) draws bigger. */
+@media (min-width: 900px) { .cells-eco3d { --eco-slot-h: 940px; } .cells-eco3d .eco-bare .eco-body, .cells-eco3d .eco-bare .eco-stage { min-height: 940px; } }
 /* Sign-up page: plan cards above the founders list. Same glass card language as .cells-card. */
 .cells-prices { width: min(100%, 66rem); display: grid; gap: 14px; justify-items: center; }
 .cells-price-grid { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 14px; grid-template-columns: 1fr; text-align: left; }

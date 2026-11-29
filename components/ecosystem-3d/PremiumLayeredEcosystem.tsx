@@ -222,7 +222,7 @@ function Tile({ tile, layerIndex, anim, studio, mats, selected, onSelect, onHove
   onSelect: (id: string) => void; onHover: (id: string | null) => void
 }) {
   const w = tile.w * USABLE_W
-  const d = tile.hero ? 1.28 : TILE_D
+  const d = tile.hero ? 1.28 : (tile.d ?? TILE_D)
   const x = tile.x * (USABLE_W / 2) * (tile.hero ? 0 : 1) + (tile.hero ? 0.35 : 0)
   const z = ROW_Z(tile.z)
   const group = useRef<THREE.Group>(null!)
@@ -433,7 +433,7 @@ function tileWorld(a: Anim, look: EcosystemLook, id: string) {
   const t = ALL_TILES.find((x) => x.id === id)!
   const x = t.hero ? 0.35 : t.x * (USABLE_W / 2)
   const y = layerY(a, t.layer, look.maxGap) + SLAB.h / 2 + TILE_H * 0.5 + (a.tileLift.get(id) ?? 0)
-  const d = t.hero ? 1.28 : TILE_D
+  const d = t.hero ? 1.28 : (t.d ?? TILE_D)
   return new THREE.Vector3(x, y, ROW_Z(t.z) + d / 2 + 0.02)
 }
 
@@ -539,7 +539,7 @@ function TileProjector({ anim, look, project }: { anim: React.MutableRefObject<A
       const t = ALL_TILES.find((x) => x.id === id)
       if (!t) return null
       const w = t.w * USABLE_W
-      const d = t.hero ? 1.28 : TILE_D
+      const d = t.hero ? 1.28 : (t.d ?? TILE_D)
       const cx = t.hero ? 0.35 : t.x * (USABLE_W / 2)
       const cz = ROW_Z(t.z)
       const y = layerY(anim.current, t.layer, look.maxGap) + SLAB.h / 2 + TILE_H + (anim.current.tileLift.get(id) ?? 0)
@@ -854,7 +854,7 @@ function ExpandedProjector({ group, project }: { group: React.MutableRefObject<T
       const t = ALL_TILES.find((x) => x.id === id)
       if (!g || !t) return null
       const w = t.w * USABLE_W
-      const d = t.hero ? 1.28 : TILE_D
+      const d = t.hero ? 1.28 : (t.d ?? TILE_D)
       const cx = t.hero ? 0.35 : t.x * (USABLE_W / 2)
       const cz = ROW_Z(t.z)
       const y = SLAB.h / 2 + TILE_H
