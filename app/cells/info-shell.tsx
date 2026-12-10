@@ -13,6 +13,8 @@ export function InfoShell({ children, closing, current }: { children: ReactNode;
     <div className={`cells cells-plain ${fontVars}`} data-tone="dark">
       {/* Same moving cells and wave background as the home page; each section below is one step of the scroll. */}
       <CellsStage tuneByDefault={false} tone="dark" />
+      {/* Soft breathing gradient behind the page (not on the home page). */}
+      <div className="cells-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
       <SiteHeader solid current={current} end={<ToneToggle initial="dark" />} />
       <main className="cells-info">
         {children}

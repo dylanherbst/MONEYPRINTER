@@ -569,3 +569,24 @@
 .cells[data-tone='dark'] .cells-menu-panel a { color: #f5f1ff; }
 .cells[data-tone='dark'] .cells-menu-panel a:hover, .cells[data-tone='dark'] .cells-menu-panel a[aria-current='page'] { background: rgb(139 92 246 / .2); color: #fff; }
 .cells[data-tone='dark'] input[type='email'], .cells[data-tone='dark'] input[type='text'] { background: rgb(255 255 255 / .06); color: var(--cells-ink); border-color: rgb(245 241 255 / .18); }
+
+/* ---- Breathing gradient behind the inner pages (How it works, Ecosystem, FAQs, About, Policies, Sign up) ----
+   Four large soft blooms drift and swell on slow, different cycles; very faint so text stays easy to read. */
+.cells-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  animation: cells-breathe 11s ease-in-out infinite alternate; }
+.cells-aurora i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.cells-aurora i:nth-child(1) { width: 75vmax; height: 75vmax; left: -22vmax; top: -20vmax;
+  background: radial-gradient(closest-side, var(--aur-1), transparent); animation: cells-drift-a 26s ease-in-out infinite alternate; }
+.cells-aurora i:nth-child(2) { width: 60vmax; height: 60vmax; right: -18vmax; top: -12vmax;
+  background: radial-gradient(closest-side, var(--aur-2), transparent); animation: cells-drift-b 31s ease-in-out infinite alternate; }
+.cells-aurora i:nth-child(3) { width: 70vmax; height: 70vmax; right: -24vmax; bottom: -30vmax;
+  background: radial-gradient(closest-side, var(--aur-3), transparent); animation: cells-drift-c 37s ease-in-out infinite alternate; }
+.cells-aurora i:nth-child(4) { width: 55vmax; height: 55vmax; left: 10vmax; bottom: -26vmax;
+  background: radial-gradient(closest-side, var(--aur-4), transparent); animation: cells-drift-b 29s ease-in-out infinite alternate-reverse; }
+.cells[data-tone='dark'] .cells-aurora { --aur-1: rgb(139 92 246 / .34); --aur-2: rgb(217 70 239 / .22); --aur-3: rgb(59 120 255 / .24); --aur-4: rgb(124 58 237 / .24); }
+.cells[data-tone='light'] .cells-aurora { --aur-1: rgb(167 139 250 / .26); --aur-2: rgb(244 114 182 / .16); --aur-3: rgb(96 165 250 / .17); --aur-4: rgb(196 181 253 / .22); }
+@keyframes cells-breathe { from { opacity: .75; } to { opacity: 1; } }
+@keyframes cells-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(10vmax, 6vmax, 0) scale(1.12); } }
+@keyframes cells-drift-b { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-9vmax, 8vmax, 0) scale(.92); } }
+@keyframes cells-drift-c { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-12vmax, -7vmax, 0) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .cells-aurora, .cells-aurora i { animation: none; } }

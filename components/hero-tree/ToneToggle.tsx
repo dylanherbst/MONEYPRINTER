@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import './tone-toggle.css';
 
 export type Tone = 'dark' | 'light';
 export const TONE_EVENT = 'v2-tone';
