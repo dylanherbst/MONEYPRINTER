@@ -8,7 +8,7 @@ import { SiteHeader } from './site-header';
 import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import './cells.css';
 
-/** The home page body. `tone` picks the V2 hero: the dark night forest or the light morning one with the pink tree. */
+/** The home page body. `tone` picks the V2 hero: the dark night forest or the light morning one with the purple tree. */
 export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 'light'; tuneByDefault: boolean }) {
   return (
     <div className={`cells ${fontVars}`} data-tone="light">

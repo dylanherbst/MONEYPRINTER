@@ -115,7 +115,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
         <div className="v2-glow" />
         <div className="v2-water" />
         {/* The exact supplied tree, shown until WebGL takes over (and kept if it cannot). */}
-        <img ref={img} className="v2-tree-still" src={tone === 'light' ? '/v2/tree-pink.webp' : '/v2/tree.webp'} alt="" width={1083} height={1442} fetchPriority="high" decoding="async" />
+        <img ref={img} className="v2-tree-still" src={tone === 'light' ? '/v2/tree-light.webp' : '/v2/tree.webp'} alt="" width={1083} height={1442} fetchPriority="high" decoding="async" />
         <canvas ref={canvas} className="v2-tree-canvas" />
         <div className="v2-mist" />
       </div>

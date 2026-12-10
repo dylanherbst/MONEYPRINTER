@@ -47,12 +47,12 @@ void main() {
   float t = uTime * uAmbient;
   // Flowers (saturated blue/purple, bright) glow and dim on their own 6–12 s cycles.
   float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
-  // Blue/purple blossoms (dark tone) or pink ones (light tone): saturated, with blue clearly above green.
+  // Blue/purple blossoms (dark tone) or violet ones (light tone): saturated, with blue clearly above green.
   float flower = smoothstep(.18, .42, sat) * smoothstep(.35, .7, c.b) * step(c.g * 1.1, c.b);
   vec2 cell = floor(uv * vec2(26., 34.));
   float h = hash12(cell), period = mix(6., 12., hash12(cell + 7.1));
   float pulse = .5 + .5 * sin(6.2832 * (t / period + h));
-  vec3 tint = mix(vec3(.42, .38, 1.), vec3(1., .45, .72), uLightTheme);
+  vec3 tint = mix(vec3(.42, .38, 1.), vec3(.66, .42, 1.), uLightTheme);
   c += flower * pulse * uFlower * tint * (.45 + c.b) * (1. - .35 * uLightTheme);
   // Slow moonlight from the upper left and a gentle sweep of light across the tree.
   float sweep = sin(6.2832 * t / 12.5 + uv.x * 2.4 - uv.y * 1.6);
@@ -93,7 +93,7 @@ void main() {
   float fade = (1. - smoothstep(.0, 1., depth)) * uOpacity;
   float a = tex.a * keep * fade;
   if (a < .004) discard;
-  vec3 c = mix(tex.rgb * .55 + vec3(.10, .06, .22) * .5, tex.rgb * .8 + vec3(.95, .86, .93) * .2, uLightTheme);
+  vec3 c = mix(tex.rgb * .55 + vec3(.10, .06, .22) * .5, tex.rgb * .8 + vec3(.95, .94, .99) * .2, uLightTheme);
   gl_FragColor = vec4(c * a, a);
 }
 `;
@@ -154,8 +154,8 @@ void main() {
   float soft = vGlow > .5 ? 1. - smoothstep(.2, .5, r) : 1.;
   float a = vAlpha * soft * (vGlow > .5 ? 1. : .9);
   if (uLightTheme > .5) {
-    // On the pale morning forest the grains read as rose-pink dust (normal blending, not additive light).
-    vec3 rose = mix(vec3(.86, .3, .58), vec3(.98, .62, .82), vColor.r * vGlow + .3 * vColor.r);
+    // On the white morning forest the grains read as purple dust (normal blending, not additive light).
+    vec3 rose = mix(vec3(.43, .16, .85), vec3(.66, .52, .98), vColor.b * vGlow + .3 * vColor.b);
     vec3 lc = mix(vColor * .95, rose, .62);
     gl_FragColor = vec4(lc * min(1., a * 1.25), min(1., a * 1.25));
     return;
@@ -234,7 +234,7 @@ void main() {
   float r = length(gl_PointCoord - .5);
   if (r > .5) discard;
   vec3 c = mix(vec3(.72, .66, 1.), vec3(1., .92, .98), vWarm);
-  if (uLightTheme > .5) { c = mix(vec3(.93, .5, .74), vec3(1., .78, .9), vWarm); float a = vAlpha * (1. - smoothstep(.0, .5, r)); gl_FragColor = vec4(c * a, a); return; }
+  if (uLightTheme > .5) { c = mix(vec3(.55, .36, .93), vec3(.77, .7, 1.), vWarm); float a = vAlpha * (1. - smoothstep(.0, .5, r)); gl_FragColor = vec4(c * a, a); return; }
   float a = vAlpha * (1. - smoothstep(.0, .5, r));
   gl_FragColor = vec4(c * a, a * .5);
 }

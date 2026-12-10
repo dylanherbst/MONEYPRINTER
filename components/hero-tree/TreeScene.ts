@@ -21,7 +21,7 @@ export type TreeSceneOptions = {
   image: HTMLImageElement;
   mobile: boolean;
   lowEnd: boolean;
-  /** Light tone: pink tree on a pale morning forest. Particles draw as dust instead of additive light. */
+  /** Light tone: purple tree on a white morning forest. Particles draw as dust instead of additive light. */
   light?: boolean;
   onReady: () => void;
   onFail: () => void;
@@ -64,7 +64,7 @@ function sampleImage(image: HTMLImageElement, width: number) {
     solid.push(i);
     const r = px[i * 4], gg = px[i * 4 + 1], b = px[i * 4 + 2];
     const y = Math.floor(i / width);
-    // Blossoms: saturated with blue well above green, which covers the blue/purple and the pink tree.
+    // Blossoms: saturated with blue well above green, which covers the blue and the purple tree.
     if (b > 110 && b > gg * 1.15 && Math.max(r, gg, b) - Math.min(r, gg, b) > 60 && Math.max(r, b) > 150 && y < height * 0.62) flowers.push(i);
     mask[i] = 1;
   }

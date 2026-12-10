@@ -17,7 +17,7 @@ export function applyTone(tone: Tone) {
   window.dispatchEvent(new CustomEvent<Tone>(TONE_EVENT, { detail: tone }));
 }
 
-/** Header switch between the night forest (dark) and the morning forest with the pink tree (light). */
+/** Header switch between the night forest (dark) and the morning forest with the purple tree (light). */
 export function ToneToggle({ initial }: { initial: Tone }) {
   const [tone, setTone] = useState<Tone>(initial);
   useEffect(() => {
