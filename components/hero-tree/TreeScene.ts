@@ -21,6 +21,8 @@ export type TreeSceneOptions = {
   image: HTMLImageElement;
   mobile: boolean;
   lowEnd: boolean;
+  /** Light tone: pink tree on a pale morning forest. Particles draw as dust instead of additive light. */
+  light?: boolean;
   onReady: () => void;
   onFail: () => void;
 };
@@ -62,7 +64,8 @@ function sampleImage(image: HTMLImageElement, width: number) {
     solid.push(i);
     const r = px[i * 4], gg = px[i * 4 + 1], b = px[i * 4 + 2];
     const y = Math.floor(i / width);
-    if (b > 120 && b > r * 1.08 && Math.max(r, gg, b) - Math.min(r, gg, b) > 60 && y < height * 0.62) flowers.push(i);
+    // Blossoms: saturated with blue well above green, which covers the blue/purple and the pink tree.
+    if (b > 110 && b > gg * 1.15 && Math.max(r, gg, b) - Math.min(r, gg, b) > 60 && Math.max(r, b) > 150 && y < height * 0.62) flowers.push(i);
     mask[i] = 1;
   }
   // Grow the hit mask by a few pixels so hover doesn't flicker along thin branches.
@@ -79,7 +82,7 @@ function sampleImage(image: HTMLImageElement, width: number) {
 }
 
 export function createTreeScene(opts: TreeSceneOptions): TreeScene {
-  const { canvas, image, mobile, lowEnd } = opts;
+  const { canvas, image, mobile, lowEnd, light = false } = opts;
   seed = 1337;
   const aspect = image.naturalWidth / image.naturalHeight;
   const H = FRAME.treeH, W = H * aspect, CY = FRAME.treeCY;
@@ -102,7 +105,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
   const shared = {
     uMap: { value: texture }, uTree: { value: treeVec }, uTime: { value: 0 },
     uBrush: { value: new THREE.Vector2(0, CY) }, uAmount: { value: 0 },
-    uAmbient: { value: reduced ? 0 : 1 }, uDpr: { value: 1 },
+    uAmbient: { value: reduced ? 0 : 1 }, uDpr: { value: 1 }, uLightTheme: { value: light ? 1 : 0 },
   };
 
   // 1. The solid tree.
@@ -118,7 +121,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
   const rc = CFG.environment.reflection;
   const reflectMat = new THREE.ShaderMaterial({
     ...PREMULT, vertexShader: SOLID_VERT, fragmentShader: REFLECT_FRAG,
-    uniforms: { ...shared, uOpacity: { value: rc.opacity }, uLength: { value: rc.length }, uRipple: { value: reduced ? 0 : rc.ripple } },
+    uniforms: { ...shared, uOpacity: { value: light ? rc.opacity * 0.8 : rc.opacity }, uLength: { value: rc.length }, uRipple: { value: reduced ? 0 : rc.ripple } },
   });
   const reflect = new THREE.Mesh(new THREE.PlaneGeometry(W, H * rc.length), reflectMat);
   reflect.position.y = CY - H / 2 - (H * rc.length) / 2;
@@ -154,7 +157,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
   const pointer = new THREE.Vector2(0, CY);
   const hover = { value: 0 };
   const particleMat = new THREE.ShaderMaterial({
-    ...ADDITIVE, vertexShader: PARTICLE_VERT, fragmentShader: PARTICLE_FRAG,
+    ...(light ? PREMULT : ADDITIVE), vertexShader: PARTICLE_VERT, fragmentShader: PARTICLE_FRAG,
     uniforms: { ...shared, uPointer: { value: pointer }, uHover: hover, uRepelR: { value: CFG.dissolve.repelRadius }, uRepelS: { value: CFG.dissolve.repelStrength } },
   });
   const particles = new THREE.Points(cloud, particleMat);
@@ -195,7 +198,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute('position', new THREE.BufferAttribute(mHome, 3));
   moteGeo.setAttribute('aSeed', new THREE.BufferAttribute(mSeed, 4));
-  const moteMat = new THREE.ShaderMaterial({ ...ADDITIVE, vertexShader: MOTE_VERT, fragmentShader: MOTE_FRAG, uniforms: { ...shared } });
+  const moteMat = new THREE.ShaderMaterial({ ...(light ? PREMULT : ADDITIVE), vertexShader: MOTE_VERT, fragmentShader: MOTE_FRAG, uniforms: { ...shared } });
   const motes = new THREE.Points(moteGeo, moteMat);
   motes.frustumCulled = false; motes.renderOrder = 3;
   scene.add(motes);

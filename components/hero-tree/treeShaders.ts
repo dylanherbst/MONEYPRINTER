@@ -27,7 +27,7 @@ void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(
 export const SOLID_FRAG = /* glsl */ `
 uniform sampler2D uMap;
 uniform vec3 uTree;
-uniform float uTime, uSway, uFlower, uLight, uAmbient;
+uniform float uTime, uSway, uFlower, uLight, uAmbient, uLightTheme;
 varying vec2 vUv;
 ${EROSION}
 ${HASH}
@@ -47,11 +47,13 @@ void main() {
   float t = uTime * uAmbient;
   // Flowers (saturated blue/purple, bright) glow and dim on their own 6–12 s cycles.
   float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
-  float flower = smoothstep(.18, .42, sat) * smoothstep(.35, .7, c.b) * step(c.r * 1.02, c.b);
+  // Blue/purple blossoms (dark tone) or pink ones (light tone): saturated, with blue clearly above green.
+  float flower = smoothstep(.18, .42, sat) * smoothstep(.35, .7, c.b) * step(c.g * 1.1, c.b);
   vec2 cell = floor(uv * vec2(26., 34.));
   float h = hash12(cell), period = mix(6., 12., hash12(cell + 7.1));
   float pulse = .5 + .5 * sin(6.2832 * (t / period + h));
-  c += flower * pulse * uFlower * vec3(.42, .38, 1.) * (.45 + c.b);
+  vec3 tint = mix(vec3(.42, .38, 1.), vec3(1., .45, .72), uLightTheme);
+  c += flower * pulse * uFlower * tint * (.45 + c.b) * (1. - .35 * uLightTheme);
   // Slow moonlight from the upper left and a gentle sweep of light across the tree.
   float sweep = sin(6.2832 * t / 12.5 + uv.x * 2.4 - uv.y * 1.6);
   c *= 1. + uLight * sweep + .06 * smoothstep(.2, 1., (1. - uv.x) * .6 + uv.y * .7);
@@ -69,7 +71,7 @@ void main() {
 export const REFLECT_FRAG = /* glsl */ `
 uniform sampler2D uMap;
 uniform vec3 uTree;
-uniform float uTime, uOpacity, uLength, uRipple, uAmbient;
+uniform float uTime, uOpacity, uLength, uRipple, uAmbient, uLightTheme;
 varying vec2 vUv;
 ${EROSION}
 void main() {
@@ -87,7 +89,7 @@ void main() {
   float fade = (1. - smoothstep(.0, 1., depth)) * uOpacity;
   float a = tex.a * keep * fade;
   if (a < .004) discard;
-  vec3 c = tex.rgb * .55 + vec3(.10, .06, .22) * .5;
+  vec3 c = mix(tex.rgb * .55 + vec3(.10, .06, .22) * .5, tex.rgb * .8 + vec3(.95, .86, .93) * .2, uLightTheme);
   gl_FragColor = vec4(c * a, a);
 }
 `;
@@ -132,6 +134,7 @@ void main() {
 `;
 
 export const PARTICLE_FRAG = /* glsl */ `
+uniform float uLightTheme;
 varying vec3 vColor;
 varying float vAlpha, vGlow;
 void main() {
@@ -144,6 +147,13 @@ void main() {
   // Fine grains draw solid (a soft edge would fade a 1–2 px point away); larger glowing grains get a soft edge.
   float soft = vGlow > .5 ? 1. - smoothstep(.2, .5, r) : 1.;
   float a = vAlpha * soft * (vGlow > .5 ? 1. : .9);
+  if (uLightTheme > .5) {
+    // On the pale morning forest the grains read as rose-pink dust (normal blending, not additive light).
+    vec3 rose = mix(vec3(.86, .3, .58), vec3(.98, .62, .82), vColor.r * vGlow + .3 * vColor.r);
+    vec3 lc = mix(vColor * .95, rose, .62);
+    gl_FragColor = vec4(lc * min(1., a * 1.25), min(1., a * 1.25));
+    return;
+  }
   gl_FragColor = vec4(c * a * 1.5, a * .85);
 }
 `;
@@ -212,11 +222,13 @@ void main() {
 `;
 
 export const MOTE_FRAG = /* glsl */ `
+uniform float uLightTheme;
 varying float vAlpha, vWarm;
 void main() {
   float r = length(gl_PointCoord - .5);
   if (r > .5) discard;
   vec3 c = mix(vec3(.72, .66, 1.), vec3(1., .92, .98), vWarm);
+  if (uLightTheme > .5) { c = mix(vec3(.93, .5, .74), vec3(1., .78, .9), vWarm); float a = vAlpha * (1. - smoothstep(.0, .5, r)); gl_FragColor = vec4(c * a, a); return; }
   float a = vAlpha * (1. - smoothstep(.0, .5, r));
   gl_FragColor = vec4(c * a, a * .5);
 }

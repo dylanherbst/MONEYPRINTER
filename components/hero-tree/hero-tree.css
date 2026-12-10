@@ -76,3 +76,29 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-scenery *, .v2-scenery *::before { animation: none !important; transition: none !important; transform: none !important; }
 }
+
+/* ---- Light tone: a pale misty morning with the pink tree ---- */
+.v2-scenery[data-tone='light'] { background: #efebf3; }
+.v2-scenery[data-tone='light'] .v2-bg { background-color: #efebf3; background-image: url('/v2/forest-light.webp'); }
+@media (max-width: 899px) { .v2-scenery[data-tone='light'] .v2-bg { background-image: url('/v2/forest-light-sm.webp'); } }
+.v2-scenery[data-tone='light'] .v2-rays { mix-blend-mode: normal; opacity: .5;
+  background: repeating-linear-gradient(112deg, transparent 0 46px, rgb(255 255 255 / .22) 58px 84px, transparent 96px 150px); }
+.v2-scenery[data-tone='light'] .v2-fog { mix-blend-mode: normal; }
+.v2-scenery[data-tone='light'] .v2-fog-back { opacity: .45; background:
+  radial-gradient(ellipse 30% 40% at 25% 55%, rgb(255 255 255 / .7), transparent 70%),
+  radial-gradient(ellipse 26% 34% at 70% 45%, rgb(250 244 252 / .6), transparent 70%); }
+.v2-scenery[data-tone='light'] .v2-fog-mid { opacity: .4; background:
+  radial-gradient(ellipse 34% 40% at 40% 60%, rgb(255 255 255 / .7), transparent 70%),
+  radial-gradient(ellipse 24% 30% at 82% 50%, rgb(252 240 248 / .55), transparent 70%); }
+.v2-scenery[data-tone='light'] .v2-fog-front { opacity: .35; background: radial-gradient(ellipse 40% 45% at 60% 70%, rgb(255 255 255 / .75), transparent 70%); }
+.v2-scenery[data-tone='light'] .v2-shade { background:
+  linear-gradient(90deg, rgb(247 244 250 / .86) 0%, rgb(247 244 250 / .55) 32%, rgb(247 244 250 / 0) 58%),
+  linear-gradient(180deg, rgb(247 244 250 / .6) 0%, rgb(247 244 250 / 0) 16%, rgb(247 244 250 / 0) 72%, #ffffff 100%); }
+.v2-scenery[data-tone='light'] .v2-moon { background: radial-gradient(ellipse 50% 42% at 38% 30%, rgb(255 255 255 / .5), transparent 70%); mix-blend-mode: normal; }
+.v2-scenery[data-tone='light'] .v2-glow { background: radial-gradient(ellipse 50% 48% at 50% 45%, rgb(255 150 200 / .22), rgb(255 190 225 / .08) 55%, transparent 75%); mix-blend-mode: normal; }
+.v2-scenery[data-tone='light'] .v2-water { background: radial-gradient(ellipse 46% 40% at 50% 30%, rgb(255 160 210 / .22), transparent 75%); mix-blend-mode: normal; }
+.v2-scenery[data-tone='light'] .v2-mist { background: radial-gradient(ellipse 48% 42% at 50% 55%, rgb(255 255 255 / .6), transparent 72%); mix-blend-mode: normal; }
+@media (max-width: 899px) {
+  .v2-scenery[data-tone='light'] .v2-shade { background:
+    linear-gradient(180deg, rgb(247 244 250 / .78) 0%, rgb(247 244 250 / .45) 38%, rgb(247 244 250 / 0) 55%, #ffffff 100%); }
+}
