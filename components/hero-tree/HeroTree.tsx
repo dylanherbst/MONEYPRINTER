@@ -121,6 +121,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
       </div>
       <div className="v2-fog v2-fog-mid" style={{ ['--fog-s' as string]: `${(fog[0] + fog[1]) / 2}s` }} />
       <div className="v2-fog v2-fog-front" style={{ ['--fog-s' as string]: `${fog[0]}s` }} />
+      <div className="v2-fade" />
     </div>
   );
 }

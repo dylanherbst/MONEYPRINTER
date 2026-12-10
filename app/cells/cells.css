@@ -546,3 +546,8 @@
 .v2-hero[data-tone='light'] .cells-lede { text-shadow: 0 1px 16px rgb(255 255 255 / .85); }
 .v2-hero[data-tone='light'] .cells-btn { background: linear-gradient(135deg, #6d28d9, #7c3aed 55%, #a78bfa); box-shadow: 0 10px 30px rgb(124 58 237 / .28), inset 0 1px 0 rgb(255 255 255 / .3); }
 .v2-hero[data-tone='light'] .cells-link { color: var(--cells-ink); text-decoration-color: rgb(29 22 56 / .3); }
+/* Continue the hero's fade a little into the band, so the page's cells and waves start softly below it. */
+.v2-band::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; z-index: -1;
+  background: linear-gradient(180deg, #05070e, rgb(5 7 14 / 0)); }
+.v2-band[data-tone='light']::before { background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0)); }
+.v2-band { isolation: isolate; }
