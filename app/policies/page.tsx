@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/policies') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 const UPDATED = '28 November 2026';
 const L = site.legal;

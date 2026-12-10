@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/how-it-works') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 const ComingSoon = () => <em className="cells-tag">Coming soon</em>;
 

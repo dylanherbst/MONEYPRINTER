@@ -142,9 +142,9 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
       <svg className="eco2-svg" viewBox={`0 0 ${L.w} ${L.h}`} style={{ ["--eco2-font" as string]: `${L.font}px` }} role="group" aria-label={`${siteName} ecosystem map. Choose an agent to see what it does and who it works with.`}>
         <defs>
           <radialGradient id="eco2-hub" cx="50%" cy="40%" r="65%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="70%" style={{ stopColor: 'color-mix(in srgb, var(--cells-accent) 14%, #fff)' }} />
-            <stop offset="100%" style={{ stopColor: 'color-mix(in srgb, var(--cells-accent) 28%, #fff)' }} />
+            <stop offset="0%" style={{ stopColor: 'var(--eco2-surface, #fff)' }} />
+            <stop offset="70%" style={{ stopColor: 'color-mix(in srgb, var(--cells-accent) 14%, var(--eco2-surface, #fff))' }} />
+            <stop offset="100%" style={{ stopColor: 'color-mix(in srgb, var(--cells-accent) 28%, var(--eco2-surface, #fff))' }} />
           </radialGradient>
           <radialGradient id="eco2-aura" cx="50%" cy="50%" r="50%">
             <stop offset="0%" style={{ stopColor: 'var(--cells-accent)', stopOpacity: 0.32 }} />

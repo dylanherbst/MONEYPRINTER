@@ -551,3 +551,21 @@
   background: linear-gradient(180deg, #05070e, rgb(5 7 14 / 0)); }
 .v2-band[data-tone='light']::before { background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0)); }
 .v2-band { isolation: isolate; }
+
+/* ---- Dark mode for every page (the light/dark switch; dark is the default) ----
+   Surfaces that were hard-coded white or lavender take a deep violet instead. */
+.cells[data-tone='dark'] { --eco2-surface: #15122b; }
+.cells-plain[data-tone='dark'] { background: var(--cells-bg); }
+.cells[data-tone='dark'] .cells-card, .cells[data-tone='dark'] .cells-price {
+  background: color-mix(in srgb, #8b7cff 7%, var(--cells-bg)); border-color: rgb(245 241 255 / .12); box-shadow: 0 12px 34px rgb(0 0 0 / .35); }
+.cells[data-tone='dark'] .cells-price.is-popular { background: color-mix(in srgb, #8b5cf6 16%, var(--cells-bg)); border-color: rgb(167 139 250 / .55); }
+.cells[data-tone='dark'] .cells-sec .eco-chips li { background: var(--eco2-surface); }
+.cells[data-tone='dark'] .eco2-pill { fill: var(--eco2-surface); }
+.cells[data-tone='dark'] .eco2-node.is-soon .eco2-pill { fill: color-mix(in srgb, var(--eco2-surface) 82%, transparent); }
+.cells[data-tone='dark'] .eco2-icon-bg { fill: color-mix(in srgb, var(--cells-accent) 22%, var(--eco2-surface)); }
+.cells[data-tone='dark'] .eco2-gm-chip, .cells[data-tone='dark'] .eco2m-gm.is-active .eco2-gm-chip { fill: color-mix(in srgb, var(--eco2-surface) 90%, transparent); }
+.cells[data-tone='dark'] .eco2-card { background: color-mix(in srgb, var(--eco2-surface) 82%, transparent); border-color: rgb(245 241 255 / .14); }
+.cells[data-tone='dark'] .cells-menu-panel { background: rgb(18 15 36 / .97); border-color: rgb(245 241 255 / .12); box-shadow: 0 18px 48px rgb(0 0 0 / .5); }
+.cells[data-tone='dark'] .cells-menu-panel a { color: #f5f1ff; }
+.cells[data-tone='dark'] .cells-menu-panel a:hover, .cells[data-tone='dark'] .cells-menu-panel a[aria-current='page'] { background: rgb(139 92 246 / .2); color: #fff; }
+.cells[data-tone='dark'] input[type='email'], .cells[data-tone='dark'] input[type='text'] { background: rgb(255 255 255 / .06); color: var(--cells-ink); border-color: rgb(245 241 255 / .18); }

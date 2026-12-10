@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/faq') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 export default function FaqPage() {
   return (

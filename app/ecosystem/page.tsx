@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/ecosystem') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 type Status = 'live' | 'soon' | 'behind';
 const AGENTS: { name: string; does: string; worksWith: string[]; status: Status }[] = [

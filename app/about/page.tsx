@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/about') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 // "Why owners trust it", from the InsertAgentic product overview (28 Nov 2026).
 const PRINCIPLES = [

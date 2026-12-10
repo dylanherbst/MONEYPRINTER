@@ -5,6 +5,7 @@ import { APP_READY, CTA, OFFER_NOTE, PLANS, SIGNUP_TARGET } from '../cells/conte
 import { EarlyAccessForm } from './early-access-form';
 import { SiteHeader } from '../cells/site-header';
 import { CellsStage } from '../cells/cells-stage';
+import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import '../cells/cells.css';
 
 // The sign-up page: one line, one button. It opens the app's existing-business onboarding once the app is live, and
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/signup') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#05070e' };
 
 export default function SignupPage() {
   return (
-    <div className={`cells cells-plain cells-signup ${fontVars}`} data-tone="light">
-      <CellsStage tuneByDefault={false} />
-      <SiteHeader solid />
+    <div className={`cells cells-plain cells-signup ${fontVars}`} data-tone="dark">
+      <CellsStage tuneByDefault={false} tone="dark" />
+      <SiteHeader solid end={<ToneToggle initial="dark" />} />
       <main className="cells-signup-main" data-chapter="signup">
         <h1>Get your Agentic AI team</h1>
         <section className="cells-prices" aria-label="Plans">

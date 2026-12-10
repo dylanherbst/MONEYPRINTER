@@ -11,7 +11,7 @@ import './cells.css';
 /** The home page body. `tone` picks the V2 hero: the dark night forest or the light morning one with the purple tree. */
 export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 'light'; tuneByDefault: boolean }) {
   return (
-    <div className={`cells ${fontVars}`} data-tone="light">
+    <div className={`cells ${fontVars}`} data-tone={tone}>
       <CellsStage tuneByDefault={tuneByDefault} tone={tone} />
 
       <SiteHeader current="/" end={<ToneToggle initial={tone} />} />
