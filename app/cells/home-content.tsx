@@ -22,7 +22,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
           <HeroTree tone={tone} />
           <div className="cells-copy v2-copy">
             <p className="cells-kicker"><span className="cells-dot" aria-hidden="true" />{site.name}: {site.descriptor}</p>
-            <h1 id="cells-h1">Build your Agentic workforce or get left behind.</h1>
+            <h1 id="cells-h1">Build your Agentic Ecosystem Today</h1>
             <p className="cells-lede">A team of AI agents that answer enquiries, quote, chase payments and find where your business is losing money. Built for sole traders and small businesses.</p>
             <div className="cells-actions">
               <a className="cells-btn" href={SIGNUP}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>

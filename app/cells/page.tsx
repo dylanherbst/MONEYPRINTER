@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: {
     type: 'website', url: siteUrl('/'), siteName: site.name,
-    title: 'Build your Agentic workforce or get left behind',
+    title: 'Build your Agentic Ecosystem Today',
     description: site.description,
   },
   alternates: siteUrl() ? { canonical: siteUrl('/') } : undefined,
