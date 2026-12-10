@@ -1,0 +1,78 @@
+/* V2 hero scenery: forest, rays, fog, mist and the tree stage. Every layer is decorative and ignores the pointer,
+   except the tree canvas. Parallax reads --px / --py (-1..1) set by HeroTree. */
+.v2-scenery { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #05070e; }
+.v2-scenery > * { position: absolute; pointer-events: none; }
+
+.v2-bg {
+  inset: -3%; background: #05070e url('/v2/forest.webp') center 62% / cover no-repeat;
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) scale(1.02);
+}
+@media (max-width: 899px) { .v2-bg { background-image: url('/v2/forest-sm.webp'); background-position: 58% 60%; } }
+
+/* Slow volumetric rays from the upper left, over the ones already in the photo. */
+.v2-rays {
+  top: -18%; left: -8%; width: 78%; height: 105%;
+  background: repeating-linear-gradient(112deg, transparent 0 46px, rgb(186 198 255 / .07) 58px 84px, transparent 96px 150px);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 22% 8%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 70% 60% at 22% 8%, #000 10%, transparent 72%);
+  filter: blur(7px); mix-blend-mode: screen; opacity: .55;
+  animation: v2-rays var(--rays-s, 13s) ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--px, 0) * -14px), 0, 0);
+}
+@keyframes v2-rays { 0% { opacity: .35; translate: -2% 0; } 50% { opacity: .7; } 100% { opacity: .45; translate: 3% 1%; } }
+
+/* Fog: three drifting layers at different speeds and depths. */
+.v2-fog { left: -30%; width: 160%; mix-blend-mode: screen; }
+.v2-fog-back { top: 30%; height: 45%; opacity: .32;
+  background: radial-gradient(ellipse 30% 40% at 25% 55%, rgb(150 165 210 / .45), transparent 70%),
+              radial-gradient(ellipse 26% 34% at 70% 45%, rgb(140 150 205 / .38), transparent 70%);
+  filter: blur(18px); animation: v2-drift var(--fog-s, 40s) ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--px, 0) * -8px), 0, 0); }
+.v2-fog-mid { top: 52%; height: 38%; opacity: .26;
+  background: radial-gradient(ellipse 34% 40% at 40% 60%, rgb(170 175 225 / .45), transparent 70%),
+              radial-gradient(ellipse 24% 30% at 82% 50%, rgb(160 150 220 / .35), transparent 70%);
+  filter: blur(22px); animation: v2-drift var(--fog-s, 30s) ease-in-out infinite alternate-reverse;
+  transform: translate3d(calc(var(--px, 0) * -18px), 0, 0); z-index: 2; }
+.v2-fog-front { bottom: -8%; height: 34%; opacity: .2;
+  background: radial-gradient(ellipse 40% 45% at 60% 70%, rgb(190 190 240 / .5), transparent 70%);
+  filter: blur(26px); animation: v2-drift var(--fog-s, 20s) ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--px, 0) * -26px), 0, 0); z-index: 2; }
+@keyframes v2-drift { from { translate: -6% 0; } to { translate: 6% -2%; } }
+
+/* Shade behind the copy (left), under the header (top) and into the page (bottom), so text stays readable. */
+.v2-shade { inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, rgb(4 6 14 / .78) 0%, rgb(4 6 14 / .5) 32%, rgb(4 6 14 / 0) 58%),
+    linear-gradient(180deg, rgb(4 6 14 / .55) 0%, rgb(4 6 14 / 0) 16%, rgb(4 6 14 / 0) 72%, #05070e 100%); }
+
+/* The tree stage: 0.8 wide per 1 high, matching the 3D frame (tree 70.18% of the height, 5.26% from the top). */
+.v2-stage {
+  z-index: 1; aspect-ratio: .8; height: min(92svh, 1000px); top: max(70px, 6svh); left: max(45%, calc(63% - min(92svh, 1000px) * .4));
+  transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0);
+}
+.v2-tree-still, .v2-tree-canvas { position: absolute; }
+.v2-tree-still { top: 5.263%; height: 70.175%; width: auto; left: 50%; translate: -50% 0; transition: opacity .5s ease; }
+.v2-tree-canvas { inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; pointer-events: auto; touch-action: pan-y; }
+.v2-scenery[data-live] .v2-tree-canvas { opacity: 1; }
+.v2-scenery[data-live] .v2-tree-still { opacity: 0; }
+
+/* Moonlight on the tree, purple light from the flowers, glow on the water and mist round the stone. */
+.v2-moon { inset: 0 0 30% 0; background: radial-gradient(ellipse 50% 42% at 38% 30%, rgb(190 200 255 / .16), transparent 70%);
+  mix-blend-mode: screen; animation: v2-breathe 14s ease-in-out infinite alternate; }
+.v2-glow { inset: 4% 4% 30% 4%; background: radial-gradient(ellipse 50% 48% at 50% 45%, rgb(124 88 255 / .26), rgb(80 60 200 / .08) 55%, transparent 75%);
+  filter: blur(10px); mix-blend-mode: screen; animation: v2-breathe 11s ease-in-out infinite alternate-reverse; }
+.v2-water { left: 6%; right: 6%; top: 72%; height: 22%; background: radial-gradient(ellipse 46% 40% at 50% 30%, rgb(140 100 255 / .22), transparent 75%);
+  filter: blur(8px); mix-blend-mode: screen; animation: v2-breathe 9s ease-in-out infinite alternate; }
+.v2-mist { left: 4%; right: 4%; top: 66%; height: 16%; background: radial-gradient(ellipse 48% 42% at 50% 55%, rgb(200 205 245 / .22), transparent 72%);
+  filter: blur(12px); mix-blend-mode: screen; animation: v2-drift 26s ease-in-out infinite alternate; }
+@keyframes v2-breathe { from { opacity: .7; } to { opacity: 1; } }
+
+@media (max-width: 899px) {
+  .v2-stage { height: auto; width: min(100%, 560px); top: auto; bottom: 0; left: 50%; translate: -50% 0; }
+  .v2-shade { background:
+    linear-gradient(180deg, rgb(4 6 14 / .7) 0%, rgb(4 6 14 / .35) 38%, rgb(4 6 14 / 0) 55%, #05070e 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-scenery *, .v2-scenery *::before { animation: none !important; transition: none !important; transform: none !important; }
+}

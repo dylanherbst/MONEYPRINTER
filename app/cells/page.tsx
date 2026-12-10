@@ -4,6 +4,7 @@ import { fontVars } from '../plant-lab/fonts';
 import { CellsStage } from './cells-stage';
 import { CTA, SIGNUP } from './content';
 import { EcosystemSection } from '@/components/ecosystem-3d/EcosystemSection';
+import { HeroTree } from '@/components/hero-tree/HeroTree';
 import { SiteHeader } from './site-header';
 import './cells.css';
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   alternates: siteUrl() ? { canonical: siteUrl('/') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#05070e', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 // The Tune panel is a design tool: shown on test versions, hidden on the live site unless the address has ?tune=1.
 const TUNE_BY_DEFAULT = process.env.VERCEL_ENV !== 'production';
@@ -32,8 +33,10 @@ export default function CellsPage() {
       <SiteHeader current="/" />
 
       <main data-formations="field,logo,logo-solid">
-        <section className="cells-ch cells-ch-hero" data-chapter="field" data-logo="" aria-labelledby="cells-h1">
-          <div className="cells-copy">
+        {/* V2: the forest hero with the interactive tree (components/hero-tree). Text and buttons stay outside WebGL. */}
+        <section className="cells-ch cells-ch-hero v2-hero" data-chapter="field" data-logo="" aria-labelledby="cells-h1">
+          <HeroTree />
+          <div className="cells-copy v2-copy">
             <p className="cells-kicker"><span className="cells-dot" aria-hidden="true" />{site.name}: {site.descriptor}</p>
             <h1 id="cells-h1">Build your Agentic workforce or get left behind.</h1>
             <p className="cells-lede">A team of AI agents that answer enquiries, quote, chase payments and find where your business is losing money. Built for sole traders and small businesses.</p>
@@ -42,7 +45,9 @@ export default function CellsPage() {
               <a className="cells-link" href="/how-it-works">See how it works</a>
             </div>
           </div>
-          <div className="cells-points" aria-labelledby="cells-points-h">
+        </section>
+        <section className="v2-band" aria-labelledby="cells-points-h">
+          <div className="cells-points">
             <p className="cells-label" id="cells-points-h">A smarter way to grow your business</p>
             <ul>
               <li><b>7 AI agents</b><span>Sales, Job Manager, Business Optimisation, Integrations and more, working as one team.</span></li>

@@ -510,3 +510,29 @@
 /* How it works: plan cards reuse the sign-up tick list. */
 .cells-card .cells-price-list { margin-top: 6px; }
 #pricing .cells-card { align-content: start; }
+
+/* ---- V2 hero: dark forest with the interactive tree (components/hero-tree) ---- */
+.v2-hero, .v2-band {
+  --cells-bg: #05070e; --cells-ink: #f5f1ff; --cells-ink-2: #cfc8e8; --cells-line: rgb(245 241 255 / .16); --cells-accent: #8b5cf6;
+  background: #05070e; color: var(--cells-ink);
+}
+.v2-hero { position: relative; isolation: isolate; overflow: hidden; text-align: left; justify-content: flex-start;
+  padding-top: 112px; padding-bottom: calc(min(100vw, 560px) * 1.25 * .84); }
+.v2-hero .v2-copy { position: relative; z-index: 3; justify-items: start; margin: 0; max-width: 34rem; }
+.v2-hero h1 { color: #fff; text-shadow: 0 2px 30px rgb(5 7 14 / .55); }
+.v2-hero .cells-lede { color: var(--cells-ink-2); text-shadow: 0 1px 18px rgb(5 7 14 / .7); }
+.v2-hero .cells-btn { background: linear-gradient(135deg, #6d4bff, #8b5cf6 55%, #a78bfa); color: #fff; border: 1px solid rgb(255 255 255 / .22);
+  box-shadow: 0 10px 34px rgb(124 88 255 / .38), inset 0 1px 0 rgb(255 255 255 / .25); }
+.v2-hero .cells-go { background: rgb(255 255 255 / .18); }
+.v2-hero .cells-link { color: #fff; text-decoration-color: rgb(255 255 255 / .35); }
+.v2-band { position: relative; z-index: 1; padding: 0 22px 64px; }
+.v2-band .cells-points { margin-top: 0; }
+@media (min-width: 900px) {
+  .v2-hero { justify-content: center; padding: 120px 6vw 80px; min-height: max(100svh, 640px); }
+  /* Beats .cells-ch-hero .cells-copy (52rem), which would stretch the text box over the tree and block hover. */
+  .v2-hero .v2-copy { max-width: min(36rem, 44vw); }
+  .v2-hero h1 { font-size: clamp(3rem, 5vw, 4.8rem); }
+  .v2-band { padding: 0 6vw 88px; }
+}
+/* The header reads light while it sits over the dark hero. */
+.cells-top[data-on-dark] { --cells-ink: #f5f1ff; --cells-ink-2: #cfc8e8; --cells-accent: #c4b5fd; --cells-line: rgb(245 241 255 / .2); }
