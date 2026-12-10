@@ -4,7 +4,8 @@ import { fontVars } from '../plant-lab/fonts';
 import { APP_READY, CTA, OFFER_NOTE, PLANS, SIGNUP_TARGET } from '../cells/content';
 import { EarlyAccessForm } from './early-access-form';
 import { SiteHeader } from '../cells/site-header';
-import { CellsStage } from '../cells/cells-stage';
+import { ToneRoot } from '../cells/tone-root';
+import { PageGlow } from '../cells/page-glow';
 import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import '../cells/cells.css';
 
@@ -21,9 +22,8 @@ export const viewport: Viewport = { themeColor: '#05070e' };
 export default function SignupPage() {
   return (
     <div className={`cells cells-plain cells-signup ${fontVars}`} data-tone="dark">
-      <CellsStage tuneByDefault={false} tone="dark" />
-      {/* Soft breathing gradient behind the page (not on the home page). */}
-      <div className="cells-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      <ToneRoot initial="dark" />
+      <PageGlow />
       <SiteHeader solid end={<ToneToggle initial="dark" />} />
       <main className="cells-signup-main" data-chapter="signup">
         <h1>Get your Agentic AI team</h1>

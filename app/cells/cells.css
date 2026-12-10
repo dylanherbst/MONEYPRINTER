@@ -590,3 +590,18 @@
 @keyframes cells-drift-b { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-9vmax, 8vmax, 0) scale(.92); } }
 @keyframes cells-drift-c { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-12vmax, -7vmax, 0) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .cells-aurora, .cells-aurora i { animation: none; } }
+
+/* Inner pages carry their own tone colours (the home page's particle scene sets them there). */
+.cells-plain[data-tone='dark'] { --cells-bg: #05070e; --cells-accent: #9d8cfb; background: #05070e; }
+.cells-plain[data-tone='light'] { --cells-bg: #ffffff; --cells-accent: #7c3aed; background: #ffffff; }
+/* Glowing purple waves: two soft bands and two thin light lines, sliding sideways on slow loops. */
+.cells-waves { position: absolute; left: 0; bottom: -4vh; width: 200%; height: 75vh; overflow: visible; }
+.cells-waves .cw { transform-box: fill-box; animation: cells-wave 48s linear infinite; }
+.cells-waves .cw-1 { opacity: .5; filter: blur(28px); }
+.cells-waves .cw-2 { opacity: .42; filter: blur(34px); animation-duration: 64s; animation-direction: reverse; }
+.cells-waves .cw-3 { opacity: .55; filter: blur(2px) drop-shadow(0 0 10px var(--wave-glow)); animation-duration: 40s; }
+.cells-waves .cw-4 { opacity: .45; filter: blur(1px) drop-shadow(0 0 8px var(--wave-glow)); animation-duration: 56s; animation-direction: reverse; }
+@keyframes cells-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cells[data-tone='dark'] .cells-aurora { --wave-1: rgb(124 58 237 / .55); --wave-2: rgb(168 85 247 / .5); --wave-3: rgb(79 70 229 / .5); --wave-glow: rgb(167 139 250 / .9); }
+.cells[data-tone='light'] .cells-aurora { --wave-1: rgb(167 139 250 / .38); --wave-2: rgb(196 181 253 / .42); --wave-3: rgb(147 197 253 / .32); --wave-glow: rgb(167 139 250 / .55); }
+@media (prefers-reduced-motion: reduce) { .cells-waves .cw { animation: none; } }

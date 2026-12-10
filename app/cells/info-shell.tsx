@@ -3,18 +3,18 @@ import { site } from '../../lib/aimp/site-config';
 import { fontVars } from '../plant-lab/fonts';
 import { CTA, FOOTER_NOTE, SIGNUP } from './content';
 import { SiteHeader } from './site-header';
-import { CellsStage } from './cells-stage';
+import { ToneRoot } from './tone-root';
+import { PageGlow } from './page-glow';
 import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import './cells.css';
 
-/** Page in the home page's look, with the same scroll-driven cells behind it: How it works, FAQs, About us. */
+/** Inner pages in the site's look (How it works, Ecosystem, FAQs, About us, Policies), on the glowing wave background. */
 export function InfoShell({ children, closing, current }: { children: ReactNode; closing?: string; current?: string }) {
   return (
     <div className={`cells cells-plain ${fontVars}`} data-tone="dark">
-      {/* Same moving cells and wave background as the home page; each section below is one step of the scroll. */}
-      <CellsStage tuneByDefault={false} tone="dark" />
-      {/* Soft breathing gradient behind the page (not on the home page). */}
-      <div className="cells-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      {/* Inner pages: no particle animation (that is the home page's); a glowing purple wave background instead. */}
+      <ToneRoot initial="dark" />
+      <PageGlow />
       <SiteHeader solid current={current} end={<ToneToggle initial="dark" />} />
       <main className="cells-info">
         {children}
