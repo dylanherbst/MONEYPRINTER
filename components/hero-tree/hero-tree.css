@@ -47,7 +47,7 @@
 
 /* The tree stage: 0.8 wide per 1 high, matching the 3D frame (tree 70.18% of the height, 5.26% from the top). */
 .v2-stage {
-  z-index: 1; aspect-ratio: .8; height: min(92svh, 1000px); top: max(70px, 6svh); left: max(45%, calc(63% - min(92svh, 1000px) * .4));
+  z-index: 1; aspect-ratio: .8; height: min(92svh, 1000px); top: calc(max(70px, 6svh) + 8svh); /* +8svh: the stone sits on the river, not above it */ left: max(45%, calc(63% - min(92svh, 1000px) * .4));
   transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0);
 }
 .v2-tree-still, .v2-tree-canvas { position: absolute; }
