@@ -47,11 +47,13 @@
 
 /* The tree stage: 0.8 wide per 1 high, matching the 3D frame (tree 70.18% of the height, 5.26% from the top). */
 .v2-stage {
-  z-index: 1; aspect-ratio: .8; height: min(92svh, 1000px); top: calc(max(70px, 6svh) + 8svh); /* +8svh: the stone sits on the river, not above it */ left: max(45%, calc(63% - min(92svh, 1000px) * .4));
+  z-index: 1; aspect-ratio: .8; height: min(92svh, 1000px); top: calc(max(70px, 6svh) + 11svh); /* lowered so the stone sits in the river, not above it */ left: max(45%, calc(63% - min(92svh, 1000px) * .4));
   transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0);
 }
 .v2-tree-still, .v2-tree-canvas { position: absolute; }
-.v2-tree-still { top: 5.263%; height: 70.175%; width: auto; left: 50%; translate: -50% 0; transition: opacity .5s ease; }
+.v2-tree-still { top: 5.263%; height: 70.175%; width: auto; left: 50%; translate: -50% 0; transition: opacity .5s ease;
+  /* Same waterline as the 3D tree (animationConfig.environment.waterline = 4.5%). */
+  -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5.2%); mask-image: linear-gradient(to top, transparent 4%, #000 5.2%); }
 .v2-tree-canvas { inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; pointer-events: auto; touch-action: pan-y; }
 .v2-scenery[data-live] .v2-tree-canvas { opacity: 1; }
 .v2-scenery[data-live] .v2-tree-still { opacity: 0; }

@@ -106,6 +106,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
     uMap: { value: texture }, uTree: { value: treeVec }, uTime: { value: 0 },
     uBrush: { value: new THREE.Vector2(0, CY) }, uAmount: { value: 0 },
     uAmbient: { value: reduced ? 0 : 1 }, uDpr: { value: 1 }, uLightTheme: { value: light ? 1 : 0 },
+    uWater: { value: CFG.environment.waterline },
   };
 
   // 1. The solid tree.
@@ -124,7 +125,8 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
     uniforms: { ...shared, uOpacity: { value: light ? rc.opacity * 0.8 : rc.opacity }, uLength: { value: rc.length }, uRipple: { value: reduced ? 0 : rc.ripple } },
   });
   const reflect = new THREE.Mesh(new THREE.PlaneGeometry(W, H * rc.length), reflectMat);
-  reflect.position.y = CY - H / 2 - (H * rc.length) / 2;
+  // The mirror hangs from the waterline, a little way up the stone.
+  reflect.position.y = CY - H / 2 + H * CFG.environment.waterline - (H * rc.length) / 2;
   reflect.renderOrder = 0;
   scene.add(reflect);
 

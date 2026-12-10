@@ -58,6 +58,8 @@ export const animationConfig = {
     /** Mouse parallax, in px at the edge of the screen, per layer. */
     parallax: { background: 10, fog: 18, tree: 6, foreground: 26 },
     reflection: { opacity: 0.42, length: 0.3, ripple: 0.006 },
+    /** How much of the stone sits below the water, as a share of the tree's height. */
+    waterline: 0.045,
   },
   quality: {
     maxDprDesktop: 2,

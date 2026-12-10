@@ -27,7 +27,7 @@ void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(
 export const SOLID_FRAG = /* glsl */ `
 uniform sampler2D uMap;
 uniform vec3 uTree;
-uniform float uTime, uSway, uFlower, uLight, uAmbient, uLightTheme;
+uniform float uTime, uSway, uFlower, uLight, uAmbient, uLightTheme, uWater;
 varying vec2 vUv;
 ${EROSION}
 ${HASH}
@@ -61,7 +61,11 @@ void main() {
   vec2 p = vec2((vUv.x - .5) * uTree.x, uTree.z + (vUv.y - .5) * uTree.y);
   float e = erosion(p);
   float keep = 1. - smoothstep(e - .02, e + .045, uAmount);
-  float a = tex.a * keep;
+  // The bottom of the stone sits just under the river: hidden below a gently rippling waterline.
+  float wl = uWater + .004 * sin(vUv.x * 38. + t * 1.6) + .002 * sin(vUv.x * 91. - t * 2.3);
+  float above = smoothstep(wl - .006, wl + .008, vUv.y);
+  c = mix(c, c * .72 + vec3(.05, .05, .1) * (1. - uLightTheme) + vec3(.1, .09, .11) * uLightTheme, 1. - smoothstep(wl, wl + .03, vUv.y));
+  float a = tex.a * keep * above;
   if (a < .004) discard;
   gl_FragColor = vec4(c * a, a);
 }
@@ -71,7 +75,7 @@ void main() {
 export const REFLECT_FRAG = /* glsl */ `
 uniform sampler2D uMap;
 uniform vec3 uTree;
-uniform float uTime, uOpacity, uLength, uRipple, uAmbient, uLightTheme;
+uniform float uTime, uOpacity, uLength, uRipple, uAmbient, uLightTheme, uWater;
 varying vec2 vUv;
 ${EROSION}
 void main() {
@@ -79,7 +83,7 @@ void main() {
   float depth = 1. - vUv.y;
   float t = uTime * uAmbient;
   // The waterline mirrors the bottom of the stone (v = 0); further down shows higher up the tree.
-  vec2 uv = vec2(vUv.x, depth * uLength);
+  vec2 uv = vec2(vUv.x, uWater + depth * uLength);
   uv.x += uRipple * (sin(depth * 70. - t * 1.9) * .6 + sin(depth * 23. + vUv.x * 9. - t * 1.1) * .4) * (.3 + depth);
   uv.y += uRipple * .5 * sin(vUv.x * 40. + t * 1.4);
   vec4 tex = texture2D(uMap, uv);
