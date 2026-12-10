@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { fontVars } from '../plant-lab/fonts';
-import { APP_READY, CTA, OFFER_NOTE, PLANS, SIGNUP_TARGET } from '../cells/content';
+import { APP_READY, CTA, SIGNUP_TARGET } from '../cells/content';
 import { EarlyAccessForm } from './early-access-form';
 import { SiteHeader } from '../cells/site-header';
 import { ToneRoot } from '../cells/tone-root';
+import { PricingCards } from '../cells/pricing-cards';
 import { PageGlow } from '../cells/page-glow';
 import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import '../cells/cells.css';
@@ -28,22 +29,9 @@ export default function SignupPage() {
       <main className="cells-signup-main" data-chapter="signup">
         <h1>Get your Agentic AI team</h1>
         <section className="cells-prices" aria-label="Plans">
-          <ul className="cells-price-grid">
-            {PLANS.map((p) => (
-              <li key={p.title} className={`cells-price${p.popular ? ' is-popular' : ''}`}>
-                {p.popular && <span className="cells-price-tag">Most popular</span>}
-                <h2 className="cells-price-name">{p.title}</h2>
-                <p className="cells-price-amount"><b>{p.price}</b><span>/month</span></p>
-                <p className="cells-price-body">{p.body}</p>
-                <ul className="cells-price-list">
-                  {p.includes.map((x) => <li key={x}>{x}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ul>
-          <p className="cells-note">{OFFER_NOTE}</p>
+          <PricingCards href={(id) => `?plan=${id}#join`} headingTag="h2" />
         </section>
-        <section className="cells-close" aria-labelledby="signup-line">
+        <section className="cells-close" id="join" aria-labelledby="signup-line">
           <h2 id="signup-line">{APP_READY ? 'Answer three quick questions and meet your team before you pay anything.' : 'Join our founders list and get our founders discount for your whole first year with us.'}</h2>
           {APP_READY
             ? <a className="cells-btn" href={SIGNUP_TARGET}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>

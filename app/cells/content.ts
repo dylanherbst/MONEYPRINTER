@@ -43,14 +43,25 @@ export const STEPS = [
 ];
 
 /** Plans (prices in AUD per month). Shown on the sign-up page and on How it works. */
-export const PLANS: { title: string; price: string; body: string; includes: string[]; popular?: boolean }[] = [
-  { title: 'Starter', price: 'A$249', body: 'Answer every enquiry, quote fast and get paid.',
-    includes: ['Sales', 'Job Manager', 'Business Optimisation'] },
-  { title: 'Growth', price: 'A$299', popular: true, body: 'Connect your tools and keep your socials busy.',
-    includes: ['Everything in Starter', 'Integrations', 'Socials & Marketing'] },
-  { title: 'Pro', price: 'A$349', body: 'Your full Agentic AI team, phones included.',
-    includes: ['Everything in Growth', 'Receptionist', 'All six agents kept in sync by the Growth Manager'] },
+export type Plan = { id: string; title: string; price: string; amount: number; audience: string; body: string; tier: number; includes: string[]; popular?: boolean };
+export const PLANS: Plan[] = [
+  { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 3, audience: 'For sole traders getting started',
+    body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Business Optimisation'] },
+  { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 5, popular: true, audience: 'For growing businesses',
+    body: 'Connect your tools and keep your socials busy.', includes: ['Everything in Starter', 'Integrations', 'Socials & Marketing'] },
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 7, audience: 'For businesses that live on the phone',
+    body: 'Your full Agentic AI team, phones included.', includes: ['Everything in Growth', 'Receptionist', 'All six agents kept in sync by the Growth Manager'] },
 ];
+/** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
+export const PLAN_FEATURES = [
+  'Sales: replies to every enquiry', 'Job Manager: quotes, invoices, payment reminders', 'Business Optimisation: finds lost money',
+  'Integrations: Stripe, Calendar, Xero', 'Socials & Marketing: posts and campaigns',
+  'Receptionist: answers calls and books', 'Growth Manager keeps every agent in sync',
+];
+/** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
+export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
+/** Small print under the plan cards (the trial and cancel points are shown as ticks above it). */
+export const PRICES_NOTE = 'Prices are per month in AUD. Founders list members get our founders discount for their whole first year.';
 export const OFFER_NOTE = 'Prices are per month in AUD. Founders list members get our founders discount for their whole first year. 14-day free trial, a reminder before your first charge, cancel in two taps.';
 
 export const FAQS = [
@@ -58,7 +69,7 @@ export const FAQS = [
   { q: 'What does it do today?', a: 'Sales replies to enquiries, Job Manager quotes, invoices and chases payments, Business Optimisation finds where you’re losing money, and Integrations connects Stripe, Google Calendar, Xero or a spreadsheet, Receptionist answers the phone and books new customers, and Socials & Marketing plans and drafts your posts and campaigns.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
-  { q: 'How much does it cost?', a: 'Starter is A$79/month and Growth is A$149/month. The first 25 businesses get A$49 or A$99, locked for 12 months. Every plan starts with a 14-day free trial.' },
+  { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD. Founders list members get our founders discount for their whole first year, and every plan starts with a 14-day free trial.' },
   { q: 'Do I need technical skills?', a: 'No. Answer three quick questions and you’ll see your AI team, with a sample of its work, before you pay anything.' },
   { q: `Does ${site.name} guarantee results?`, a: `No. Results depend on your business, customers and offer. ${site.name} helps you respond faster, quote and get paid, and shows you where money is slipping.` },
 ];

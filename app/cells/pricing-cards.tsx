@@ -1,0 +1,42 @@
+import { PLANS, PLAN_FEATURES, PRICES_NOTE, perDay } from './content';
+
+/**
+ * The three plans, laid out the way three-tier subscriptions convert best: the middle plan is the recommended
+ * one (raised, labelled, strongest button); every card lists the same features so the step up is obvious;
+ * the price is large with a per-day figure; each card has its own button; the safety net sits right under them.
+ * `href(planId)` says where each plan's button goes.
+ */
+export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: string) => string; headingTag?: 'h2' | 'h3' }) {
+  return (
+    <div className="plans">
+      <ul className="plans-grid">
+        {PLANS.map((p) => (
+          <li key={p.id} className={`plan${p.popular ? ' is-popular' : ''}`}>
+            {p.popular && <span className="plan-badge">Most popular</span>}
+            <H className="plan-name">{p.title}</H>
+            <p className="plan-for">{p.audience}</p>
+            <p className="plan-price"><b>{p.price}</b><span>/month</span></p>
+            <p className="plan-day">That&rsquo;s {perDay(p.amount)} a day</p>
+            <a className={`plan-cta${p.popular ? ' is-primary' : ''}`} href={href(p.id)}>Choose {p.title}</a>
+            <p className="plan-trial">14-day free trial, then {p.price}/month</p>
+            <p className="plan-body">{p.body}</p>
+            <ul className="plan-features">
+              {PLAN_FEATURES.map((f, i) => (
+                <li key={f} className={i < p.tier ? 'is-in' : 'is-out'}>
+                  <span className="sr-only">{i < p.tier ? 'Included: ' : 'Not included: '}</span>{f}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <ul className="plans-safety" aria-label="What every plan includes">
+        <li>14-day free trial</li>
+        <li>Reminder before your first charge</li>
+        <li>Cancel in two taps</li>
+        <li>Nothing goes out until you approve it</li>
+      </ul>
+      <p className="plans-note">{PRICES_NOTE}</p>
+    </div>
+  );
+}

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { InfoShell } from '../cells/info-shell';
-import { AGENTS, OFFER_NOTE, PLANS, ROUTES, SIGNUP, STEPS } from '../cells/content';
+import { PricingCards } from '../cells/pricing-cards';
+import { AGENTS, ROUTES, SIGNUP, STEPS } from '../cells/content';
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
@@ -59,18 +60,7 @@ export default function HowItWorksPage() {
       <section className="cells-sec" data-chapter="" id="pricing" aria-labelledby="cells-h-pricing">
         <p className="cells-label">Pricing</p>
         <h2 id="cells-h-pricing">Simple monthly plans.</h2>
-        <ul className="cells-cards cells-cards-3">
-          {PLANS.map((p) => (
-            <li key={p.title} className="cells-card">
-              <b>{p.title}: {p.price}/month</b>
-              <span>{p.body}</span>
-              <ul className="cells-price-list">
-                {p.includes.map((x) => <li key={x}>{x}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p className="cells-note">{OFFER_NOTE}</p>
+        <PricingCards href={(id) => `/signup?plan=${id}#join`} />
       </section>
     </InfoShell>
   );
