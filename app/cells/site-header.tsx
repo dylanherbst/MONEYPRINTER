@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { site } from '../../lib/aimp/site-config';
 import { SIGN_IN } from './content';
 
@@ -17,7 +18,7 @@ export const NAV = [
  * Header for the public pages: logo, the three page links and Sign in. On phones the links sit in a Menu that opens
  * below the header (a <details> element, so it works without JavaScript).
  */
-export function SiteHeader({ solid = false, current }: { solid?: boolean; current?: string }) {
+export function SiteHeader({ solid = false, current, end }: { solid?: boolean; current?: string; end?: ReactNode }) {
   return (
     <header className="cells-top" data-solid={solid ? '1' : undefined}>
       <a href={HOME_HREF} className="cells-logo" aria-label={`${site.name} home`}>
@@ -29,6 +30,7 @@ export function SiteHeader({ solid = false, current }: { solid?: boolean; curren
         ))}
       </nav>
       <div className="cells-top-end">
+        {end}
         <details className="cells-menu">
           <summary aria-label="Menu">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>

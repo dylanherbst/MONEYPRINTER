@@ -102,3 +102,16 @@
   .v2-scenery[data-tone='light'] .v2-shade { background:
     linear-gradient(180deg, rgb(247 244 250 / .78) 0%, rgb(247 244 250 / .45) 38%, rgb(247 244 250 / 0) 55%, #ffffff 100%); }
 }
+
+/* Light / dark switch in the header (top right). */
+.v2-tone { appearance: none; border: 0; background: none; padding: 4px; margin-right: 4px; cursor: pointer; border-radius: 999px; color: var(--cells-ink); }
+.v2-tone-track { position: relative; display: block; width: 56px; height: 30px; border-radius: 999px;
+  border: 1px solid var(--cells-line); background: color-mix(in srgb, var(--cells-bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background-color .3s ease, border-color .3s ease; }
+.v2-tone-thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #6d4bff, #a78bfa); color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .25);
+  transition: translate .35s cubic-bezier(.2,.75,.25,1), background .3s ease; }
+.v2-tone[aria-pressed='true'] .v2-tone-thumb { translate: 26px 0; background: linear-gradient(135deg, #f472b6, #db2777); }
+.v2-tone:focus-visible { outline: 2px solid var(--cells-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .v2-tone-thumb, .v2-tone-track { transition: none; } }
+.cells-top[data-on-dark] .v2-tone-track { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .24); }

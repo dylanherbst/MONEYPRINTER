@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animationConfig as CFG } from './animationConfig';
+import { TONE_EVENT, savedTone, type Tone } from './ToneToggle';
 import './hero-tree.css';
 
 /**
@@ -9,7 +10,15 @@ import './hero-tree.css';
  * Everything here is decorative (aria-hidden) and sits behind the hero's own text and buttons, which stay in the DOM.
  * The original tree image shows immediately and stays if WebGL is unavailable or reduced motion is on.
  */
-export function HeroTree({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
+export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
+  // The header switch can change the tone at any time; the saved choice wins over the page default.
+  const [tone, setTone] = useState<Tone>(initialTone);
+  useEffect(() => {
+    setTone(savedTone(initialTone));
+    const on = (e: Event) => setTone((e as CustomEvent<Tone>).detail);
+    window.addEventListener(TONE_EVENT, on);
+    return () => window.removeEventListener(TONE_EVENT, on);
+  }, [initialTone]);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const img = useRef<HTMLImageElement>(null);
@@ -83,6 +92,7 @@ export function HeroTree({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
       window.removeEventListener('scroll', setTone);
       hero.removeEventListener('pointermove', onPointer);
       if (header) delete header.dataset.onDark;
+      el.removeAttribute('data-live'); // the still image covers the swap until the new scene's first frame
       scene?.dispose();
     };
   }, [tone]);

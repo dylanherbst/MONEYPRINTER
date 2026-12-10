@@ -5,6 +5,7 @@ import { CTA, SIGNUP } from './content';
 import { EcosystemSection } from '@/components/ecosystem-3d/EcosystemSection';
 import { HeroTree } from '@/components/hero-tree/HeroTree';
 import { SiteHeader } from './site-header';
+import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import './cells.css';
 
 /** The home page body. `tone` picks the V2 hero: the dark night forest or the light morning one with the pink tree. */
@@ -13,7 +14,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
     <div className={`cells ${fontVars}`} data-tone="light">
       <CellsStage tuneByDefault={tuneByDefault} />
 
-      <SiteHeader current="/" />
+      <SiteHeader current="/" end={<ToneToggle initial={tone} />} />
 
       <main data-formations="field,logo,logo-solid">
         {/* V2: the forest hero with the interactive tree (components/hero-tree). Text and buttons stay outside WebGL. */}
