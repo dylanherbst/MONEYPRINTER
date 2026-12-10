@@ -2,47 +2,33 @@ import type { Metadata, Viewport } from 'next';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { InfoShell } from '../cells/info-shell';
 import { EcosystemDiagram } from './ecosystem-diagram';
+import { AGENTS } from '../cells/content';
 
 // The ecosystem: every agent, what it does, who it hands work to, and how it all sits on the client's own business
-// data. Source: InsertAgentic product overview (28 Nov 2026).
+// data. Agent list: app/cells/content.ts (InsertAgentic-Pro, 10 Dec 2026).
 export const metadata: Metadata = {
   title: `Ecosystem · ${site.name}`,
-  description: `How the seven ${site.name} AI employees connect to each other and to your business, with you approving every step.`,
+  description: `How the nine ${site.name} AI employees connect to each other and to your business, with you approving every step.`,
   alternates: siteUrl() ? { canonical: siteUrl('/ecosystem') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
 export const viewport: Viewport = { themeColor: '#05070e' };
 
-type Status = 'live' | 'soon' | 'behind';
-const AGENTS: { name: string; does: string; worksWith: string[]; status: Status }[] = [
-  { name: 'Sales', status: 'live', does: 'Replies to new enquiries from your services and prices, qualifies the customer and holds a time in your calendar.', worksWith: ['Job Manager', 'Integrations', 'Business Optimisation'] },
-  { name: 'Job Manager', status: 'live', does: 'Quotes from your price list, invoices when the work is done and sends polite payment reminders, with correct GST.', worksWith: ['Sales', 'Integrations', 'Business Optimisation'] },
-  { name: 'Business Optimisation', status: 'live', does: 'Reads 18 measures every week and gives up to 8 fixes, each with the reason, then hands each fix to the right agent.', worksWith: ['Every agent'] },
-  { name: 'Integrations', status: 'live', does: 'Connects Stripe, Google Calendar, Xero or a spreadsheet with the least access needed, and turns repeated jobs into automations.', worksWith: ['Stripe', 'Google Calendar', 'Xero', 'Spreadsheets'] },
-  { name: 'Receptionist', status: 'live', does: 'Answers the phone as an AI assistant, takes details and books new customers into your calendar.', worksWith: ['Sales', 'Integrations'] },
-  { name: 'Socials & Marketing', status: 'live', does: 'Plans and drafts posts and campaigns in your own voice. New enquiries go straight to Sales.', worksWith: ['Sales', 'Business Optimisation'] },
-  { name: 'Growth Manager', status: 'behind', does: 'Coordinates the whole team so no two agents ever give conflicting advice about the same customer or job.', worksWith: ['Every agent'] },
-];
-
 const FLOWS = [
-  { title: 'Enquiry to booking', body: 'Sales replies to messages and the Receptionist answers calls. Both hold a time in your calendar.' },
-  { title: 'Booking to paid', body: 'Job Manager quotes, invoices and chases payment. Integrations keeps Stripe and Xero in step.' },
-  { title: 'Every week', body: 'Business Optimisation finds what’s slipping, such as overdue invoices or lapsed customers, and hands each fix to the right agent.' },
-  { title: 'Getting found', body: 'Socials & Marketing drafts posts and campaigns. The enquiries they bring go to Sales.' },
-  { title: 'One voice', body: 'Growth Manager keeps every agent working from the same facts, so customers always get one consistent answer.' },
-  { title: 'You approve', body: 'Every message, quote and action waits for your OK. One switch pauses everything.' },
+  { title: 'Enquiry to booking', body: 'The Receptionist answers calls and messages and books the appointment. Sales qualifies the lead, drafts the quote and follows up.' },
+  { title: 'Booking to paid', body: 'Job Manager runs the job from start to finish: quote, invoice and chasing overdue payments. Integration & Migration keeps your connections working.' },
+  { title: 'Getting found', body: 'Social drafts and schedules posts. Marketing builds customer lists, runs campaigns and asks for reviews. New enquiries go to Sales.' },
+  { title: 'Your industry', body: 'Niche Operations handles attendance, class timetables and members who stop coming, for gyms and similar businesses.' },
+  { title: 'One team lead', body: 'Optimisation reads your records and reports what’s slipping to the Growth Manager, which sets priorities and sends each fix to the right agent.' },
 ];
-
 const BUSINESS = ['Services and prices', 'Customers', 'Jobs and bookings', 'Quotes and invoices', 'Calendar', 'Payment records'];
-
-const TAG: Record<Status, string | null> = { live: null, soon: null, behind: 'Behind the scenes' };
 
 export default function EcosystemPage() {
   return (
-    <InfoShell closing="Seven AI employees. One team behind your business." current="/ecosystem">
+    <InfoShell closing="Nine AI employees. One team behind your business." current="/ecosystem">
       <section className="cells-sec cells-intro" data-chapter="" aria-labelledby="eco-h1">
         <p className="cells-label">Ecosystem</p>
-        <h1 id="eco-h1">Seven AI employees. One connected team.</h1>
+        <h1 id="eco-h1">Nine AI employees. One connected team.</h1>
         <p className="cells-body">Every agent works from the same picture of your business. They hand work to each other, so nothing falls between the cracks, and nothing reaches a customer until you approve it.</p>
       </section>
 
@@ -65,11 +51,10 @@ export default function EcosystemPage() {
         <h2 id="eco-h-team">Who does what, and who they work with.</h2>
         <ul className="cells-cards cells-cards-3">
           {AGENTS.map((a) => (
-            <li key={a.name} className="cells-card">
-              <b>{a.name}</b>
-              {TAG[a.status] && <em className="cells-tag">{TAG[a.status]}</em>}
-              <span>{a.does}</span>
-              <span className="eco-with">Works with: {a.worksWith.join(', ')}</span>
+            <li key={a.id} className="cells-card">
+              <b>{a.title}</b>
+              <span>{a.body}</span>
+              <span className="eco-with">Works with: {a.with.join(', ')}</span>
             </li>
           ))}
         </ul>

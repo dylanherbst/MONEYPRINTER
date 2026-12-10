@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import { AGENTS as TEAM } from '../cells/content';
 
 // Animated, interactive ecosystem map. Pure SVG + CSS (no extra libraries):
 // - the hub glows and ripples, the Growth Manager ring turns, data pulses travel both ways along every live link;
@@ -9,21 +10,23 @@ import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
 // Everything calms down under prefers-reduced-motion.
 
 type Status = 'live' | 'soon';
-type Agent = { id: string; name: string; status: Status; does: string; with: string[]; icon: ReactNode };
+type Agent = { id: string; name: string; status: Status; does: string; with: string[]; withNames: string[]; icon: ReactNode };
 
 type Layout = { w: number; h: number; cx: number; cy: number; hubR: number; ringR: number; font: number; pos: Record<string, [number, number, number]> };
-// [x, y, pill width] per agent, for wide screens and for phones.
-const WIDE: Layout = { w: 760, h: 560, cx: 380, cy: 280, hubR: 104, ringR: 150, font: 16, pos: {
-  sales: [380, 66, 208], jobs: [646, 172, 208], integrations: [646, 388, 208], optimise: [380, 494, 236], socials: [114, 388, 208], receptionist: [114, 172, 208] } };
-// Phones (portrait network, Insert_Agentic_Mobile_Ecosystem brief): the hub in the middle, agents around it.
-// Positions are the brief's percentages of a 340 x 470 canvas, so lines always meet the real nodes.
-const TALL: Layout = { w: 340, h: 470, cx: 170, cy: 215, hubR: 80, ringR: 100, font: 14, pos: {
-  sales: [170, 42, 194], receptionist: [82, 108, 150], jobs: [258, 108, 150],
-  socials: [82, 374, 150], integrations: [258, 374, 150], optimise: [170, 439, 194] } };
+// [x, y, pill width] per agent, for wide screens and for phones. Eight specialists sit around your business; the
+// Growth Manager (the team lead) is the turning ring around the hub.
+const WIDE: Layout = { w: 900, h: 600, cx: 450, cy: 300, hubR: 104, ringR: 150, font: 16, pos: {
+  sales: [450, 55, 196], jobs: [683, 127, 206], niche: [770, 300, 230], optimise: [683, 473, 214],
+  integrations: [450, 545, 280], social: [217, 473, 170], marketing: [130, 300, 190], receptionist: [217, 127, 214] } };
+// Phones: specialists in rows above and below the hub, so every card stays readable at 320px.
+const TALL: Layout = { w: 340, h: 640, cx: 170, cy: 285, hubR: 80, ringR: 100, font: 14, pos: {
+  sales: [170, 42, 194], receptionist: [82, 112, 150], jobs: [258, 112, 150],
+  marketing: [82, 458, 150], social: [258, 458, 150], optimise: [82, 528, 150], integrations: [258, 528, 150],
+  niche: [170, 598, 194] } };
 // Names that need two lines inside the narrower phone cards.
-const TALL_LINES: Record<string, string[]> = { socials: ['Socials &', 'Marketing'] };
+const TALL_LINES: Record<string, string[]> = { integrations: ['Integration &', 'Migration'] };
 // Growth Manager detail (same copy as the ecosystem page).
-const GM = { id: 'growth', name: 'Growth Manager', does: 'Coordinates the whole team so no two agents ever give conflicting advice about the same customer or job.' };
+const GM = { id: 'growth', name: 'Growth Manager', does: 'The team lead. Sets priorities, sends each piece of work to the right specialist and keeps track of results.' };
 
 const I = { // 24px line icons, drawn around (0,0)
   sales: <path d="M-9-7h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H-2l-6 5v-5h-1a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" />,
@@ -31,23 +34,21 @@ const I = { // 24px line icons, drawn around (0,0)
   optimise: <path d="M-10 9h20M-7 5v-5M-1 5v-10M5 5v-6M-8-3l6-5 5 3 6-6" />,
   integrations: <><path d="M-3-11v6M3-11v6M-7-5h14v5a7 7 0 0 1-14 0z" /><path d="M0 7v5" /></>,
   receptionist: <path d="M-8-10h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1-10-8a2 2 0 0 1 2-2z" />,
-  socials: <><path d="M-9-3v6h4l8 5V-8l-8 5z" /><path d="M7-4a5 5 0 0 1 0 8" /></>,
+  marketing: <><path d="M-9-3v6h4l8 5V-8l-8 5z" /><path d="M7-4a5 5 0 0 1 0 8" /></>,
+  social: <path d="M3-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M-9 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M-3.4-1.3l6.8-3.4M-3.4 1.3l6.8 3.4" />,
+  niche: <path d="M-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0" />,
 };
 
-const AGENTS: Agent[] = [
-  { id: 'sales', name: 'Sales', status: 'live', icon: I.sales, does: 'Replies to new enquiries from your services and prices, qualifies the customer and holds a time in your calendar.', with: ['jobs', 'integrations', 'optimise', 'receptionist', 'socials'] },
-  { id: 'jobs', name: 'Job Manager', status: 'live', icon: I.jobs, does: 'Quotes from your price list, invoices when the work is done and chases payment politely, with correct GST.', with: ['sales', 'integrations', 'optimise'] },
-  { id: 'integrations', name: 'Integrations', status: 'live', icon: I.integrations, does: 'Connects Stripe, Google Calendar, Xero or a spreadsheet with the least access needed, and automates repeated jobs.', with: ['sales', 'jobs', 'optimise', 'receptionist'] },
-  { id: 'optimise', name: 'Business Optimisation', status: 'live', icon: I.optimise, does: 'Reads 18 measures every week, gives up to 8 fixes with the reason, and hands each fix to the right agent.', with: ['sales', 'jobs', 'integrations', 'socials'] },
-  { id: 'socials', name: 'Socials & Marketing', status: 'live', icon: I.socials, does: 'Plans and drafts posts and campaigns in your own voice. The enquiries they bring go straight to Sales.', with: ['sales', 'optimise'] },
-  { id: 'receptionist', name: 'Receptionist', status: 'live', icon: I.receptionist, does: 'Answers the phone as an AI assistant, takes details and books new customers into your calendar.', with: ['sales', 'integrations'] },
-];
+// Copy comes from the shared agent list; ids and pills are this map's own.
+const AGENTS: Agent[] = TEAM.filter((t) => t.id !== 'growth').map((t) => ({
+  id: t.id, name: t.title, status: 'live', icon: I[t.id as keyof typeof I], does: t.body, withNames: t.with,
+  with: t.with.map((n) => TEAM.find((x) => x.title === n)?.id).filter((id): id is string => !!id && id !== 'growth'),
+}));
 const BY_ID = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
 
 // Agent-to-agent hand-offs, drawn as arcs bowed away from the hub.
 const PEERS: [string, string][] = [
-  ['sales', 'jobs'], ['jobs', 'integrations'], ['integrations', 'optimise'], ['jobs', 'optimise'],
-  ['receptionist', 'sales'], ['socials', 'sales'], ['socials', 'optimise'],
+  ['receptionist', 'sales'], ['sales', 'jobs'], ['jobs', 'niche'], ['optimise', 'integrations'], ['social', 'marketing'], ['marketing', 'receptionist'],
 ];
 function arc(L: Layout, a: string, b: string) {
   const [ax, ay] = L.pos[a];
@@ -175,8 +176,8 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
 
         {tall && (
           <g className="eco2m-orbits" aria-hidden="true">
-            <ellipse cx={CX} cy={CY} rx="147" ry="185" />
-            <ellipse cx={CX} cy={CY} rx="137" ry="176" transform={`rotate(26 ${CX} ${CY})`} opacity=".6" />
+            <ellipse cx={CX} cy={CY} rx="150" ry="240" />
+            <ellipse cx={CX} cy={CY} rx="140" ry="228" transform={`rotate(26 ${CX} ${CY})`} opacity=".6" />
           </g>
         )}
 
@@ -219,20 +220,12 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
           <circle cx={CX} cy={CY} r={ringR} className="eco2-ring" stroke="url(#eco2-ring)" />
           <circle cx={CX} cy={CY - ringR} r="5" className="eco2-orbit" filter="url(#eco2-glow)" />
         </g>
-        {tall ? (
-          <g className={`eco2-gm-label eco2m-gm${active === 'growth' ? ' is-active' : ''}`} role="button" tabIndex={0}
-            aria-pressed={active === 'growth'} aria-label={`${GM.name}. ${GM.does}`} {...pick('growth')}>
-            <rect x={CX - 82} y={CY + 80} width="164" height="44" rx="13" className="eco2-gm-chip" />
-            <text x={CX} y={CY + 98} className="eco2-gm-title" textAnchor="middle">Growth Manager</text>
-            <text x={CX} y={CY + 115} className="eco2-gm-sub" textAnchor="middle">keeps everyone in sync</text>
-          </g>
-        ) : (
-          <g className="eco2-gm-label">
-            <rect x={CX + ringR + 6} y={CY - 26} width="168" height="50" rx="14" className="eco2-gm-chip" />
-            <text x={CX + ringR + 20} y={CY - 4} className="eco2-gm-title">Growth Manager</text>
-            <text x={CX + ringR + 20} y={CY + 14} className="eco2-gm-sub">keeps everyone in sync</text>
-          </g>
-        )}
+        <g className={`eco2-gm-label eco2m-gm${active === 'growth' ? ' is-active' : ''}`} role="button" tabIndex={0}
+          aria-pressed={active === 'growth'} aria-label={`${GM.name}. ${GM.does}`} {...pick('growth')}>
+          <rect x={CX - 82} y={CY + hubR - 2} width="164" height="44" rx="13" className="eco2-gm-chip" />
+          <text x={CX} y={CY + hubR + 16} className="eco2-gm-title" textAnchor="middle">Growth Manager</text>
+          <text x={CX} y={CY + hubR + 33} className="eco2-gm-sub" textAnchor="middle">team lead</text>
+        </g>
 
         {/* hub */}
         <g className="eco2-hub">
@@ -300,6 +293,14 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
         })}
       </svg>
 
+      {!tall && active === 'growth' && (
+        <div className="eco2-card" role="status" key="growth"
+          style={{ left: '50%', transform: 'translateX(-50%)', top: `${((CY + hubR + 50) / L.h) * 100}%` }}>
+          <p className="eco2-card-name">{GM.name}</p>
+          <p className="eco2-card-does">{GM.does}</p>
+          <p className="eco2-card-with">Works with: every agent</p>
+        </div>
+      )}
       {!tall && current && (() => {
         const [x, y, pw] = L.pos[current.id];
         const above = y > L.h * (tall ? 0.72 : 0.6);
@@ -321,7 +322,7 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
           <div className="eco2-card" style={style} role="status" key={current.id}>
             <p className="eco2-card-name">{current.name}</p>
             <p className="eco2-card-does">{current.does}</p>
-            <p className="eco2-card-with">Works with: {current.with.map((id) => BY_ID[id].name).join(', ')}</p>
+            <p className="eco2-card-with">Works with: {current.withNames.join(', ')}</p>
           </div>
         );
       })()}
@@ -333,7 +334,7 @@ export function EcosystemDiagram({ siteName }: { siteName: string }) {
               <div className="eco2-card eco2-card--dock" key={active}>
                 <p className="eco2-card-name">{active === 'growth' ? GM.name : current!.name}</p>
                 <p className="eco2-card-does">{active === 'growth' ? GM.does : current!.does}</p>
-                <p className="eco2-card-with">Works with: {active === 'growth' ? 'Every agent' : current!.with.map((id) => BY_ID[id].name).join(', ')}</p>
+                <p className="eco2-card-with">Works with: {active === 'growth' ? 'Every agent' : current!.withNames.join(', ')}</p>
               </div>
             ) : (
               <p className="eco2-hint">Tap an agent to see what it does and who it works with. Nothing reaches a customer until you approve it.</p>

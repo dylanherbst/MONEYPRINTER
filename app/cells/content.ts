@@ -15,30 +15,34 @@ export const SIGNUP_TARGET = APP_READY
 /** Sign in to the app; empty (hidden) until the app is live. */
 export const SIGN_IN = APP_READY ? `${site.appUrl}/start/account?mode=login` : '';
 
-/** The agent team, from the InsertAgentic product overview (28 Nov 2026). `soon` shows a "Coming soon" label; `behind` a "Behind the scenes" one. */
-export const AGENTS = [
-  { title: 'Sales', body: 'Replies to new enquiries from your services and prices, qualifies the customer and offers a time.', soon: false },
-  { title: 'Job Manager', body: 'Quotes from your price list, invoices and polite payment reminders, with correct GST.', soon: false },
-  { title: 'Business Optimisation', body: 'Checks 18 measures every week and gives up to 8 fixes, each with the reason.', soon: false },
-  { title: 'Integrations', body: 'Connects Stripe, Google Calendar, Xero or a spreadsheet with the least access needed, and turns repeated jobs into automations.', soon: false },
-  { title: 'Receptionist', body: 'Answers the phone as an AI assistant, takes details and books new customers.', soon: false },
-  { title: 'Socials & Marketing', body: 'Plans and drafts posts and campaigns in your own voice.', soon: false },
-  { title: 'Growth Manager', body: 'Coordinates the team so agents never give conflicting advice about the same customer or job.', soon: false, behind: true },
+/** The nine-agent team, from the InsertAgentic-Pro app (`launch` branch, 10 Dec 2026). The app still marks every agent
+ *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
+export type Agent = { id: string; title: string; body: string; with: string[] };
+export const AGENTS: Agent[] = [
+  { id: 'growth', title: 'Growth Manager', body: 'The team lead. Sets priorities, sends each piece of work to the right specialist and keeps track of results.', with: ['Every agent'] },
+  { id: 'receptionist', title: 'Receptionist', body: 'Answers incoming calls and messages, checks your availability, and books, reschedules and cancels appointments.', with: ['Sales', 'Job Manager', 'Integration & Migration'] },
+  { id: 'sales', title: 'Sales', body: 'Qualifies leads, moves deals forward, drafts quotes and follows up.', with: ['Receptionist', 'Job Manager', 'Marketing', 'Social'] },
+  { id: 'marketing', title: 'Marketing', body: 'Builds customer lists, drafts campaigns and schedules them once you approve, and asks customers for reviews.', with: ['Social', 'Sales', 'Niche Operations'] },
+  { id: 'social', title: 'Social', body: 'Drafts social posts from ideas and research, and schedules them once you approve.', with: ['Marketing', 'Sales'] },
+  { id: 'jobs', title: 'Job Manager', body: 'Runs each job from start to finish: quotes, invoices, chasing overdue payments and memberships.', with: ['Sales', 'Receptionist', 'Integration & Migration', 'Niche Operations'] },
+  { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
+  { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
+  { id: 'niche', title: 'Niche Operations', body: 'Handles the work specific to your industry, like attendance, class timetables and members who stop coming, for gyms and similar businesses.', with: ['Job Manager', 'Marketing'] },
 ];
 
 /** What the team handles today. */
 export const ROUTES = [
-  { title: 'Answer every enquiry', body: 'Sales drafts a reply from your real services and prices and offers a time.' },
+  { title: 'Answer every enquiry', body: 'The Receptionist answers calls and messages and books the appointment. Sales qualifies the lead and follows up.' },
   { title: 'Quote and get paid', body: 'Job Manager drafts quotes, invoices and payment reminders. Customers accept quotes through a link.' },
-  { title: 'Find where you’re losing money', body: 'Business Optimisation spots overdue invoices, forgotten quotes and lapsed customers every week.' },
+  { title: 'Find where you’re losing money', body: 'Optimisation reads your records, spots what’s slipping and tells the Growth Manager, who sends each fix to the right agent.' },
 ];
 
 /** How it works for the owner. */
 export const STEPS = [
-  { title: 'A customer enquires', body: 'Sales drafts the reply and offers a time.' },
+  { title: 'A customer enquires', body: 'The Receptionist answers and books a time. Sales qualifies the lead and follows up.' },
   { title: 'The job is booked', body: 'Job Manager drafts the quote from your confirmed prices. The customer accepts through a link.' },
   { title: 'The work is done', body: 'Job Manager drafts the invoice and payment reminders. Stripe and Xero stay in sync.' },
-  { title: 'Every week', body: 'Business Optimisation finds what’s slipping and hands each fix to the right agent.' },
+  { title: 'In the background', body: 'Optimisation finds what’s slipping. The Growth Manager sets priorities and hands each fix to the right agent.' },
   { title: 'You approve', body: 'Nothing is sent, booked or charged without your OK.' },
 ];
 
@@ -46,17 +50,17 @@ export const STEPS = [
 export type Plan = { id: string; title: string; price: string; amount: number; audience: string; body: string; tier: number; includes: string[]; popular?: boolean };
 export const PLANS: Plan[] = [
   { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 3, audience: 'For sole traders getting started',
-    body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Business Optimisation'] },
-  { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 5, popular: true, audience: 'For growing businesses',
-    body: 'Connect your tools and keep your socials busy.', includes: ['Everything in Starter', 'Integrations', 'Socials & Marketing'] },
-  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 7, audience: 'For businesses that live on the phone',
-    body: 'Your full Agentic AI team, phones included.', includes: ['Everything in Growth', 'Receptionist', 'All six agents kept in sync by the Growth Manager'] },
+    body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Optimisation'] },
+  { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 6, popular: true, audience: 'For growing businesses',
+    body: 'Bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social'] },
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 9, audience: 'For businesses that live on the phone',
+    body: 'Your full nine-agent team, phones included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Growth Manager leading all nine agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
-  'Sales: replies to every enquiry', 'Job Manager: quotes, invoices, payment reminders', 'Business Optimisation: finds lost money',
-  'Integrations: Stripe, Calendar, Xero', 'Socials & Marketing: posts and campaigns',
-  'Receptionist: answers calls and books', 'Growth Manager keeps every agent in sync',
+  'Sales: qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
+  'Integration & Migration: connections and contact import', 'Marketing: campaigns and review requests', 'Social: posts drafted and scheduled',
+  'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
 ];
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
@@ -66,7 +70,7 @@ export const OFFER_NOTE = 'Prices are per month in AUD. Founders list members ge
 
 export const FAQS = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
-  { q: 'What does it do today?', a: 'Sales replies to enquiries, Job Manager quotes, invoices and chases payments, Business Optimisation finds where you’re losing money, and Integrations connects Stripe, Google Calendar, Xero or a spreadsheet, Receptionist answers the phone and books new customers, and Socials & Marketing plans and drafts your posts and campaigns.' },
+  { q: 'What does it do today?', a: 'Nine agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, and Niche Operations handles industry work like class timetables and attendance.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
   { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD. Founders list members get our founders discount for their whole first year, and every plan starts with a 14-day free trial.' },
