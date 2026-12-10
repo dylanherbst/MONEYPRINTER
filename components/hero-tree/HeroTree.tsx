@@ -33,10 +33,16 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
     const nav = navigator as Navigator & { deviceMemory?: number };
     const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 3;
     let disposed = false;
-    let scene: { dispose: () => void; setParallax: (x: number, y: number) => void } | null = null;
+    let scene: { dispose: () => void; setParallax: (x: number, y: number) => void; setScroll: (p: number) => void } | null = null;
 
     // The menu turns light while it sits over the dark hero.
     const header = document.querySelector<HTMLElement>('.cells-top');
+    // Scrolling past the hero dissolves the tree; the page's cells take over below it.
+    const onScroll = () => {
+      const r = hero.getBoundingClientRect();
+      scene?.setScroll(-r.top / (r.height * 0.55));
+      setTone();
+    };
     const setTone = () => {
       if (!header || tone === 'light') return;
       const over = hero.getBoundingClientRect().bottom > 72;
@@ -44,7 +50,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
       else if (!over && header.dataset.onDark) delete header.dataset.onDark;
     };
     setTone();
-    window.addEventListener('scroll', setTone, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     // Mouse parallax: eased, written as CSS variables (no React state) and passed to the 3D camera.
     let raf = 0; const want = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
@@ -74,7 +80,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
         if (disposed) return;
         scene = createTreeScene({
           canvas: cv, image: im, mobile, lowEnd, light: tone === 'light',
-          onReady: () => el.setAttribute('data-live', ''),
+          onReady: () => { el.setAttribute('data-live', ''); onScroll(); },
           onFail: () => el.removeAttribute('data-live'),
         });
       } catch (err) {
@@ -89,7 +95,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', setTone);
+      window.removeEventListener('scroll', onScroll);
       hero.removeEventListener('pointermove', onPointer);
       if (header) delete header.dataset.onDark;
       el.removeAttribute('data-live'); // the still image covers the swap until the new scene's first frame

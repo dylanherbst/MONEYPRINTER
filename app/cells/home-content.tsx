@@ -12,13 +12,13 @@ import './cells.css';
 export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 'light'; tuneByDefault: boolean }) {
   return (
     <div className={`cells ${fontVars}`} data-tone="light">
-      <CellsStage tuneByDefault={tuneByDefault} />
+      <CellsStage tuneByDefault={tuneByDefault} tone={tone} />
 
       <SiteHeader current="/" end={<ToneToggle initial={tone} />} />
 
-      <main data-formations="field,logo,logo-solid">
+      <main data-formations="tree,helix,logo,logo-solid">
         {/* V2: the forest hero with the interactive tree (components/hero-tree). Text and buttons stay outside WebGL. */}
-        <section className="cells-ch cells-ch-hero v2-hero" data-tone={tone} data-chapter="field" data-logo="" aria-labelledby="cells-h1">
+        <section className="cells-ch cells-ch-hero v2-hero" data-tone={tone} data-chapter="tree" aria-labelledby="cells-h1">
           <HeroTree tone={tone} />
           <div className="cells-copy v2-copy">
             <p className="cells-kicker"><span className="cells-dot" aria-hidden="true" />{site.name}: {site.descriptor}</p>
@@ -43,14 +43,15 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
         </section>
 
 
-        {/* Not a chapter. The layered 3D ecosystem (components/ecosystem-3d); the circular map stays on /ecosystem. */}
-        <section className="cells-pain cells-eco" id="ecosystem" aria-labelledby="cells-h-eco">
+        {/* The helix chapter: the cells hold the DNA strand here and become the logo by the Getting paid heading.
+            The layered 3D ecosystem (components/ecosystem-3d); the circular map stays on /ecosystem. */}
+        <section className="cells-pain cells-eco" id="ecosystem" data-chapter="helix" data-logo="" aria-labelledby="cells-h-eco">
           <div className="cells-copy">
             <p className="cells-label">Your AI team</p>
             <h2 id="cells-h-eco">Seven AI employees. One connected team.</h2>
           </div>
           <div className="cells-eco3d">
-            <EcosystemSection />
+            <EcosystemSection tone={tone} />
           </div>
           <a className="cells-link" href="/ecosystem">See the full ecosystem</a>
         </section>

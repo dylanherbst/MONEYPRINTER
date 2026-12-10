@@ -2,6 +2,7 @@
 // the scene then spins each formation around its local y axis and tilts it towards the camera.
 // Sizes are authored for a phone screen: about 2 units wide and 5 tall is what fits.
 import { logoMask } from './logo-mask';
+import { treeMask } from './tree-mask';
 
 export interface Formation {
   id: string;
@@ -221,8 +222,31 @@ const logo: Formation = {
 /** The same cells, held still while they fuse into the solid logo (purple first, then the brand colours). */
 const logoSolid: Formation = { ...logo, id: 'logo-solid', calm: true };
 
+/** The hero tree in cells (V2 home): its silhouette, about 2.7 units tall, with a little depth. The cells are
+ * revealed beneath the hero as it scrolls away, already twisting from the tree into the helix. */
+const tree: Formation = {
+  id: 'tree', spin: 0, sway: 0.25, tilt: 0, lift: 0.15, side: true,
+  make(n, rand) {
+    const { width: w, height: h, bits } = treeMask;
+    const bin = atob(bits);
+    const cells: number[] = [];
+    for (let i = 0; i < w * h; i++) if ((bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1) cells.push(i);
+    const unit = 2.7 / h;
+    const out = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const c = cells[Math.floor(rand() * cells.length)];
+      const px = (c % w) + rand(), py = Math.floor(c / w) + rand();
+      const canopy = py < h * 0.62 ? 1 : 0.35;
+      out[i * 3] = (px - w / 2) * unit;
+      out[i * 3 + 1] = (h / 2 - py) * unit;
+      out[i * 3 + 2] = gauss(rand) * 0.12 * canopy;
+    }
+    return out;
+  },
+};
+
 /** Formations not in the sequence right now, kept so they can come back: ring, galaxy. */
-export const spareFormations: Formation[] = [ring, galaxy];
+export const spareFormations: Formation[] = [ring, galaxy, tree];
 
 // The cells form the logo by the end of step 3, then fuse into the solid logo through the Getting paid chapter.
 export const formations: Formation[] = [field, vortex, helix, horizon, logo, logoSolid];

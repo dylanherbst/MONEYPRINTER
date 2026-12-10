@@ -22,6 +22,13 @@ export interface CellSettings {
 
 export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd', count: 14, size: 1, speed: 1, wave: 'ece6ff', waveAmt: 0.8 };
 
+/** V2 home looks that follow the hero's light/dark switch: the page matches the hero and the cells take the
+ * colour of the tree's blossoms (blue-violet at night, pink in the morning). */
+export const toneLooks: Record<'dark' | 'light', Partial<CellSettings>> = {
+  dark: { bg: '05070e', c1: '7c6cf6', c2: '6aa6ff', wave: '161538' },
+  light: { bg: 'f3f0f6', c1: 'db2777', c2: 'f9a8d4', wave: 'f6e4ee' },
+};
+
 export const presets: { name: string; values: Partial<CellSettings> }[] = [
   { name: 'White and purple', values: { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd', wave: 'ece6ff' } },
   { name: 'Lavender mist', values: { bg: 'f6f3ff', c1: '7c3aed', c2: 'f0abfc', wave: 'e4dbff' } },
@@ -39,15 +46,15 @@ export const limits = {
 const HEX = /^[0-9a-f]{6}$/i;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function readSettings(search: string): CellSettings {
+export function readSettings(search: string, base: CellSettings = defaults): CellSettings {
   const p = new URLSearchParams(search);
   const hex = (k: 'bg' | 'c1' | 'c2' | 'wave') => {
     const v = (p.get(k) ?? '').replace('#', '');
-    return HEX.test(v) ? v.toLowerCase() : defaults[k];
+    return HEX.test(v) ? v.toLowerCase() : base[k];
   };
   const num = (k: keyof typeof limits) => {
     const v = Number(p.get(k));
-    return p.has(k) && Number.isFinite(v) ? clamp(v, limits[k].min, limits[k].max) : defaults[k];
+    return p.has(k) && Number.isFinite(v) ? clamp(v, limits[k].min, limits[k].max) : base[k];
   };
   return {
     bg: hex('bg'), c1: hex('c1'), c2: hex('c2'), count: num('count'), size: num('size'), speed: num('speed'),

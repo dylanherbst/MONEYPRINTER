@@ -2,7 +2,10 @@
 // Each cell keeps its index across formations, so a morph is every cell travelling to its new place,
 // staggered a little per cell so the change ripples instead of snapping.
 import * as THREE from 'three';
-import { formations, seeded } from './shapes';
+import { formations as mainFormations, seeded, spareFormations } from './shapes';
+
+// Every shape a page can name: the default sequence first (its indices are the default order), then the spares.
+const formations = [...mainFormations, ...spareFormations];
 import type { CellSettings } from './settings';
 
 const vertex = /* glsl */ `
@@ -203,11 +206,11 @@ export class CellsScene {
   }
 
   /** Indices into `formations` this page morphs through, in order (default: all of them). */
-  private seq: number[] = formations.map((_, i) => i);
+  private seq: number[] = mainFormations.map((_, i) => i);
   /** A page can name its own sequence of formation ids, e.g. ['field', 'logo', 'logo-solid']. */
   setSequence(ids: string[] | null): void {
     const picked = (ids ?? []).map((id) => formations.findIndex((f) => f.id === id)).filter((i) => i >= 0);
-    this.seq = picked.length >= 2 ? picked : formations.map((_, i) => i);
+    this.seq = picked.length >= 2 ? picked : mainFormations.map((_, i) => i);
     this.segment = -1;
   }
   get formationCount(): number { return this.seq.length; }

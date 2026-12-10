@@ -102,7 +102,7 @@ void main() {
 export const PARTICLE_VERT = /* glsl */ `
 attribute vec3 aColor;
 attribute vec4 aSeed; // x: random, y: group spread, z: size px, w: brightness
-uniform float uTime, uDpr, uHover;
+uniform float uTime, uDpr, uHover, uScroll;
 uniform vec2 uPointer;
 uniform vec3 uTree;
 uniform float uRepelR, uRepelS;
@@ -121,6 +121,8 @@ void main() {
                    sin(home.x * 1.9 + home.y * 2.3 - t * .6)) * .6;
   float H = uTree.y;
   vec3 p = home + freed * aSeed.y * H * (outward * .8 + flow + vec3(.04, .1, 0.));
+  // Scrolling away lifts the grains up and out, as if they rise off the page into the cells below.
+  p += freed * uScroll * uScroll * H * vec3(out2 * .35, .2) + freed * uScroll * H * vec3(0., .18 + .25 * s, 0.);
   // Cursor repulsion: freed particles slide away from the pointer.
   vec2 d = p.xy - uPointer;
   float r = length(d);
@@ -133,7 +135,7 @@ void main() {
   vColor = aColor;
   vGlow = step(2.3, aSeed.z);
   // Grains that wander far read as faint dust, so the close ones carry the silhouette.
-  vAlpha = freed * aSeed.w * smoothstep(0., .06, uAmount) * mix(1., .55, smoothstep(.01, .05, aSeed.y));
+  vAlpha = freed * aSeed.w * smoothstep(0., .06, uAmount) * mix(1., .55, smoothstep(.01, .05, aSeed.y)) * (1. - smoothstep(.7, 1., uScroll));
 }
 `;
 

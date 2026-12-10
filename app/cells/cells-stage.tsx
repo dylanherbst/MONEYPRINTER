@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CellsScene } from './_scene/cells-scene';
-import { defaults, limits, luminance, presets, readSettings, writeSettings, type CellSettings } from './_scene/settings';
+import { defaults, limits, luminance, presets, readSettings, toneLooks, writeSettings, type CellSettings } from './_scene/settings';
+import { TONE_EVENT, savedTone, type Tone } from '@/components/hero-tree/ToneToggle';
 
 const smooth = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
@@ -12,7 +13,8 @@ const smooth = (e0: number, e1: number, x: number) => {
  * The fixed cell canvas behind the page plus the Tune panel. Scroll position picks the formation: each chapter holds
  * its formation while you read, then morphs into the next one in the last part of the chapter.
  */
-export function CellsStage({ tuneByDefault = true }: { tuneByDefault?: boolean }) {
+/** `tone` (V2 home only) makes the page and the cells follow the hero's light/dark switch. */
+export function CellsStage({ tuneByDefault = true, tone }: { tuneByDefault?: boolean; tone?: Tone }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<CellsScene | null>(null);
   const settingsRef = useRef<CellSettings>(defaults);
@@ -36,19 +38,24 @@ export function CellsStage({ tuneByDefault = true }: { tuneByDefault?: boolean }
   }, []);
 
   useEffect(() => {
-    const initial = readSettings(window.location.search);
+    const base = (t: Tone | undefined): CellSettings => (t ? { ...defaults, ...toneLooks[t] } : defaults);
+    const initial = readSettings(window.location.search, base(tone ? savedTone(tone) : undefined));
     const params = new URLSearchParams(window.location.search);
     setShowTune(params.has('tune') ? params.get('tune') !== '0' : tuneByDefault);
     setSettings(initial);
     applyLook(initial);
+    // Follow the hero's light/dark switch (anything set in the address still wins).
+    const onTone = (e: Event) => { const s = readSettings(window.location.search, base((e as CustomEvent<Tone>).detail)); setSettings(s); applyLook(s); };
+    if (tone) window.addEventListener(TONE_EVENT, onTone);
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return () => window.removeEventListener(TONE_EVENT, onTone);
     const probe = document.createElement('canvas');
-    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) { setFallback(true); return; }
+    const offTone = () => window.removeEventListener(TONE_EVENT, onTone);
+    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) { setFallback(true); return offTone; }
 
     let scene: CellsScene;
-    try { scene = new CellsScene(canvas); } catch { setFallback(true); return; }
+    try { scene = new CellsScene(canvas); } catch { setFallback(true); return offTone; }
     sceneRef.current = scene;
     applyLook(settingsRef.current);
 
@@ -168,10 +175,11 @@ export function CellsStage({ tuneByDefault = true }: { tuneByDefault?: boolean }
       window.removeEventListener('resize', measure);
       window.visualViewport?.removeEventListener('resize', measure);
       document.removeEventListener('visibilitychange', onVisibility);
+      offTone();
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [applyLook, tuneByDefault]);
+  }, [applyLook, tuneByDefault, tone]);
 
   const update = (patch: Partial<CellSettings>) => {
     const next = { ...settingsRef.current, ...patch };

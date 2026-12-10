@@ -27,7 +27,7 @@ export type TreeSceneOptions = {
   onFail: () => void;
 };
 
-export type TreeScene = { dispose: () => void; setParallax: (x: number, y: number) => void };
+export type TreeScene = { dispose: () => void; setParallax: (x: number, y: number) => void; setScroll: (p: number) => void };
 
 let seed = 1337;
 const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
@@ -106,7 +106,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
     uMap: { value: texture }, uTree: { value: treeVec }, uTime: { value: 0 },
     uBrush: { value: new THREE.Vector2(0, CY) }, uAmount: { value: 0 },
     uAmbient: { value: reduced ? 0 : 1 }, uDpr: { value: 1 }, uLightTheme: { value: light ? 1 : 0 },
-    uWater: { value: CFG.environment.waterline },
+    uWater: { value: CFG.environment.waterline }, uScroll: { value: 0 },
   };
 
   // 1. The solid tree.
@@ -232,7 +232,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
   // ---- interaction -------------------------------------------------------------------------------------------------
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
   const aim = new THREE.Vector2(0, CY);
-  let active = false, holdTimer = 0;
+  let active = false, holdTimer = 0, scrollP = 0, hoverAmt = 0;
   const FULL = 1.85; // amount that carries the erosion front past the far edge of the tree
   function worldAt(clientX: number, clientY: number) {
     const r = canvas.getBoundingClientRect();
@@ -291,9 +291,13 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
     shared.uTime.value += dt;
     // The erosion front sweeps at a steady pace: across the whole tree in 0.8 s, back home in 1.4 s.
     const goal = active ? FULL : 0;
-    const a = shared.uAmount.value;
+    const a = hoverAmt;
     const speed = FULL * (goal > a ? upRate : downRate) / 3;
-    shared.uAmount.value = goal > a ? Math.min(goal, a + speed * dt) : Math.max(goal, a - speed * dt);
+    hoverAmt = goal > a ? Math.min(goal, a + speed * dt) : Math.max(goal, a - speed * dt);
+    // Scrolling away from the hero dissolves the tree too (from the trunk outwards); hover adds to it.
+    shared.uAmount.value = Math.max(hoverAmt, scrollP * FULL);
+    if (scrollP > 0 && !active) aim.set(0, CY - H * 0.05);
+    shared.uScroll.value = scrollP;
     shared.uBrush.value.lerp(aim, 1 - Math.exp(-CFG.dissolve.brushRate * dt));
     hover.value += ((active ? 1 : 0) - hover.value) * (1 - Math.exp(-6 * dt));
     particles.visible = shared.uAmount.value > 0;
@@ -304,7 +308,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
     frames++; slow += dt * 1000 > CFG.quality.slowFrameMs ? 1 : 0;
     if (frames >= 120) { if (slow > 70 && maxDpr > 1) { maxDpr = 1; resize(); } frames = 0; slow = 0; }
     // Idle animation runs continuously while on screen; with reduced motion it renders only on change.
-    if (!reduced || active || shared.uAmount.value > 0) wake();
+    if (!reduced || active || hoverAmt > 0) wake();
   }
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { prev = performance.now(); wake(); } }, { threshold: 0 });
   io.observe(canvas);
@@ -316,6 +320,7 @@ export function createTreeScene(opts: TreeSceneOptions): TreeScene {
 
   return {
     setParallax(x: number, y: number) { parallax.set(x, y); wake(); },
+    setScroll(p: number) { const v = reduced ? 0 : Math.min(1, Math.max(0, p)); if (v !== scrollP) { scrollP = v; wake(); } },
     dispose() {
       alive = false; cancelAnimationFrame(raf); window.clearTimeout(holdTimer);
       ro.disconnect(); io.disconnect();
