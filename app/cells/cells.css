@@ -112,6 +112,13 @@
 .cells-top { transition: background-color .2s ease, box-shadow .2s ease; padding-bottom: 10px; }
 /* The header bar is transparent on every page: no fill, blur or divider behind the nav. */
 .cells-top, .cells-top[data-solid] { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* Light frosted glass behind the header: blurs whatever is underneath and fades out at its bottom edge,
+   so it blends into the page with no hard line. */
+.cells-top::before { content: ''; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25);
+  background: linear-gradient(to bottom, var(--top-glass, rgb(255 255 255 / .05)), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.cells[data-tone='light'] .cells-top:not([data-on-dark]) { --top-glass: rgb(255 255 255 / .5); }
 .cells-body { font-size: 1.12rem; line-height: 1.55; color: var(--cells-ink-2); max-width: 34rem; }
 .cells-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 30rem; }
 .cells-vs { display: grid; gap: 4px; padding: 14px; border-radius: 18px; text-align: left; border: 1px solid var(--cells-line); background: color-mix(in srgb, var(--cells-bg) 70%, transparent); }
