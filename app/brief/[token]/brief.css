@@ -1,0 +1,72 @@
+/* Client brief form, in the inner-page glass look (both tones). */
+.brief-intro h1 { margin: 0; font: 700 clamp(2rem, 4.5vw, 3rem)/1.05 var(--cells-head); letter-spacing: -0.03em; }
+.brief-intro p { margin: 0; max-width: 46rem; font-size: 1.08rem; line-height: 1.55; color: var(--cells-ink-2); }
+.brief-intro .brief-calm { color: var(--cells-ink); font-weight: 600; }
+.brief-form { display: grid; gap: 18px; width: 100%; }
+.brief-sec { position: relative; }
+.brief-num { margin: 0; font: 700 .95rem var(--cells-head); color: var(--cells-accent); }
+.brief-sec h2 { margin: 0; font: 650 clamp(1.4rem, 2.6vw, 1.8rem) var(--cells-head); letter-spacing: -0.02em; }
+.brief-intro-text, .brief-outro { margin: 0; max-width: 46rem; line-height: 1.5; color: var(--cells-ink-2); }
+.brief-outro { font-style: italic; }
+.brief-fields { display: grid; gap: 18px 22px; margin-top: 6px; }
+@media (min-width: 820px) { .brief-fields { grid-template-columns: 1fr 1fr; } .brief-field:has(textarea), .brief-choices, .brief-files { grid-column: 1 / -1; } }
+.brief-field { display: grid; gap: 6px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.brief-q { font-weight: 650; font-size: 1rem; color: var(--cells-ink); padding: 0; }
+.brief-req { font-weight: 500; color: var(--cells-ink-2); }
+.brief-hint { font-size: .88rem; color: var(--cells-ink-2); }
+.brief-form input[type='text'], .brief-form input[type='email'], .brief-form input[type='tel'], .brief-form input[type='url'], .brief-form textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 14px; font: inherit; font-size: 1rem; color: var(--cells-ink);
+  background: color-mix(in srgb, var(--cells-bg) 55%, transparent); border: 1px solid color-mix(in srgb, var(--cells-ink) 18%, transparent); }
+.brief-form textarea { resize: vertical; min-height: 96px; line-height: 1.45; }
+.brief-form input:focus-visible, .brief-form textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--cells-accent) 70%, transparent); outline-offset: 1px; border-color: var(--cells-accent); }
+.brief-form ::placeholder { color: color-mix(in srgb, var(--cells-ink) 40%, transparent); }
+.brief-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.brief-choices legend { width: 100%; margin-bottom: 8px; }
+.brief-choices .brief-hint { width: 100%; }
+.brief-choice { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--cells-ink) 18%, transparent); background: color-mix(in srgb, var(--cells-bg) 40%, transparent); }
+.brief-choice:has(input:checked) { border-color: var(--cells-accent); background: color-mix(in srgb, var(--cells-accent) 18%, transparent); }
+.brief-choice:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--cells-accent) 70%, transparent); outline-offset: 2px; }
+.brief-choice input, .brief-design input { width: 18px; height: 18px; margin: 0; accent-color: var(--cells-accent); }
+.brief-designs { display: grid; gap: 10px; margin: 6px 0 0; padding: 0; border: 0; }
+@media (min-width: 820px) { .brief-designs { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } .brief-designs legend { grid-column: 1 / -1; } }
+.brief-designs legend { margin-bottom: 8px; }
+.brief-design { position: relative; display: grid; gap: 6px; align-content: start; padding: 16px 16px 16px 46px; border-radius: 18px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--cells-ink) 16%, transparent); background: color-mix(in srgb, var(--cells-bg) 40%, transparent); }
+.brief-design input { position: absolute; left: 16px; top: 18px; }
+.brief-design.is-on { border-color: var(--cells-accent); background: color-mix(in srgb, var(--cells-accent) 16%, transparent); }
+.brief-design:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--cells-accent) 70%, transparent); outline-offset: 2px; }
+.brief-design span { font-size: .92rem; color: var(--cells-ink-2); line-height: 1.4; }
+.brief-design a { font-weight: 650; color: var(--cells-accent); width: fit-content; }
+.brief-drop { position: relative; display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 1.5px dashed color-mix(in srgb, var(--cells-accent) 70%, transparent); font-weight: 700; cursor: pointer; color: var(--cells-ink); }
+.brief-drop:hover { background: color-mix(in srgb, var(--cells-accent) 12%, transparent); }
+.brief-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.brief-drop:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--cells-accent) 70%, transparent); outline-offset: 2px; }
+.brief-up { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.brief-up li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; font-size: .92rem;
+  background: color-mix(in srgb, var(--cells-bg) 45%, transparent); border: 1px solid color-mix(in srgb, var(--cells-ink) 12%, transparent); }
+.brief-up li i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--cells-accent); transition: width .2s ease; }
+.brief-up-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brief-up-meta { color: var(--cells-ink-2); white-space: nowrap; }
+.brief-up li.is-done .brief-up-meta::before { content: '✓ '; color: var(--cells-accent); font-weight: 800; }
+.brief-up li.is-error { border-color: #e5484d; }
+.brief-up li.is-error .brief-up-meta { color: #e5484d; white-space: normal; }
+.brief-up button { border: 0; background: none; padding: 6px; font: inherit; font-size: .85rem; font-weight: 650; color: var(--cells-ink-2); cursor: pointer; text-decoration: underline; }
+.brief-send { justify-items: start; }
+.brief-send .cells-btn:disabled { opacity: .6; cursor: progress; }
+.brief-error { margin: 0; padding: 10px 14px; border-radius: 12px; color: #fff; background: #c2373c; font-weight: 600; }
+.brief-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.brief-done h2 { margin: 0; font: 650 1.8rem var(--cells-head); }
+.brief-done p { margin: 0; max-width: 40rem; line-height: 1.55; color: var(--cells-ink-2); }
+/* The site's general form rules add top margins; inside the brief the field's own gap sets the spacing. */
+.brief-form .brief-field > *, .brief-form .brief-field > legend { margin: 0; }
+.brief-form .brief-choices > legend { margin-bottom: 8px; }
+.brief-form .brief-designs > legend { margin-bottom: 8px; }
+/* One input style for every box (the sign-up form's input rules otherwise restyle some types). */
+.cells .cells-info .brief-form :is(input[type='text'], input[type='email'], input[type='tel'], input[type='url'], textarea) {
+  margin: 0; box-shadow: none; border-radius: 14px; color: var(--cells-ink); }
+.cells[data-tone='dark'] .cells-info .brief-form :is(input[type='text'], input[type='email'], input[type='tel'], input[type='url'], textarea) {
+  background: rgb(10 7 26 / .5); border: 1px solid rgb(255 255 255 / .16); }
+.cells[data-tone='light'] .cells-info .brief-form :is(input[type='text'], input[type='email'], input[type='tel'], input[type='url'], textarea) {
+  background: rgb(255 255 255 / .85); border: 1px solid rgb(76 40 160 / .18); }
