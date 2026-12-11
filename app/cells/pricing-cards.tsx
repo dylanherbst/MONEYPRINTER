@@ -1,9 +1,11 @@
 import { PLANS, PLAN_FEATURES, PRICES_NOTE, perDay } from './content';
+import { PlanMore } from './plan-more';
 
 /**
  * The three plans, laid out the way three-tier subscriptions convert best: the middle plan is the recommended
  * one (raised, labelled, strongest button); every card lists the same features so the step up is obvious;
  * the price is large with a per-day figure; each card has its own button; the safety net sits right under them.
+ * Cards stay short: the full feature list opens with "See what’s included" (all three open together).
  * `href(planId)` says where each plan's button goes.
  */
 export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: string) => string; headingTag?: 'h2' | 'h3' }) {
@@ -20,13 +22,15 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
             <a className={`plan-cta${p.popular ? ' is-primary' : ''}`} href={href(p.id)}>Choose {p.title}</a>
             <p className="plan-trial">14-day free trial, then {p.price}/month</p>
             <p className="plan-body">{p.body}</p>
-            <ul className="plan-features">
-              {PLAN_FEATURES.map((f, i) => (
-                <li key={f} className={i < p.tier ? 'is-in' : 'is-out'}>
-                  <span className="sr-only">{i < p.tier ? 'Included: ' : 'Not included: '}</span>{f}
-                </li>
-              ))}
-            </ul>
+            <PlanMore summary={`See what’s included (${p.tier} of ${PLAN_FEATURES.length} agents)`}>
+              <ul className="plan-features">
+                {PLAN_FEATURES.map((f, i) => (
+                  <li key={f} className={i < p.tier ? 'is-in' : 'is-out'}>
+                    <span className="sr-only">{i < p.tier ? 'Included: ' : 'Not included: '}</span>{f}
+                  </li>
+                ))}
+              </ul>
+            </PlanMore>
           </li>
         ))}
       </ul>
