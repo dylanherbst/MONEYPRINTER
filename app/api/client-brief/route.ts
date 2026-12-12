@@ -98,7 +98,7 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
         body: JSON.stringify({
-          from: process.env.BRIEF_EMAIL_FROM || 'InsertAgentic briefs <onboarding@resend.dev>',
+          from: process.env.BRIEF_EMAIL_FROM || 'InsertAgentic <briefs@insertagentic.com>',
           to: [BRIEF_EMAIL_TO],
           reply_to: answers.email,
           subject: `Website brief: ${business}`,
