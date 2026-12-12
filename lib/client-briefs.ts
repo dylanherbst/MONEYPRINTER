@@ -9,7 +9,7 @@ export const BRIEF_INVITES: Record<string, { client: string; trade: 'carpentry' 
   'd736n3FNX3zg7ZssQn2bjQ': { client: 'Carpentry website and logo client', trade: 'carpentry' },
 };
 
-export const BRIEF_EMAIL_TO = 'found@insertagentic.com';
+export const BRIEF_EMAIL_TO = 'founder@insertagentic.com';
 
 export function briefInvite(token: string | null | undefined) {
   return token && Object.hasOwn(BRIEF_INVITES, token) ? BRIEF_INVITES[token] : null;
