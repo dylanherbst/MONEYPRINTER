@@ -8,7 +8,7 @@ import { AGENTS } from '../cells/content';
 // data. Agent list: app/cells/content.ts (InsertAgentic-Pro, 10 Dec 2026).
 export const metadata: Metadata = {
   title: `Ecosystem · ${site.name}`,
-  description: `How the nine ${site.name} AI employees connect to each other and to your business, with you approving every step.`,
+  description: `How the ten ${site.name} AI employees connect to each other and to your business, with you approving every step.`,
   alternates: siteUrl() ? { canonical: siteUrl('/ecosystem') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
@@ -18,6 +18,7 @@ const FLOWS = [
   { title: 'Enquiry to booking', body: 'The Receptionist answers calls and messages and books the appointment. Sales qualifies the lead, drafts the quote and follows up.' },
   { title: 'Booking to paid', body: 'Job Manager runs the job from start to finish: quote, invoice and chasing overdue payments. Integration & Migration keeps your connections working.' },
   { title: 'Getting found', body: 'Social drafts and schedules posts. Marketing builds customer lists, runs campaigns and asks for reviews. New enquiries go to Sales.' },
+  { title: 'Your books', body: 'On Pro, the Bookkeeper matches bank lines, turns receipts into bills and prepares payment batches, month-end and BAS figures. You approve every step.' },
   { title: 'Your industry', body: 'Niche Operations handles attendance, class timetables and members who stop coming, for gyms and similar businesses.' },
   { title: 'One team lead', body: 'Optimisation reads your records and reports what’s slipping to the Growth Manager, which sets priorities and sends each fix to the right agent.' },
 ];
@@ -25,10 +26,10 @@ const BUSINESS = ['Services and prices', 'Customers', 'Jobs and bookings', 'Quot
 
 export default function EcosystemPage() {
   return (
-    <InfoShell closing="Nine AI employees. One team behind your business." current="/ecosystem">
+    <InfoShell closing="Ten AI employees. One team behind your business." current="/ecosystem">
       <section className="cells-sec cells-intro" data-chapter="" aria-labelledby="eco-h1">
         <p className="cells-label">Ecosystem</p>
-        <h1 id="eco-h1">Nine AI employees. One connected team.</h1>
+        <h1 id="eco-h1">Ten AI employees. One connected team.</h1>
         <p className="cells-body">Every agent works from the same picture of your business. They hand work to each other, so nothing falls between the cracks, and nothing reaches a customer until you approve it.</p>
       </section>
 

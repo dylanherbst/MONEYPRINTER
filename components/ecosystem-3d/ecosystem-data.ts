@@ -49,12 +49,13 @@ export const LAYERS: EcoLayer[] = [
     ],
   },
   {
-    id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Eight specialist agents',
+    id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Nine specialist agents',
     tiles: [
-      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.75, z: -0.45, w: 0.235, availability: 'available', blurb: 'Answers calls and messages and books appointments.' },
-      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.25, z: -0.45, w: 0.235, availability: 'available', blurb: 'Qualifies leads, drafts quotes and follows up.' },
-      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: 0.25, z: -0.45, w: 0.235, availability: 'available', blurb: 'Runs each job from quote to paid.' },
-      { id: 'niche', label: 'Niche Operations', icon: 'target', x: 0.75, z: -0.45, w: 0.235, availability: 'available', blurb: 'Attendance, timetables and members who stop coming.' },
+      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.8, z: -0.45, w: 0.185, availability: 'available', blurb: 'Answers calls and messages and books appointments.' },
+      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.4, z: -0.45, w: 0.185, availability: 'available', blurb: 'Qualifies leads, drafts quotes and follows up.' },
+      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: 0, z: -0.45, w: 0.185, availability: 'available', blurb: 'Runs each job from quote to paid.' },
+      { id: 'niche', label: 'Niche Operations', icon: 'target', x: 0.4, z: -0.45, w: 0.185, availability: 'available', blurb: 'Attendance, timetables and members who stop coming.' },
+      { id: 'bookkeeper', label: 'Bookkeeper', icon: 'card', x: 0.8, z: -0.45, w: 0.185, availability: 'available', blurb: 'Keeps your books up to date for you to approve. On Pro.' },
       { id: 'marketing', label: 'Marketing', icon: 'megaphone', x: -0.75, z: 0.55, w: 0.235, availability: 'available', blurb: 'Campaigns you approve, and review requests.' },
       { id: 'social', label: 'Social', icon: 'share', x: -0.25, z: 0.55, w: 0.235, availability: 'available', blurb: 'Drafts and schedules posts you approve.' },
       { id: 'optimisation', label: 'Optimisation', icon: 'chart', x: 0.25, z: 0.55, w: 0.235, availability: 'available', blurb: 'Reads your records and reports what’s slipping.' },
@@ -72,7 +73,8 @@ export const LAYERS: EcoLayer[] = [
 /** Illustrative links (agent → tools and information it may use). Traced both ways when a tile is selected. */
 export const LINKS: [string, string][] = [
   ['growth', 'receptionist'], ['growth', 'sales'], ['growth', 'jobmanager'], ['growth', 'niche'],
-  ['growth', 'marketing'], ['growth', 'social'], ['growth', 'optimisation'], ['growth', 'integrations'],
+  ['growth', 'marketing'], ['growth', 'social'], ['growth', 'optimisation'], ['growth', 'integrations'], ['growth', 'bookkeeper'],
+  ['bookkeeper', 'payments'], ['bookkeeper', 'jobs'], ['bookkeeper', 'rules'],
   ['receptionist', 'messages'], ['receptionist', 'calendar'], ['receptionist', 'customers'],
   ['sales', 'messages'], ['sales', 'customers'], ['sales', 'services'],
   ['jobmanager', 'calendar'], ['jobmanager', 'payments'], ['jobmanager', 'jobs'], ['jobmanager', 'services'],
