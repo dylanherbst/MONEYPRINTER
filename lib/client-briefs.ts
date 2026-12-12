@@ -5,8 +5,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
  * link the owner sends: /brief/<token>. To invite a new client, add a line with a fresh random token
  * (node -e "console.log(require('crypto').randomBytes(16).toString('base64url'))"). Delete a line to close a link.
  */
-export const BRIEF_INVITES: Record<string, { client: string; trade: 'carpentry' }> = {
-  'd736n3FNX3zg7ZssQn2bjQ': { client: 'Carpentry website and logo client', trade: 'carpentry' },
+export const BRIEF_INVITES: Record<string, { client: string }> = {
+  'd736n3FNX3zg7ZssQn2bjQ': { client: 'Website and logo client (first invite, carpentry)' },
 };
 
 export const BRIEF_EMAIL_TO = 'founder@insertagentic.com';

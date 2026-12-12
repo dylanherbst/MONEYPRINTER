@@ -22,7 +22,7 @@ export default async function BriefPage({ params }: { params: Promise<{ token: s
         <h1 id="brief-h">Let’s get your website underway.</h1>
         <p>
           We want to create more than a professional-looking website. Our goal is a strong online presence for your
-          business that shows the quality of your craftsmanship, builds customer trust and turns more visitors into
+          business that shows the quality of your work, builds customer trust and turns more visitors into
           genuine leads and paying customers.
         </p>
         <p className="brief-calm">
