@@ -15,7 +15,7 @@ export const SIGNUP_TARGET = APP_READY
 /** Sign in to the app; empty (hidden) until the app is live. */
 export const SIGN_IN = APP_READY ? `${site.appUrl}/start/account?mode=login` : '';
 
-/** The nine-agent team, from the InsertAgentic-Pro app (`launch` branch, 10 Dec 2026). The app still marks every agent
+/** The ten-agent team, from the InsertAgentic-Pro app (`launch` branch, 10 Dec 2026). The app still marks every agent
  *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
 export type Agent = { id: string; title: string; body: string; with: string[] };
 export const AGENTS: Agent[] = [
@@ -28,6 +28,7 @@ export const AGENTS: Agent[] = [
   { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
   { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
   { id: 'niche', title: 'Niche Operations', body: 'Handles the work specific to your industry, like attendance, class timetables and members who stop coming, for gyms and similar businesses.', with: ['Job Manager', 'Marketing'] },
+  { id: 'bookkeeper', title: 'Bookkeeper', body: 'Keeps your books up to date: matches bank lines, turns receipts into bills, and prepares payment batches, month-end and BAS figures. You approve every step. It never moves money or lodges anything. On Pro.', with: ['Job Manager', 'Optimisation', 'Integration & Migration'] },
 ];
 
 /** What the team handles today. */
@@ -53,14 +54,15 @@ export const PLANS: Plan[] = [
     body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Optimisation'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 6, popular: true, audience: 'For growing businesses',
     body: 'Bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social'] },
-  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 9, audience: 'For businesses that live on the phone',
-    body: 'Your full nine-agent team, phones included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Growth Manager leading all nine agents'] },
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 10, audience: 'For businesses that live on the phone',
+    body: 'Your full ten-agent team, phones and books included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Bookkeeper', 'Growth Manager leading all ten agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
   'Sales: qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
   'Integration & Migration: connections and contact import', 'Marketing: campaigns and review requests', 'Social: posts drafted and scheduled',
   'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
+  'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
 ];
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
@@ -70,7 +72,7 @@ export const OFFER_NOTE = 'Prices are per month in AUD. Founders list members ge
 
 export const FAQS = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
-  { q: 'What does it do today?', a: 'Nine agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, and Niche Operations handles industry work like class timetables and attendance.' },
+  { q: 'What does it do today?', a: 'Ten agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
   { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD. Founders list members get our founders discount for their whole first year, and every plan starts with a 14-day free trial.' },
