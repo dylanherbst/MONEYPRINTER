@@ -18,7 +18,7 @@ export function briefInvite(token: string | null | undefined) {
 }
 
 /** Upload groups a client can add files to; also the folder names in storage. */
-export const UPLOAD_GROUPS = ['logo', 'projects', 'before-after', 'on-site', 'owner', 'branding', 'reviews'] as const;
+export const UPLOAD_GROUPS = ['logo', 'logo-ideas', 'projects', 'before-after', 'on-site', 'owner', 'branding', 'reviews'] as const;
 export type UploadGroup = (typeof UPLOAD_GROUPS)[number];
 
 export const briefFolder = (token: string, sid: string) => `client-briefs/${token}/${sid}/`;
