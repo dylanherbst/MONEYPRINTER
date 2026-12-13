@@ -277,13 +277,13 @@ export function BriefForm({ token }: { token: string }) {
               <button type="button" className="brief-back" onClick={() => go('website', TABS[0].steps.length - 1)}>Back to website</button>
             ) : <span />}
             {!lastWebsite && !lastLogo && (
-              <button type="button" className="cells-btn" onClick={() => go(tab, step + 1)}>Next: {steps[step + 1].crumb}</button>
+              <button type="button" className="brief-next" onClick={() => go(tab, step + 1)}>Next: {steps[step + 1].crumb}<span aria-hidden="true" className="brief-arrow" /></button>
             )}
             {lastWebsite && (
-              <button type="button" className="cells-btn" onClick={() => go('logo', 0)}>Next: logo questions</button>
+              <button type="button" className="brief-next" onClick={() => go('logo', 0)}>Next: logo questions<span aria-hidden="true" className="brief-arrow" /></button>
             )}
             {lastLogo && (
-              <button className="cells-btn" type="submit" disabled={state === 'sending' || uploading || !sid}>
+              <button className="brief-next" type="submit" disabled={state === 'sending' || uploading || !sid}>
                 {uploading ? 'Waiting for uploads…' : state === 'sending' ? 'Sending…' : 'Send my details'}
               </button>
             )}

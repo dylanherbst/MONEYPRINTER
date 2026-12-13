@@ -114,3 +114,14 @@
 .brief-form, .brief-top, #brief-panel, .brief-crumbs { min-width: 0; max-width: 100%; }
 .brief-crumbs { overflow-x: auto; scrollbar-width: none; }
 .brief-crumbs::-webkit-scrollbar { display: none; }
+
+/* Next / Send: the site's purple button, with even padding and a small arrow. */
+.brief-next { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px;
+  cursor: pointer; font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; color: #fff; text-align: center;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6 60%, #a78bfa); box-shadow: 0 10px 26px rgb(124 58 237 / .32), inset 0 1px 0 rgb(255 255 255 / .25);
+  transition: transform .2s ease, filter .2s ease; }
+.brief-next:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.brief-next:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 3px; }
+.brief-next:disabled { opacity: .6; cursor: progress; transform: none; }
+.brief-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: 2px; }
+@media (max-width: 600px) { .brief-nav .brief-next { flex: 1; } }
