@@ -70,3 +70,47 @@
   background: rgb(10 7 26 / .5); border: 1px solid rgb(255 255 255 / .16); }
 .cells[data-tone='light'] .cells-info .brief-form :is(input[type='text'], input[type='email'], input[type='tel'], input[type='url'], textarea) {
   background: rgb(255 255 255 / .85); border: 1px solid rgb(76 40 160 / .18); }
+
+/* Step layout: Website / Logo tabs, a clickable step trail, one step at a time. */
+.brief-top { display: grid; gap: 14px; scroll-margin-top: 96px; }
+.brief-tabs { display: inline-flex; gap: 6px; padding: 5px; width: fit-content; border-radius: 999px;
+  background: color-mix(in srgb, var(--cells-bg) 45%, transparent); border: 1px solid color-mix(in srgb, var(--cells-ink) 14%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.brief-tab { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 1.02rem; color: var(--cells-ink); background: transparent; }
+.brief-tab[aria-selected='true'] { color: #fff; background: linear-gradient(135deg, #6d28d9, #8b5cf6 60%, #a78bfa); box-shadow: 0 8px 20px rgb(124 58 237 / .3); }
+.brief-tab:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 2px; }
+.brief-tab-count { font-size: .78rem; font-weight: 650; opacity: .75; }
+.brief-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; }
+.brief-crumbs li { display: inline-flex; align-items: center; }
+.brief-crumbs li + li::before { content: ''; width: 7px; height: 7px; margin: 0 8px 0 4px; border: solid color-mix(in srgb, var(--cells-ink) 35%, transparent);
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.brief-crumbs button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; cursor: pointer;
+  font: inherit; font-size: .93rem; font-weight: 600; color: var(--cells-ink-2); background: none; }
+.brief-crumbs button:hover { color: var(--cells-ink); background: color-mix(in srgb, var(--cells-accent) 10%, transparent); }
+.brief-crumbs button.is-on { color: var(--cells-ink); }
+.brief-crumbs button:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 1px; }
+.brief-crumb-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: .78rem; font-weight: 800;
+  border: 1.5px solid color-mix(in srgb, var(--cells-ink) 30%, transparent); }
+.brief-crumbs .is-done .brief-crumb-n { border-color: var(--cells-accent); color: var(--cells-accent); }
+.brief-crumbs .is-on .brief-crumb-n { border-color: transparent; color: #fff; background: var(--cells-accent); }
+.brief-sec h2:focus { outline: none; }
+.brief-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--cells-line); }
+.brief-back { min-height: 48px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; color: var(--cells-ink);
+  background: none; border: 1.5px solid color-mix(in srgb, var(--cells-ink) 22%, transparent); }
+.brief-back:hover { border-color: var(--cells-accent); }
+.brief-back:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 2px; }
+.brief-nav .cells-btn:disabled { opacity: .6; cursor: progress; }
+.brief-skip { margin: 0; text-align: right; font-size: .92rem; color: var(--cells-ink-2); }
+.brief-link { border: 0; background: none; padding: 6px 2px; font: inherit; font-weight: 700; color: var(--cells-accent); text-decoration: underline; cursor: pointer; }
+.brief-foot { text-align: center; }
+@media (max-width: 600px) {
+  .brief-tabs { width: 100%; } .brief-tab { flex: 1; justify-content: center; padding: 0 12px; }
+  .brief-crumbs ol { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .brief-crumbs button { white-space: nowrap; }
+  .brief-skip { text-align: left; }
+}
+/* Keep the long step trail from widening the page on phones: it scrolls sideways inside its own row. */
+.brief-form, .brief-top, #brief-panel, .brief-crumbs { min-width: 0; max-width: 100%; }
+.brief-crumbs { overflow-x: auto; scrollbar-width: none; }
+.brief-crumbs::-webkit-scrollbar { display: none; }

@@ -1,12 +1,18 @@
 'use client';
 
 import { upload } from '@vercel/blob/client';
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react';
 import { DESIGNS, SECTIONS, type Field } from '@/lib/client-brief-form';
 
 type Answers = Record<string, string | string[]>;
 type Upload = { key: string; group: string; name: string; size: number; pathname?: string; pct: number; error?: string };
-type Draft = { sid: string; answers: Answers; files: Upload[] };
+type Draft = { sid: string; answers: Answers; files: Upload[]; tab?: Tab; step?: number };
+type Tab = 'website' | 'logo';
+
+const TABS: { id: Tab; label: string; steps: typeof SECTIONS }[] = [
+  { id: 'website', label: 'Website', steps: SECTIONS.filter((x) => x.tab === 'website') },
+  { id: 'logo', label: 'Logo', steps: SECTIONS.filter((x) => x.tab === 'logo') },
+];
 
 const newSid = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).toLowerCase();
 const safeName = (n: string) => n.normalize('NFKD').replace(/[^\w.-]+/g, '-').replace(/-+/g, '-').slice(-90) || 'file';
@@ -28,7 +34,11 @@ export function BriefForm({ token }: { token: string }) {
   const [files, setFiles] = useState<Upload[]>([]);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState('');
+  const [tab, setTab] = useState<Tab>('website');
+  const [step, setStep] = useState(0);
   const loaded = useRef(false);
+  const top = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
 
   // Restore the client's draft (answers and finished uploads) so a long form survives closing the tab.
   useEffect(() => {
@@ -37,15 +47,31 @@ export function BriefForm({ token }: { token: string }) {
     if (d) {
       setAnswers(d.answers ?? {});
       setFiles((d.files ?? []).filter((f) => f.pathname));
+      if (d.tab === 'website' || d.tab === 'logo') {
+        setTab(d.tab);
+        setStep(Math.min(Math.max(0, d.step ?? 0), TABS.find((t) => t.id === d.tab)!.steps.length - 1));
+      }
     }
     loaded.current = true;
   }, [draftKey]);
   useEffect(() => {
     if (!loaded.current || !sid || state === 'sent') return;
     try {
-      localStorage.setItem(draftKey, JSON.stringify({ sid, answers, files: files.filter((f) => f.pathname) }));
+      localStorage.setItem(draftKey, JSON.stringify({ sid, answers, files: files.filter((f) => f.pathname), tab, step }));
     } catch { /* storage unavailable: the form still works */ }
-  }, [draftKey, sid, answers, files, state]);
+  }, [draftKey, sid, answers, files, state, tab, step]);
+
+  // After moving between steps, bring the step's heading into view and focus it (screen readers announce the step).
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    top.current?.querySelector<HTMLElement>('.brief-sec h2')?.focus({ preventScroll: true });
+  }, [tab, step]);
+  useEffect(() => {
+    top.current?.querySelector<HTMLElement>('.brief-crumbs [aria-current="step"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [tab, step]);
+  const go = (t: Tab, i: number) => { moved.current = true; setTab(t); setStep(i); setError(''); };
 
   const set = (name: string, value: string | string[]) => setAnswers((a) => ({ ...a, [name]: value }));
   const toggle = (name: string, option: string) => {
@@ -81,6 +107,11 @@ export function BriefForm({ token }: { token: string }) {
     e.preventDefault();
     if (uploading) return;
     setError('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(typeof answers.email === 'string' ? answers.email.trim() : '')) {
+      go('website', 0);
+      setError('Add your business email address so we can reply, then send again.');
+      return;
+    }
     setState('sending');
     const company = (e.currentTarget as HTMLFormElement).elements.namedItem('company') as HTMLInputElement | null;
     try {
@@ -176,14 +207,53 @@ export function BriefForm({ token }: { token: string }) {
     );
   };
 
+  const steps = TABS.find((t) => t.id === tab)!.steps;
+  const sec = steps[step] ?? steps[0];
+  const lastWebsite = tab === 'website' && step === steps.length - 1;
+  const lastLogo = tab === 'logo' && step === steps.length - 1;
+  const answered = (x: (typeof SECTIONS)[number]) =>
+    x.fields.some((f) => (f.kind === 'files' ? files.some((u) => u.group === f.name && u.pathname) : !!answers[f.name] && String(answers[f.name]).length > 0))
+    || (!!x.designs && !!answers.design);
+  const tabKeys = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next: Tab = tab === 'website' ? 'logo' : 'website';
+    go(next, 0);
+    document.getElementById(`brief-tab-${next}`)?.focus();
+  };
+
   return (
-    <form className="brief-form" onSubmit={submit} noValidate={false}>
-      {SECTIONS.map((s) => (
-        <section key={s.id} className="cells-sec brief-sec" aria-labelledby={`brief-h-${s.id}`}>
-          <p className="brief-num" aria-hidden="true">{s.num}</p>
-          <h2 id={`brief-h-${s.id}`}>{s.title}</h2>
-          {s.intro && <p className="brief-intro-text">{s.intro}</p>}
-          {s.designs && (
+    <form className="brief-form" onSubmit={submit}>
+      <div ref={top} className="brief-top">
+        <div className="brief-tabs" role="tablist" aria-label="Brief">
+          {TABS.map((t) => (
+            <button key={t.id} id={`brief-tab-${t.id}`} type="button" role="tab" aria-selected={tab === t.id} aria-controls="brief-panel"
+              tabIndex={tab === t.id ? 0 : -1} className="brief-tab" onClick={() => go(t.id, 0)} onKeyDown={tabKeys}>
+              {t.label}
+              <span className="brief-tab-count">{t.steps.filter(answered).length}/{t.steps.length}</span>
+            </button>
+          ))}
+        </div>
+        <nav aria-label={`${tab === 'website' ? 'Website' : 'Logo'} steps`} className="brief-crumbs">
+          <ol>
+            {steps.map((x, i) => (
+              <li key={x.id}>
+                <button type="button" onClick={() => go(tab, i)} aria-current={i === step ? 'step' : undefined}
+                  className={`${i === step ? 'is-on' : ''}${answered(x) ? ' is-done' : ''}`}>
+                  <span className="brief-crumb-n" aria-hidden="true">{answered(x) && i !== step ? '✓' : i + 1}</span>
+                  {x.crumb}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+
+      <div id="brief-panel" role="tabpanel" aria-labelledby={`brief-tab-${tab}`}>
+        <section key={sec.id} className="cells-sec brief-sec" aria-labelledby={`brief-h-${sec.id}`}>
+          <p className="brief-num">Step {step + 1} of {steps.length}</p>
+          <h2 id={`brief-h-${sec.id}`} tabIndex={-1}>{sec.title}</h2>
+          {sec.intro && <p className="brief-intro-text">{sec.intro}</p>}
+          {sec.designs && (
             <fieldset className="brief-designs">
               <legend className="brief-q">Which style do you prefer?</legend>
               {[...DESIGNS, { id: 'Mix', title: 'A mix of several', body: 'Tell us which parts you like below.' }].map((d) => (
@@ -196,19 +266,42 @@ export function BriefForm({ token }: { token: string }) {
               ))}
             </fieldset>
           )}
-          <div className="brief-fields">{s.fields.map(field)}</div>
-          {s.outro && <p className="brief-outro">{s.outro}</p>}
+          <div className="brief-fields">{sec.fields.map(field)}</div>
+          {sec.outro && <p className="brief-outro">{sec.outro}</p>}
+
+          {error && <p className="brief-error" role="alert">{error}</p>}
+          <div className="brief-nav">
+            {step > 0 ? (
+              <button type="button" className="brief-back" onClick={() => go(tab, step - 1)}>Back</button>
+            ) : tab === 'logo' ? (
+              <button type="button" className="brief-back" onClick={() => go('website', TABS[0].steps.length - 1)}>Back to website</button>
+            ) : <span />}
+            {!lastWebsite && !lastLogo && (
+              <button type="button" className="cells-btn" onClick={() => go(tab, step + 1)}>Next: {steps[step + 1].crumb}</button>
+            )}
+            {lastWebsite && (
+              <button type="button" className="cells-btn" onClick={() => go('logo', 0)}>Next: logo questions</button>
+            )}
+            {lastLogo && (
+              <button className="cells-btn" type="submit" disabled={state === 'sending' || uploading || !sid}>
+                {uploading ? 'Waiting for uploads…' : state === 'sending' ? 'Sending…' : 'Send my details'}
+              </button>
+            )}
+          </div>
+          {lastWebsite && (
+            <p className="brief-skip">
+              Only need a website?{' '}
+              <button type="submit" className="brief-link" disabled={state === 'sending' || uploading || !sid}>
+                {uploading ? 'Waiting for uploads…' : state === 'sending' ? 'Sending…' : 'Send without logo questions'}
+              </button>
+            </p>
+          )}
         </section>
-      ))}
-      <section className="cells-sec brief-send">
-        {/* Honeypot: hidden from people, ignored if filled. */}
-        <input type="text" name="company" tabIndex={-1} autoComplete="off" className="brief-hp" aria-hidden="true" />
-        {error && <p className="brief-error" role="alert">{error}</p>}
-        <button className="cells-btn" type="submit" disabled={state === 'sending' || uploading || !sid}>
-          {uploading ? 'Waiting for uploads…' : state === 'sending' ? 'Sending…' : 'Send my details'}
-        </button>
-        <p className="brief-hint">Only your business email is required. Everything else can be added later.</p>
-      </section>
+      </div>
+
+      {/* Honeypot: hidden from people, ignored if filled. */}
+      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="brief-hp" aria-hidden="true" />
+      <p className="brief-hint brief-foot">Your answers save on this device as you go. Only your business email is required.</p>
     </form>
   );
 }
