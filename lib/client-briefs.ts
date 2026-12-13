@@ -7,6 +7,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
  */
 export const BRIEF_INVITES: Record<string, { client: string }> = {
   'd736n3FNX3zg7ZssQn2bjQ': { client: 'Website and logo client (first invite, carpentry)' },
+  // Public link on the FAQ page ("Do I need a website or logo?"), so those briefs are labelled separately.
+  '8PkbMzbGXu_y-wpbATcDjA': { client: 'Website and logo brief from the FAQ page' },
 };
 
 export const BRIEF_EMAIL_TO = 'founder@insertagentic.com';

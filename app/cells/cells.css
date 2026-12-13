@@ -710,3 +710,9 @@
   .plans-grid { align-items: start; }
   .plan.is-popular { margin: -14px 0 0; padding: 34px 24px 22px; }
 }
+
+/* A link at the end of an FAQ answer (e.g. the website and logo brief). */
+.cells-faq .cells-faq-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; text-decoration: none;
+  color: #fff; background: linear-gradient(135deg, #6d28d9, #8b5cf6 60%, #a78bfa); box-shadow: 0 8px 22px rgb(124 58 237 / .3); }
+.cells-faq .cells-faq-link:hover { filter: brightness(1.08); }
+.cells-faq .cells-faq-link:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 3px; }

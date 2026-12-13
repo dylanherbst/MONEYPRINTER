@@ -22,6 +22,7 @@ export default function FaqPage() {
             <details key={f.q}>
               <summary>{f.q}</summary>
               <p>{f.a}</p>
+              {f.link && <p><a className="cells-faq-link" href={f.link.href}>{f.link.label}</a></p>}
             </details>
           ))}
         </div>
