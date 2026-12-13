@@ -111,6 +111,9 @@ export const SECTIONS: Section[] = [
   {
     id: 'logo-feel', num: 'Logo 2', title: 'Logo look and feel', crumb: 'Look and feel', tab: 'logo',
     fields: [
+      { kind: 'textarea', name: 'logoVision', label: 'Describe what you’d like your logo to look like',
+        hint: 'In your own words: the feel, shapes, colours or anything you’ve pictured. Rough ideas are perfect.',
+        placeholder: 'e.g. Clean and modern, with a simple icon beside the name in a bold font' },
       { kind: 'checks', name: 'personality', label: 'Which words best describe how your brand should feel?', hint: 'Pick up to five.', options: [
         'Professional', 'Friendly', 'Premium', 'Bold', 'Modern', 'Traditional', 'Natural', 'Playful', 'Minimal', 'Trustworthy', 'Local', 'Technical'] },
       { kind: 'checks', name: 'logoStyle', label: 'What type of logo do you like?', options: [
