@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { InfoShell } from '../cells/info-shell';
 import { PricingCards } from '../cells/pricing-cards';
-import { AGENTS, ROUTES, SIGNUP, STEPS } from '../cells/content';
+import { AGENTS, EXTRAS, ROUTES, SIGNUP, STEPS } from '../cells/content';
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
@@ -53,6 +53,16 @@ export default function HowItWorksPage() {
         <ul className="cells-cards cells-cards-3">
           {AGENTS.map((a) => (
             <li key={a.id} className="cells-card"><b>{a.title}</b><span>{a.body}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="cells-sec" data-chapter="" id="also" aria-labelledby="cells-h-also">
+        <p className="cells-label">Also in the app</p>
+        <h2 id="cells-h-also">Everything around your team, in one place.</h2>
+        <ul className="cells-cards cells-cards-3">
+          {EXTRAS.map((x) => (
+            <li key={x.title} className="cells-card"><b>{x.title}</b><span>{x.body}</span></li>
           ))}
         </ul>
       </section>

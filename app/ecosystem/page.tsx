@@ -17,7 +17,7 @@ export const viewport: Viewport = { themeColor: '#05070e' };
 const FLOWS = [
   { title: 'Enquiry to booking', body: 'The Receptionist answers calls and messages and books the appointment. Sales qualifies the lead, drafts the quote and follows up.' },
   { title: 'Booking to paid', body: 'Job Manager runs the job from start to finish: quote, invoice and chasing overdue payments. Integration & Migration keeps your connections working.' },
-  { title: 'Getting found', body: 'Social drafts and schedules posts. Marketing builds customer lists, runs campaigns and asks for reviews. New enquiries go to Sales.' },
+  { title: 'Getting found', body: 'Social creates and posts your content once you approve. Marketing runs campaigns, ads and landing pages and asks for reviews. New enquiries land in one inbox for Sales.' },
   { title: 'Your books', body: 'On Pro, the Bookkeeper matches bank lines, turns receipts into bills and prepares payment batches, month-end and BAS figures. You approve every step.' },
   { title: 'Your industry', body: 'Niche Operations handles attendance, class timetables and members who stop coming, for gyms and similar businesses.' },
   { title: 'One team lead', body: 'Optimisation reads your records and reports what’s slipping to the Growth Manager, which sets priorities and sends each fix to the right agent.' },

@@ -19,16 +19,26 @@ export const SIGN_IN = APP_READY ? `${site.appUrl}/start/account?mode=login` : '
  *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
 export type Agent = { id: string; title: string; body: string; with: string[] };
 export const AGENTS: Agent[] = [
-  { id: 'growth', title: 'Growth Manager', body: 'The team lead. Sets priorities, sends each piece of work to the right specialist and keeps track of results.', with: ['Every agent'] },
+  { id: 'growth', title: 'Growth Manager', body: 'The team lead. Sets priorities, builds your 90-day plan, sends each piece of work to the right specialist and keeps track of results.', with: ['Every agent'] },
   { id: 'receptionist', title: 'Receptionist', body: 'Answers incoming calls and messages, checks your availability, and books, reschedules and cancels appointments.', with: ['Sales', 'Job Manager', 'Integration & Migration'] },
-  { id: 'sales', title: 'Sales', body: 'Qualifies leads, moves deals forward, drafts quotes and follows up.', with: ['Receptionist', 'Job Manager', 'Marketing', 'Social'] },
-  { id: 'marketing', title: 'Marketing', body: 'Builds customer lists, drafts campaigns and schedules them once you approve, and asks customers for reviews.', with: ['Social', 'Sales', 'Niche Operations'] },
-  { id: 'social', title: 'Social', body: 'Drafts social posts from ideas and research, and schedules them once you approve.', with: ['Marketing', 'Sales'] },
+  { id: 'sales', title: 'Sales', body: 'Replies to Instagram and Facebook messages, texts and email from one inbox, qualifies leads, drafts quotes and follows up.', with: ['Receptionist', 'Job Manager', 'Marketing', 'Social'] },
+  { id: 'marketing', title: 'Marketing', body: 'Plans campaigns, builds landing pages with checkout, runs Facebook and Instagram ads and email newsletters once you approve, asks for reviews and sends a weekly report.', with: ['Social', 'Sales', 'Niche Operations'] },
+  { id: 'social', title: 'Social', body: 'Creates posts, pictures and short videos in your brand, and posts them to Instagram, Facebook and TikTok once you approve.', with: ['Marketing', 'Sales'] },
   { id: 'jobs', title: 'Job Manager', body: 'Runs each job from start to finish: quotes, invoices, chasing overdue payments and memberships.', with: ['Sales', 'Receptionist', 'Integration & Migration', 'Niche Operations'] },
   { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
-  { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
+  { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet, or your contacts and invoices from Xero if you’re moving off it. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
   { id: 'niche', title: 'Niche Operations', body: 'Handles the work specific to your industry, like attendance, class timetables and members who stop coming, for gyms and similar businesses.', with: ['Job Manager', 'Marketing'] },
   { id: 'bookkeeper', title: 'Bookkeeper', body: 'Keeps your books up to date: matches bank lines, turns receipts into bills, and prepares payment batches, month-end and BAS figures. You approve every step. It never moves money or lodges anything. On Pro.', with: ['Job Manager', 'Optimisation', 'Integration & Migration'] },
+];
+
+/** Features around the agents (InsertAgentic-Pro app, Dec 2026), shown on How it works under "Also in the app". */
+export const EXTRAS: { title: string; body: string }[] = [
+  { title: 'Business goals', body: 'A live Business Pulse, a 90-day plan, new opportunities to chase and an executive council to help you decide what’s next.' },
+  { title: 'One inbox', body: 'Instagram and Facebook messages, texts and email in one place, with replies drafted by your Sales agent.' },
+  { title: 'Leads that don’t slip', body: 'Ad and organic leads side by side, win-back messages, referral asks with tracked links, follow-ups and automatic STOP opt-outs.' },
+  { title: 'Marketing tools', body: 'Landing pages and funnels with checkout on your own domain, Facebook and Instagram ads, email sequences and newsletters, a campaign planner and a weekly report.' },
+  { title: 'Media Studio', body: 'Your brand kit, high-quality AI pictures with 3–4 options to choose from and change in words, and photos turned into Reels. AI-made posts are labelled.' },
+  { title: 'Your view, your way', body: 'Switch between Simple, Advanced and Approvals views. Running on autopilot? Approvals view shows just what needs your OK.' },
 ];
 
 /** What the team handles today. */
@@ -59,8 +69,8 @@ export const PLANS: Plan[] = [
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
-  'Sales: qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
-  'Integration & Migration: connections and contact import', 'Marketing: campaigns and review requests', 'Social: posts drafted and scheduled',
+  'Sales: one inbox, qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
+  'Integration & Migration: spreadsheet and Xero import', 'Marketing: campaigns, ads, landing pages and email', 'Social: posts, pictures and Reels, posted when you approve',
   'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
   'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
 ];
@@ -76,6 +86,7 @@ const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
 export const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
   { q: 'What does it do today?', a: 'Ten agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve.' },
+  { q: 'Can I move off Xero?', a: 'Yes. Integration & Migration brings your Xero contacts and invoices across. You see a dry run first, nothing imports until you confirm, and you can undo it. If you’d rather keep Xero, the team works alongside it.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
   { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD. Founders list members get our founders discount for their whole first year, and every plan starts with a 14-day free trial.' },
