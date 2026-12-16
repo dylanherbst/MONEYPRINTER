@@ -16,7 +16,7 @@ export default function WelcomePage() {
         <p className="cells-label">You&apos;re in</p>
         <h1 id="welcome-h1">Welcome to your ecosystem.</h1>
         <p className="cells-body">
-          Your 14-day free trial has started, and your receipt is on its way to your email. We&apos;ll be in touch shortly
+          Your 7-day free trial has started, and your receipt is on its way to your email. We&apos;ll be in touch shortly
           to set up your Agentic AI team with you. You&apos;ll get a reminder before your first charge, and you can cancel any time.
         </p>
       </section>

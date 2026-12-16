@@ -23,7 +23,7 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
             <p className="plan-day">That&rsquo;s {perDay(p.amount)} a day</p>
             <PlanFocus href={href(p.id)} features={PLAN_FEATURES}
               plan={{ id: p.id, title: p.title, price: p.price, audience: p.audience, body: p.body, tier: p.tier, popular: p.popular, perDay: perDay(p.amount) }} />
-            <p className="plan-trial">14-day free trial, then {p.price}/month</p>
+            <p className="plan-trial">7-day free trial, then {p.price}/month</p>
             <p className="plan-body">{p.body}</p>
             <PlanMore summary={`See what’s included (${p.tier} of ${PLAN_FEATURES.length} agents)`}>
               <ul className="plan-features">
@@ -38,7 +38,7 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
         ))}
       </ul>
       <ul className="plans-safety" aria-label="What every plan includes">
-        <li>14-day free trial</li>
+        <li>7-day free trial</li>
         <li>Reminder before your first charge</li>
         <li>Cancel in two taps</li>
         <li>Nothing goes out until you approve it</li>

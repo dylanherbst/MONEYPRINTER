@@ -81,7 +81,7 @@ export function PlanFocus({ plan, href, features }: { plan: Plan; href: string; 
                 </li>
               ))}
             </ul>
-            <a className="plan-cta is-primary plan-focus-go" href={href}>Start your 14-day free trial</a>
+            <a className="plan-cta is-primary plan-focus-go" href={href}>Start your 7-day free trial</a>
             <p className="plan-trial">Then {plan.price}/month. A reminder before your first charge, cancel any time.</p>
             <button type="button" className="plan-focus-back" onClick={hide}>Back to all plans</button>
           </div>
