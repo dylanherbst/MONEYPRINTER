@@ -9,7 +9,12 @@ export const CTA = APP_READY ? 'Activate your AI team' : 'Create your ecosystem'
 
 /** Stripe Payment Links, one per plan (monthly, 7-day free trial). Not secret: paste each plan's link here.
  *  While a plan has no link, its button goes to the sign-up page instead. */
-export const PLAN_CHECKOUT: Record<string, string> = { starter: '', growth: '', pro: '' };
+// TEST MODE (Stripe sandbox, 16 Dec 2026): swap for the live links before real customers pay.
+export const PLAN_CHECKOUT: Record<string, string> = {
+  starter: 'https://buy.stripe.com/test_dRm3cvgr6fQJ1bN4Tu2sM00',
+  growth: 'https://buy.stripe.com/test_3cI5kD5Ms7kdcUv85G2sM01',
+  pro: 'https://buy.stripe.com/test_bJecN5fn28oh2fRbhS2sM02',
+};
 /** Where a plan's button goes: its Stripe checkout, or `fallback` (the sign-up page) until the link is added. */
 export const checkoutHref = (planId: string, fallback: string) => PLAN_CHECKOUT[planId] || fallback;
 export const HAS_CHECKOUT = Object.values(PLAN_CHECKOUT).some(Boolean);
