@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { InfoShell } from '../cells/info-shell';
 import { PricingCards } from '../cells/pricing-cards';
-import { AGENTS, EXTRAS, ROUTES, SIGNUP, STEPS } from '../cells/content';
+import { AGENTS, EXTRAS, ROUTES, SIGNUP, STEPS, checkoutHref } from '../cells/content';
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
@@ -70,7 +70,7 @@ export default function HowItWorksPage() {
       <section className="cells-sec" data-chapter="" id="pricing" aria-labelledby="cells-h-pricing">
         <p className="cells-label">Pricing</p>
         <h2 id="cells-h-pricing">Simple monthly plans.</h2>
-        <PricingCards href={(id) => `/signup?plan=${id}#join`} />
+        <PricingCards href={(id) => checkoutHref(id, `/signup?plan=${id}#join`)} />
       </section>
     </InfoShell>
   );
