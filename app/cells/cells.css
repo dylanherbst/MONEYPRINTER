@@ -716,3 +716,23 @@
   color: #fff; background: linear-gradient(135deg, #6d28d9, #8b5cf6 60%, #a78bfa); box-shadow: 0 8px 22px rgb(124 58 237 / .3); }
 .cells-faq .cells-faq-link:hover { filter: brightness(1.08); }
 .cells-faq .cells-faq-link:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 3px; }
+
+/* Chosen plan: the card comes to the centre, opened up, with everything behind it blurred. */
+.plan-focus { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; overflow-y: auto;
+  background: rgb(8 6 20 / .45); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  animation: plan-focus-in .3s ease both; }
+.cells[data-tone='light'] .plan-focus { background: rgb(245 240 255 / .55); }
+@keyframes plan-focus-in { from { opacity: 0; } }
+.plan.plan-focus-card { position: relative; width: min(100%, 460px); margin: auto; padding: 34px 28px 22px; text-align: left; gap: 6px;
+  box-shadow: 0 30px 80px rgb(20 10 50 / .45); }
+.cells[data-tone='dark'] .plan.plan-focus-card { background: color-mix(in srgb, #8b5cf6 14%, #100c22); }
+.cells[data-tone='light'] .plan.plan-focus-card { background: #fff; }
+.plan-focus-card .plan-features { margin: 12px 0 6px; }
+.plan-focus-card .plan-focus-go { margin-top: 10px; min-height: 54px; font-size: 1.05rem; }
+.plan-focus-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  font: 400 1.6rem/1 var(--cells-font); color: var(--cells-ink-2); background: color-mix(in srgb, var(--cells-ink) 8%, transparent); }
+.plan-focus-x:hover { color: var(--cells-ink); }
+.plan-focus-back { justify-self: center; margin-top: 4px; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-weight: 650; color: var(--cells-ink-2); text-decoration: underline; }
+.plan-focus-x:focus-visible, .plan-focus-back:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .plan-focus { animation: none; } }

@@ -1,11 +1,13 @@
 import { PLANS, PLAN_FEATURES, PRICES_NOTE, perDay } from './content';
 import { PlanMore } from './plan-more';
+import { PlanFocus } from './plan-focus';
 
 /**
  * The three plans, laid out the way three-tier subscriptions convert best: the middle plan is the recommended
  * one (raised, labelled, strongest button); every card lists the same features so the step up is obvious;
  * the price is large with a per-day figure; each card has its own button; the safety net sits right under them.
  * Cards stay short: the full feature list opens with "See what’s included" (all three open together).
+ * Choosing a plan brings its card to the centre, opened up, with the page blurred behind it (PlanFocus).
  * `href(planId)` says where each plan's button goes.
  */
 export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: string) => string; headingTag?: 'h2' | 'h3' }) {
@@ -19,7 +21,8 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
             <p className="plan-for">{p.audience}</p>
             <p className="plan-price"><b>{p.price}</b><span>/month</span></p>
             <p className="plan-day">That&rsquo;s {perDay(p.amount)} a day</p>
-            <a className={`plan-cta${p.popular ? ' is-primary' : ''}`} href={href(p.id)}>Choose {p.title}</a>
+            <PlanFocus href={href(p.id)} features={PLAN_FEATURES}
+              plan={{ id: p.id, title: p.title, price: p.price, audience: p.audience, body: p.body, tier: p.tier, popular: p.popular, perDay: perDay(p.amount) }} />
             <p className="plan-trial">14-day free trial, then {p.price}/month</p>
             <p className="plan-body">{p.body}</p>
             <PlanMore summary={`See what’s included (${p.tier} of ${PLAN_FEATURES.length} agents)`}>
