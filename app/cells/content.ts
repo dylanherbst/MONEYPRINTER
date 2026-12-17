@@ -5,22 +5,26 @@ import { site } from '../../lib/aimp/site-config';
 /** The app is live once its address is configured; until then the site offers early access instead of sign-up. */
 export const APP_READY = Boolean(site.appUrl);
 
-export const CTA = APP_READY ? 'Activate your AI team' : 'Create your ecosystem';
+export const CTA = 'Create your ecosystem';
 
-/** Stripe Payment Links, one per plan (monthly, 14-day free trial). Not secret: paste each plan's link here.
- *  While a plan has no link, its button goes to the sign-up page instead. */
-export const PLAN_CHECKOUT: Record<string, string> = { starter: '', growth: '', pro: '' };
+/** Stripe Payment Links, one per plan (monthly, plus GST, no trial; live since 17 Dec 2026). Not secret.
+ *  After paying, Stripe sends the buyer to the app's sign-up, where they create their account with the same email. */
+export const PLAN_CHECKOUT: Record<string, string> = {
+  starter: 'https://buy.stripe.com/14A00ja1jcQRdhB6oKejK00',
+  growth: 'https://buy.stripe.com/14A5kD7Tb2cdcdxcN8ejK01',
+  pro: 'https://buy.stripe.com/28E9AT7Tb9EFelF3cyejK02',
+};
 /** Where a plan's button goes: its Stripe checkout, or `fallback` (the sign-up page) until the link is added. */
 export const checkoutHref = (planId: string, fallback: string) => PLAN_CHECKOUT[planId] || fallback;
 export const HAS_CHECKOUT = Object.values(PLAN_CHECKOUT).some(Boolean);
 /** Every primary button on the public pages leads to the sign-up page first. */
 export const SIGNUP = '/signup';
-/** Where the sign-up page's button goes: the app's existing-business onboarding, or the early access list. */
+/** Where the sign-up page's button goes once a plan is bought: the app's create-account form, or the early access list. */
 export const SIGNUP_TARGET = APP_READY
-  ? `${site.appUrl}/start/existing`
+  ? `${site.appUrl}/#signup`
   : site.earlyAccessUrl || (site.contactEmail ? `mailto:${site.contactEmail}?subject=${encodeURIComponent('InsertAgentic early access')}` : '');
 /** Sign in to the app; empty (hidden) until the app is live. */
-export const SIGN_IN = APP_READY ? `${site.appUrl}/start/account?mode=login` : '';
+export const SIGN_IN = APP_READY ? `${site.appUrl}/` : '';
 
 /** The ten-agent team, from the InsertAgentic-Pro app (`launch` branch, 10 Dec 2026). The app still marks every agent
  *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
@@ -84,8 +88,8 @@ export const PLAN_FEATURES = [
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
 /** Small print under the plan cards (the trial and cancel points are shown as ticks above it). */
-export const PRICES_NOTE = 'Prices are per month in AUD. Cancel any time.';
-export const OFFER_NOTE = 'Prices are per month in AUD. 14-day free trial, a reminder before your first charge, cancel in two taps.';
+export const PRICES_NOTE = 'Prices are per month in AUD, plus GST. Cancel any time.';
+export const OFFER_NOTE = 'Prices are per month in AUD, plus GST. Billed monthly, cancel any time.';
 
 /** Public link to the website and logo brief (its token is listed in lib/client-briefs.ts). */
 const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
@@ -96,8 +100,8 @@ export const FAQS: { q: string; a: string; link?: { href: string; label: string 
   { q: 'Can I move off Xero?', a: 'Yes. Integration & Migration brings your Xero contacts and invoices across. You see a dry run first, nothing imports until you confirm, and you can undo it. If you’d rather keep Xero, the team works alongside it.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
-  { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD. Every plan starts with a 14-day free trial, and you can cancel any time.' },
-  { q: 'Do I need technical skills?', a: 'No. Answer three quick questions and you’ll see your AI team, with a sample of its work, before you pay anything.' },
+  { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD plus GST. You’re billed monthly and can cancel any time.' },
+  { q: 'Do I need technical skills?', a: 'No. Choose a plan, create your account with the same email, answer two quick questions and your AI team is ready, with a sample of its work.' },
   { q: `Does ${site.name} guarantee results?`, a: `No. Results depend on your business, customers and offer. ${site.name} helps you respond faster, quote and get paid, and shows you where money is slipping.` },
   { q: 'Is my business and customer information safe?', a: 'We take it seriously. You connect tools like Stripe, Google Calendar and Xero through each provider’s own secure sign-in, we ask for the least access needed, and you can disconnect any of them at any time. Access tokens are encrypted, card details are handled by Stripe and never stored by us, and we never ask for passwords or keys in chat. Nothing is sent, booked or charged until you approve it, and one switch pauses your whole AI team. We handle personal information under the Australian Privacy Principles, never sell it, and delete a connected account’s data within a reasonable time after you disconnect it or close your workspace.',
     link: { href: '/policies', label: 'Read our privacy and security policies' } },

@@ -17,10 +17,9 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
             {p.popular && <span className="plan-badge">Most popular</span>}
             <H className="plan-name">{p.title}</H>
             <p className="plan-for">{p.audience}</p>
-            <p className="plan-price"><b>{p.price}</b><span>/month</span></p>
+            <p className="plan-price"><b>{p.price}</b><span>/month + GST</span></p>
             <p className="plan-day">That&rsquo;s {perDay(p.amount)} a day</p>
             <a className={`plan-cta${p.popular ? ' is-primary' : ''}`} href={href(p.id)}>Choose {p.title}</a>
-            <p className="plan-trial">14-day free trial, then {p.price}/month</p>
             <p className="plan-body">{p.body}</p>
             <PlanMore summary={`See what’s included (${p.tier} of ${PLAN_FEATURES.length} agents)`}>
               <ul className="plan-features">
@@ -35,8 +34,7 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
         ))}
       </ul>
       <ul className="plans-safety" aria-label="What every plan includes">
-        <li>14-day free trial</li>
-        <li>Reminder before your first charge</li>
+        <li>Billed monthly, plus GST</li>
         <li>Cancel in two taps</li>
         <li>Nothing goes out until you approve it</li>
       </ul>

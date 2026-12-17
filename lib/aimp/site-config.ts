@@ -15,14 +15,14 @@ export const site = {
     'AI agents that answer enquiries, quote, chase payments and find where your business is losing money. You approve everything before it goes out.',
   /** Public domain, without https://. */
   domain: (clean(process.env.NEXT_PUBLIC_SITE_DOMAIN) || 'www.insertagentic.com').replace(/^https?:\/\//, ''),
-  /** The InsertAgentic app (AIMONEYPRINTER-GROWTH deployment), e.g. https://app.insertagentic.com. Not deployed yet. */
-  appUrl: clean(process.env.NEXT_PUBLIC_APP_URL),
+  /** The InsertAgentic app (live since 17 Dec 2026). */
+  appUrl: clean(process.env.NEXT_PUBLIC_APP_URL) || 'https://app.insertagentic.com',
   /** Where "Join the early access list" goes while the app is not live (a form or waitlist page). */
   earlyAccessUrl: clean(process.env.NEXT_PUBLIC_EARLY_ACCESS_URL),
-  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || 'insertagentic@gmail.com',
+  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || 'founder@insertagentic.com',
   legal: {
-    entityName: clean(process.env.NEXT_PUBLIC_LEGAL_ENTITY),
-    abn: clean(process.env.NEXT_PUBLIC_LEGAL_ABN),
+    entityName: clean(process.env.NEXT_PUBLIC_LEGAL_ENTITY) || 'INSERT AGENTIC PTY LTD',
+    abn: clean(process.env.NEXT_PUBLIC_LEGAL_ABN) || '90 704 932 203',
     state: 'Western Australia',
   },
 } as const;

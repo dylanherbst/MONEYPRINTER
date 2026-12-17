@@ -96,7 +96,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
     id: 'payments', title: 'Subscriptions and refunds',
     body: (
       <>
-        <p>Plans are priced in AUD and start with a 14-day free trial. We remind you before your first charge. The price, what it includes and how often you are charged are shown before you pay. Payments are processed by Stripe. Subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the period you have paid for.</p>
+        <p>Plans are priced in AUD plus GST and are billed monthly from the day you subscribe. The price, what it includes and how often you are charged are shown before you pay. Payments are processed by Stripe. Subscriptions renew automatically until you cancel; you can cancel at any time and keep access until the end of the period you have paid for.</p>
         <p>Paid plans are not refundable for change of mind or unused time, except where the law requires it. Nothing in these terms excludes, restricts or changes your rights under the Australian Consumer Law, including remedies for a major failure of our service.</p>
       </>
     ),
