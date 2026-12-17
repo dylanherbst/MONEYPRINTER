@@ -26,7 +26,7 @@ export const SIGNUP_TARGET = APP_READY
 /** Sign in to the app; empty (hidden) until the app is live. */
 export const SIGN_IN = APP_READY ? `${site.appUrl}/` : '';
 
-/** The ten-agent team, from the InsertAgentic-Pro app (`launch` branch, 10 Dec 2026). The app still marks every agent
+/** The eleven-agent team, from the InsertAgentic-Pro app (`launch` branch, 17 Dec 2026; Recruitment added). The app still marks every agent
  *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
 export type Agent = { id: string; title: string; body: string; with: string[] };
 export const AGENTS: Agent[] = [
@@ -39,6 +39,7 @@ export const AGENTS: Agent[] = [
   { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
   { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet, or your contacts and invoices from Xero if you’re moving off it. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
   { id: 'niche', title: 'Niche Operations', body: 'Handles the work specific to your industry, like attendance, class timetables and members who stop coming, for gyms and similar businesses.', with: ['Job Manager', 'Marketing'] },
+  { id: 'recruitment', title: 'Recruitment', body: 'Writes job ads with the pay checked against the award, puts them on your careers page and Google, ranks applicants against what the job needs and books interviews. You decide who moves on. On Pro.', with: ['Growth Manager', 'Job Manager'] },
   { id: 'bookkeeper', title: 'Bookkeeper', body: 'Keeps your books up to date: matches bank lines, turns receipts into bills, and prepares payment batches, month-end and BAS figures. You approve every step. It never moves money or lodges anything. On Pro.', with: ['Job Manager', 'Optimisation', 'Integration & Migration'] },
 ];
 
@@ -76,7 +77,7 @@ export const PLANS: Plan[] = [
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 6, popular: true, audience: 'For growing businesses',
     body: 'Bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social'] },
   { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 10, audience: 'For businesses that live on the phone',
-    body: 'Your full ten-agent team, phones and books included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Bookkeeper', 'Growth Manager leading all ten agents'] },
+    body: 'Your full eleven-agent team, phones, books and hiring included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
@@ -96,7 +97,7 @@ const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
 
 export const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
-  { q: 'What does it do today?', a: 'Ten agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve.' },
+  { q: 'What does it do today?', a: 'Eleven agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve and Recruitment writes your job ads, puts them on Google and ranks applicants for you to choose from.' },
   { q: 'Can I move off Xero?', a: 'Yes. Integration & Migration brings your Xero contacts and invoices across. You see a dry run first, nothing imports until you confirm, and you can undo it. If you’d rather keep Xero, the team works alongside it.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },

@@ -13,17 +13,17 @@ type Status = 'live' | 'soon';
 type Agent = { id: string; name: string; status: Status; does: string; with: string[]; withNames: string[]; icon: ReactNode };
 
 type Layout = { w: number; h: number; cx: number; cy: number; hubR: number; ringR: number; font: number; pos: Record<string, [number, number, number]> };
-// [x, y, pill width] per agent, for wide screens and for phones. Nine specialists sit around your business (an
-// ellipse, 40° apart, Integration & Migration alone at the bottom); the Growth Manager (the team lead) is the turning
-// ring around the hub.
+// [x, y, pill width] per agent, for wide screens and for phones. Ten specialists sit around your business (an
+// ellipse, 36° apart, Recruitment and Integration & Migration side by side at the bottom); the Growth Manager (the
+// team lead) is the turning ring around the hub.
 const WIDE: Layout = { w: 900, h: 600, cx: 450, cy: 300, hubR: 104, ringR: 150, font: 16, pos: {
-  sales: [559, 70, 196], jobs: [727, 178, 206], niche: [765, 343, 230], bookkeeper: [690, 462, 200],
-  integrations: [450, 550, 280], optimise: [210, 462, 214], social: [135, 343, 170], marketing: [173, 178, 190], receptionist: [341, 70, 214] } };
+  sales: [562, 67, 196], jobs: [705, 156, 206], niche: [765, 300, 230], bookkeeper: [705, 444, 200], recruitment: [590, 535, 190],
+  integrations: [330, 535, 280], optimise: [195, 444, 214], social: [135, 300, 170], marketing: [195, 156, 190], receptionist: [338, 67, 214] } };
 // Phones: specialists in rows above and below the hub, so every card stays readable at 320px.
-const TALL: Layout = { w: 340, h: 640, cx: 170, cy: 285, hubR: 80, ringR: 100, font: 14, pos: {
+const TALL: Layout = { w: 340, h: 710, cx: 170, cy: 285, hubR: 80, ringR: 100, font: 14, pos: {
   sales: [170, 42, 194], receptionist: [82, 112, 150], jobs: [258, 112, 150],
   marketing: [82, 458, 150], social: [258, 458, 150], optimise: [82, 528, 150], integrations: [258, 528, 150],
-  niche: [82, 598, 150], bookkeeper: [258, 598, 150] } };
+  niche: [82, 598, 150], bookkeeper: [258, 598, 150], recruitment: [170, 668, 194] } };
 // Names that need two lines inside the narrower phone cards.
 const TALL_LINES: Record<string, string[]> = { integrations: ['Integration &', 'Migration'] };
 // Growth Manager detail (same copy as the ecosystem page).
@@ -39,6 +39,7 @@ const I = { // 24px line icons, drawn around (0,0)
   social: <path d="M3-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M-9 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M-3.4-1.3l6.8-3.4M-3.4 1.3l6.8 3.4" />,
   niche: <path d="M-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0" />,
   bookkeeper: <><rect x="-8" y="-10" width="16" height="20" rx="2" /><path d="M-4-10v20M0-5h5M0 0h5M0 5h3" /></>,
+  recruitment: <><path d="M-3-9h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3v-1a2 2 0 0 1 2-2z" /><path d="M-10 0h20" /></>,
 };
 
 // Copy comes from the shared agent list; ids and pills are this map's own.
@@ -50,7 +51,7 @@ const BY_ID = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
 
 // Agent-to-agent hand-offs, drawn as arcs bowed away from the hub.
 const PEERS: [string, string][] = [
-  ['receptionist', 'sales'], ['sales', 'jobs'], ['jobs', 'niche'], ['niche', 'bookkeeper'], ['bookkeeper', 'integrations'], ['optimise', 'integrations'], ['social', 'marketing'], ['marketing', 'receptionist'],
+  ['receptionist', 'sales'], ['sales', 'jobs'], ['jobs', 'niche'], ['niche', 'bookkeeper'], ['bookkeeper', 'recruitment'], ['recruitment', 'integrations'], ['optimise', 'integrations'], ['social', 'marketing'], ['marketing', 'receptionist'],
 ];
 function arc(L: Layout, a: string, b: string) {
   const [ax, ay] = L.pos[a];
