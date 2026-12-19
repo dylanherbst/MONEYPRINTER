@@ -1,4 +1,5 @@
-import { PLANS, PLAN_FEATURES, PRICES_NOTE, perDay } from './content';
+import { PLANS, PLAN_FEATURES, PRICES_NOTE, TRIAL_DAYS, perDay } from './content';
+import { PlanPicker } from './plan-picker';
 import { PlanMore } from './plan-more';
 
 /**
@@ -11,6 +12,10 @@ import { PlanMore } from './plan-more';
 export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: string) => string; headingTag?: 'h2' | 'h3' }) {
   return (
     <div className="plans">
+      {/* Phones: one plan at a time (PlanPicker). Wider screens: the three cards side by side. */}
+      <PlanPicker trialDays={TRIAL_DAYS} features={PLAN_FEATURES}
+        plans={PLANS.map((p) => ({ id: p.id, title: p.title, price: p.price, amount: p.amount, audience: p.audience, body: p.body,
+          tier: p.tier, popular: p.popular, perDay: perDay(p.amount), href: href(p.id) }))} />
       <ul className="plans-grid">
         {PLANS.map((p) => (
           <li key={p.id} className={`plan${p.popular ? ' is-popular' : ''}`}>

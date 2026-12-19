@@ -78,7 +78,7 @@ export const PLANS: Plan[] = [
     body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Optimisation'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 6, popular: true, audience: 'For growing businesses',
     body: 'Bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social'] },
-  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 10, audience: 'For businesses that live on the phone',
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 11, audience: 'For businesses that live on the phone',
     body: 'Your full eleven-agent team, phones, books and hiring included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
@@ -87,6 +87,7 @@ export const PLAN_FEATURES = [
   'Integration & Migration: spreadsheet and Xero import', 'Marketing: campaigns, ads, landing pages and email', 'Social: posts, pictures and Reels, posted when you approve',
   'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
   'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
+  'Recruitment: job ads, careers page, ranked applicants',
 ];
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
