@@ -15,7 +15,7 @@ export const viewport: Viewport = { themeColor: '#05070e' };
 export default function PlansPage() {
   return (
     <InfoShell current="/plans">
-      <section className="cells-sec cells-intro cells-bare" data-chapter="" aria-labelledby="plans-h1">
+      <section className="cells-sec cells-intro cells-bare plans-page" data-chapter="" aria-labelledby="plans-h1">
         <p className="cells-label">Plans</p>
         <h1 id="plans-h1">Try your Agentic AI team free for {TRIAL_DAYS} days.</h1>
         <p className="cells-body">Pick a plan, use the whole team for a week, and only pay if you keep it.</p>

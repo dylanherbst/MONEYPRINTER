@@ -840,3 +840,30 @@
     border-color: rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 8px 24px rgb(76 40 160 / .12);
   }
 }
+
+/* Desktop Plans page: a compact, centred heading and tighter cards so the whole card, start button included, fits on screen. */
+@media (min-width: 900px) {
+  .cells-plain .cells-info:has(> .plans-page) { padding-top: 84px; }
+  .cells-info .plans-page { text-align: center; padding-top: 8px; padding-bottom: 0; }
+  .cells .plans-page h1 { font-size: clamp(2rem, 3.1vw, 2.9rem); margin: 4px auto 6px; max-width: none; }
+  .plans-page > .cells-label { display: none; } /* the menu already says Plans */
+  .plans-page > .cells-body { margin: 0 auto; max-width: 720px; }
+  .plans-page .plans { margin-top: 0; }
+  .plans-page .pm { margin-top: 4px; }
+  .plans-page .pm-row { padding: 12px 0 4px; }
+  .plans-page .pm-row .pm-card { gap: 10px; padding: 18px 18px 16px; text-align: left; }
+  .plans-page .pm-name { font-size: 1.4rem; }
+  .plans-page .pm-for { font-size: .88rem; }
+  .plans-page .pm-today { padding: 9px 14px; border-radius: 14px; }
+  .plans-page .pm-today b { font-size: 1.9rem; }
+  .plans-page .pm-then { font-size: .88rem; }
+  .plans-page .pm-day { margin-top: -4px; font-size: .82rem; }
+  .plans-page .pm-meter { gap: 6px; }
+  .plans-page .pm-meter-top span { font-size: .84rem; line-height: 1.35; }
+  .plans-page .pm-dots i { height: 6px; }
+  .plans-page .pm-list { gap: 5px; }
+  .plans-page .pm-list li { padding: 3px 9px 3px 22px; font-size: .78rem; }
+  .plans-page .pm-list li::before { left: 8px; }
+  .plans-page .pm-row .pm-cta { min-height: 48px; font-size: 1rem; }
+  .plans-page .pm-desk { gap: 10px; }
+}
