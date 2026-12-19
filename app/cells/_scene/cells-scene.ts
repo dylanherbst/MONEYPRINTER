@@ -11,11 +11,12 @@ import type { CellSettings } from './settings';
 const vertex = /* glsl */ `
   attribute vec3 aTarget;
   attribute vec3 aRand;
-  uniform float uMix, uShiftA, uShiftB, uBulge, uOpA, uOpB, uTime, uSpinA, uSpinB, uSwayA, uSwayB, uTiltA, uTiltB, uLiftA, uLiftB, uSize, uDpr, uScale;
+  uniform float uMix, uShiftA, uShiftB, uBulge, uOpA, uOpB, uTime, uSpinA, uSpinB, uSwayA, uSwayB, uTiltA, uTiltB, uLiftA, uLiftB, uSize, uDpr, uScale, uFitA, uFitB;
   varying float vTone;
   varying float vAlpha;
 
-  vec3 place(vec3 p, float spin, float tilt, float lift) {
+  vec3 place(vec3 p, float spin, float tilt, float lift, float fit) {
+    p *= fit;
     float c = cos(spin), s = sin(spin);
     p = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
     float ct = cos(tilt), st = sin(tilt);
@@ -28,8 +29,8 @@ const vertex = /* glsl */ `
     float t = clamp((uMix - aRand.z * 0.35) / 0.65, 0.0, 1.0);
     // Half eased, half straight: cells still glide, but the cloud never slows to a stop between formations.
     t = mix(t, t * t * (3.0 - 2.0 * t), 0.5);
-    vec3 a = place(position, uTime * uSpinA + sin(uTime * 0.45) * uSwayA, uTiltA, uLiftA);
-    vec3 b = place(aTarget, uTime * uSpinB + sin(uTime * 0.45) * uSwayB, uTiltB, uLiftB);
+    vec3 a = place(position, uTime * uSpinA + sin(uTime * 0.45) * uSwayA, uTiltA, uLiftA, uFitA);
+    vec3 b = place(aTarget, uTime * uSpinB + sin(uTime * 0.45) * uSwayB, uTiltB, uLiftB, uFitB);
     vec3 p = mix(a, b, t);
     // Cells loosen while travelling, then settle.
     p += (aRand - 0.5) * uBulge * sin(t * 3.14159);
@@ -147,6 +148,8 @@ export class CellsScene {
   /** Below 1, the page colour is see-through (forest backdrop); it and the cells then fade in over the hero. */
   private bgAlpha = 1;
   private sideShift = 0;
+  /** Phones (tall screens): the logo is drawn a little smaller and higher, clear of the closing buttons. */
+  private narrow = false;
   private shapes: Float32Array[] = [];
   private segment = -1;
   private count = 0;
@@ -163,7 +166,7 @@ export class CellsScene {
       uniforms: {
         uMix: { value: 0 }, uShiftA: { value: 0 }, uShiftB: { value: 0 }, uBulge: { value: 0.9 }, uOpA: { value: 1 }, uOpB: { value: 1 }, uTime: { value: 0 },
         uSpinA: { value: 0 }, uSpinB: { value: 0 }, uSwayA: { value: 0 }, uSwayB: { value: 0 }, uTiltA: { value: 0 }, uTiltB: { value: 0 },
-        uLiftA: { value: 0 }, uLiftB: { value: 0 },
+        uLiftA: { value: 0 }, uLiftB: { value: 0 }, uFitA: { value: 1 }, uFitB: { value: 1 },
         uSize: { value: 1 }, uDpr: { value: 1 }, uScale: { value: 1 }, uOpacity: { value: 0.9 },
         uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() },
         uL1: { value: new THREE.Color() }, uL2: { value: new THREE.Color() }, uLight: { value: 0 },
@@ -279,6 +282,7 @@ export class CellsScene {
     // Wide screens: formations marked `side` move into the right half (centred around 70% across).
     const aspect = width / height;
     this.sideShift = aspect > 1.15 ? halfW * 0.42 : 0;
+    this.narrow = aspect <= 1.15;
   }
 
   /** progress runs from 0 (first formation) to formations.length - 1 (last). */
@@ -315,9 +319,11 @@ export class CellsScene {
     s.uBrand.value = ending ? ending.brand : smooth01(BRAND_FROM, 1, end);
     s.uTime.value = time;
     s.uSway.value = b.sway ?? 0;
-    s.uLift.value = b.lift;
+    const fit = (f: { id: string }) => (this.narrow && f.id.startsWith('logo') ? { size: 0.7, lift: 0.07 } : { size: 1, lift: 0 });
+    const fa = fit(a), fb = fit(b);
+    s.uLift.value = (b.lift + fb.lift) / fb.size; // the solid logo scales its lift with it, the cells do not
     s.uShift.value = b.side ? this.sideShift : 0;
-    s.uScale.value = u.uScale.value;
+    s.uScale.value = u.uScale.value * fb.size;
     // With the see-through backdrop the hero forest is behind the canvas, so the page colour and the cells fade in
     // while the hero tree dissolves, instead of being uncovered by the hero scrolling away.
     const intro = this.bgAlpha < 1 ? smooth01(0.3, 0.95, p) : 1;
@@ -327,7 +333,8 @@ export class CellsScene {
     u.uSpinA.value = a.spin; u.uSpinB.value = b.spin;
     u.uSwayA.value = a.sway ?? 0; u.uSwayB.value = b.sway ?? 0;
     u.uTiltA.value = a.tilt; u.uTiltB.value = b.tilt;
-    u.uLiftA.value = a.lift; u.uLiftB.value = b.lift;
+    u.uLiftA.value = a.lift + fa.lift; u.uLiftB.value = b.lift + fb.lift;
+    u.uFitA.value = fa.size; u.uFitB.value = fb.size;
     u.uShiftA.value = a.side ? this.sideShift : 0; u.uShiftB.value = b.side ? this.sideShift : 0;
     u.uOpA.value = a.opacity ?? 1; u.uOpB.value = b.opacity ?? 1;
     u.uBulge.value = b.calm ? 0 : 0.9;
