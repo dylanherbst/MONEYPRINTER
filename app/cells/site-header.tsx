@@ -8,9 +8,9 @@ export const HOME_HREF = '/';
 /** The public site's pages, in header order. */
 export const NAV = [
   { href: HOME_HREF, label: 'Home' },
+  { href: '/ecosystem', label: 'Ecosystem' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/plans', label: 'Plans' },
-  { href: '/ecosystem', label: 'Ecosystem' },
   { href: '/faq', label: 'FAQs' },
   { href: '/about', label: 'About us' },
 ];
