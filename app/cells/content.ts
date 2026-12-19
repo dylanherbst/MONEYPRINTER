@@ -74,10 +74,10 @@ export const STEPS = [
 /** Plans (prices in AUD per month). Shown on the sign-up page and on How it works. */
 export type Plan = { id: string; title: string; price: string; amount: number; audience: string; body: string; tier: number; includes: string[]; popular?: boolean };
 export const PLANS: Plan[] = [
-  { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 3, audience: 'For sole traders getting started',
-    body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Optimisation'] },
+  { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 4, audience: 'For sole traders getting started',
+    body: 'Answer every enquiry, quote fast, get paid and bring your contacts over.', includes: ['Sales', 'Job Manager', 'Optimisation', 'Integration & Migration'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 7, popular: true, audience: 'For growing businesses',
-    body: 'Answer every call, bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social', 'Receptionist'] },
+    body: 'Answer every call and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Marketing', 'Social', 'Receptionist'] },
   { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 11, audience: 'For businesses that want the whole team',
     body: 'Your full eleven-agent team, books and hiring included.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
 ];
