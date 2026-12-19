@@ -51,6 +51,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
             <p className="pm-for">{x.audience}</p>
           </div>
           {x.popular && <span className="pm-badge">Most chosen</span>}
+          {x.tier === features.length && <span className="pm-badge pm-badge-full">Full team</span>}
         </div>
 
         <div className="pm-today">
