@@ -976,12 +976,12 @@
 .pm-switch button[data-plan='growth']:not(.is-on) { color: #d8ccff; text-shadow: 0 0 6px rgb(167 139 250 / .55), 0 0 12px rgb(139 92 246 / .3); }
 .cells[data-tone='light'] .pm-switch button[data-plan='growth']:not(.is-on) { color: #5b21b6; text-shadow: 0 0 6px rgb(139 92 246 / .3); }
 
-/* Ecosystem page: the main glass panels carry a light purple glow. */
-.cells-info:has(#eco-h1) > .cells-sec:not(.cells-bare) {
+/* Every inner page: the main glass panels carry a light purple glow. */
+.cells-info > .cells-sec:not(.cells-bare), .cells-signup-main > .cells-close {
   border-color: rgb(196 181 253 / .45);
   box-shadow: 0 0 0 1px rgb(167 139 250 / .22), 0 0 22px rgb(167 139 250 / .28), 0 0 60px rgb(124 58 237 / .18);
 }
-.cells[data-tone='light'] .cells-info:has(#eco-h1) > .cells-sec:not(.cells-bare) {
+.cells[data-tone='light'] .cells-info > .cells-sec:not(.cells-bare), .cells[data-tone='light'] .cells-signup-main > .cells-close {
   border-color: rgb(167 139 250 / .5);
   box-shadow: 0 0 0 1px rgb(167 139 250 / .2), 0 0 20px rgb(139 92 246 / .2), 0 0 50px rgb(124 58 237 / .12);
 }
