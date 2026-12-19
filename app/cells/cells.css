@@ -945,9 +945,10 @@
 .pm-switch button[data-plan='pro'] { overflow: hidden; }
 .pm-switch button[data-plan='pro']:not(.is-on) {
   background: linear-gradient(90deg, #c4b5fd, #f0abfc, #93c5fd) text; -webkit-background-clip: text; color: transparent;
-  box-shadow: inset 0 0 0 1px rgb(217 70 239 / .35);
+  filter: drop-shadow(0 0 6px rgb(217 70 239 / .75)) drop-shadow(0 0 14px rgb(167 139 250 / .5)); /* a glowing label, no outline */
 }
-.cells[data-tone='light'] .pm-switch button[data-plan='pro']:not(.is-on) { background-image: linear-gradient(90deg, #6d28d9, #c026d3, #2563eb); }
+.cells[data-tone='light'] .pm-switch button[data-plan='pro']:not(.is-on) { background-image: linear-gradient(90deg, #6d28d9, #c026d3, #2563eb);
+  filter: drop-shadow(0 0 5px rgb(192 38 211 / .45)) drop-shadow(0 0 12px rgb(139 92 246 / .3)); }
 .pm-switch button[data-plan='pro'].is-on {
   background: linear-gradient(120deg, #7c3aed, #c026d3 45%, #6366f1 75%, #7c3aed) 0 0 / 220% 100%;
   animation: pm-shift 4s ease-in-out infinite, pm-breathe 3.2s ease-in-out infinite;
