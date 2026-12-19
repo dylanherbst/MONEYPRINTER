@@ -804,3 +804,15 @@
   .pm-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 }
 .plans > .plans-note { width: min(100%, 620px); margin: 6px auto 0; text-align: center; }
+
+/* Sign-up and welcome buttons use the hero's purple button in both tones. */
+.cells-close .cells-btn, .cells-intro .cells-btn {
+  background: linear-gradient(135deg, #6d4bff, #8b5cf6 55%, #a78bfa); color: #fff; border: 1px solid rgb(255 255 255 / .22);
+  box-shadow: 0 10px 34px rgb(124 88 255 / .38), inset 0 1px 0 rgb(255 255 255 / .25);
+  transition: transform .2s ease, filter .2s ease;
+}
+.cells-close .cells-go, .cells-intro .cells-go { background: rgb(255 255 255 / .18); }
+.cells[data-tone='light'] .cells-close .cells-btn, .cells[data-tone='light'] .cells-intro .cells-btn {
+  background: linear-gradient(135deg, #6d28d9, #7c3aed 55%, #a78bfa); box-shadow: 0 10px 30px rgb(124 58 237 / .28), inset 0 1px 0 rgb(255 255 255 / .3);
+}
+@media (hover: hover) { .cells-close .cells-btn:hover, .cells-intro .cells-btn:hover { filter: brightness(1.06); transform: translateY(-1px); } }
