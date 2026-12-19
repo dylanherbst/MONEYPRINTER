@@ -164,3 +164,18 @@
   .cells .v2-scenery[data-tone='light'] .v2-shade { background:
     linear-gradient(180deg, rgb(255 255 255 / .55) 0%, rgb(255 255 255 / .22) 36%, rgb(255 255 255 / 0) 52%); }
 }
+/* Light tone, round 2: barely any white over the forest, and a softer blur so you can still tell it is the forest. */
+.cells[data-tone='light'] .v2-backdrop-sharp { filter: contrast(1.6) brightness(.8) saturate(1.35); }
+.cells[data-tone='light'] .v2-backdrop-img { filter: blur(10px) contrast(1.6) brightness(.8) saturate(1.4); }
+.cells .v2-scenery[data-tone='light'] .v2-shade { background:
+  linear-gradient(90deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / .22) 28%, rgb(255 255 255 / 0) 48%); }
+.cells .v2-scenery[data-tone='light'] .v2-rays { opacity: .15; }
+.cells .v2-scenery[data-tone='light'] .v2-fog-back, .cells .v2-scenery[data-tone='light'] .v2-fog-mid { opacity: .1; }
+.cells .v2-scenery[data-tone='light'] .v2-fog-front { opacity: .08; }
+.cells .v2-scenery[data-tone='light'] .v2-mist { opacity: .35; }
+.cells .v2-scenery[data-tone='light'] .v2-moon { opacity: .25; }
+.cells[data-tone='light'] .v2-backdrop-dim { background: rgb(255 255 255 / .15); }
+@media (max-width: 899px) {
+  .cells .v2-scenery[data-tone='light'] .v2-shade { background:
+    linear-gradient(180deg, rgb(255 255 255 / .45) 0%, rgb(255 255 255 / .15) 34%, rgb(255 255 255 / 0) 48%); }
+}

@@ -32,7 +32,7 @@ export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd'
 export const toneLooks: Record<'dark' | 'light', Partial<CellSettings>> = {
   // Cell colours are taken from the hero tree's blossoms (deep violet to light lavender), so the scroll animation matches the tree.
   dark: { bg: '05070e', c1: '7458ec', c2: 'a99cfc', wave: '161538', bgAlpha: 0.55 },
-  light: { bg: 'ffffff', c1: '6c48e4', c2: '9c88f6', wave: 'f3f0ff', waveAmt: 0.3, bgAlpha: 0.25 },
+  light: { bg: 'ffffff', c1: '6c48e4', c2: '9c88f6', wave: 'f3f0ff', waveAmt: 0.3, bgAlpha: 0.12 },
 };
 
 export const presets: { name: string; values: Partial<CellSettings> }[] = [
