@@ -82,17 +82,17 @@ export const STEPS = [
 /** Plans (prices in AUD per month). Shown on the sign-up page and on How it works. */
 export type Plan = { id: string; title: string; price: string; amount: number; audience: string; body: string; tier: number; includes: string[]; popular?: boolean };
 export const PLANS: Plan[] = [
-  { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 4, audience: 'For sole traders getting started',
-    body: 'Answer every enquiry, quote fast, get paid and bring your contacts over.', includes: ['Sales', 'Job Manager', 'Optimisation', 'Integration & Migration'] },
+  { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 5, audience: 'For sole traders getting started',
+    body: 'Answer every enquiry, quote fast, get paid, bring your contacts over and keep your socials going.', includes: ['Sales', 'Job Manager', 'Optimisation', 'Integration & Migration', 'Social'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 7, popular: true, audience: 'For growing businesses',
-    body: 'Answer every call and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Marketing', 'Social', 'Receptionist'] },
+    body: 'Answer every call and run your marketing.', includes: ['Everything in Starter', 'Marketing', 'Receptionist'] },
   { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 13, audience: 'For businesses that want the whole team',
     body: 'Your full thirteen-agent team, with books, hiring, payroll and custom tools.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Payroll & People', 'Software Engineering', 'Growth Manager leading all thirteen agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
   'Sales: one inbox, qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
-  'Integration & Migration: spreadsheet and Xero import', 'Marketing: campaigns, ads, landing pages and email', 'Social: posts, pictures and Reels, posted when you approve',
+  'Integration & Migration: spreadsheet and Xero import', 'Social: posts, pictures and Reels, posted when you approve', 'Marketing: campaigns, ads, landing pages and email',
   'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
   'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
   'Recruitment: job ads, careers page, ranked applicants',
