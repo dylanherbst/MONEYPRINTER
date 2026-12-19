@@ -97,7 +97,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
 
         {card(p, i, false)}
 
-        <div className="pm-bar">
+        <div className={`pm-bar${p.popular ? ' is-popular' : ''}`}>
           <a className="pm-cta" href={p.href}>Start my free week on {p.title}</a>
           <p>No charge today · cancel any time · {p.price}/month + GST after {trialDays} days</p>
         </div>
