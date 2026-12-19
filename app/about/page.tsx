@@ -21,7 +21,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <InfoShell closing="Your business deserves a team behind it." current="/about">
-      <section className="cells-sec cells-intro" data-chapter="" aria-labelledby="about-h1">
+      <section className="cells-sec cells-intro cells-bare" data-chapter="" aria-labelledby="about-h1">
         <p className="cells-label">About us</p>
         <h1 id="about-h1">An Agentic AI team for businesses that can’t afford a front office.</h1>
         <p className="cells-body">
