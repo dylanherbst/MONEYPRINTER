@@ -1,19 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 
 export type PickerPlan = {
   id: string; title: string; price: string; amount: number; audience: string; body: string;
   tier: number; popular?: boolean; perDay: string; href: string;
 };
 
-const day = (offset: number) =>
-  new Date(Date.now() + offset * 86400000).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
-
 /**
  * The plans, one at a time, Growth picked first. A switcher (tap or swipe) changes plan;
- * the card leads with what today costs (nothing), shows how many of the agents you get, a short trial timeline
- * with real dates, and a button that stays in reach while you scroll the plans.
+ * the card leads with what today costs (nothing), shows how many of the agents you get, and a button that stays in reach while you scroll the plans.
  */
 export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }: { plans: PickerPlan[]; features: string[]; trialDays: number; headingTag?: 'h2' | 'h3' }) {
   const start = Math.max(0, plans.findIndex((p) => p.popular));
@@ -22,9 +18,6 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
   const top = plans[plans.length - 1];
   const touch = useRef<number | null>(null);
   const go = (n: number) => setI((n + plans.length) % plans.length);
-  // The first-charge date depends on today, so it is filled in by the visitor's browser (pages are built ahead of time).
-  const [due, setDue] = useState(`Day ${trialDays + 1}`);
-  useEffect(() => setDue(day(trialDays)), [trialDays]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
@@ -82,11 +75,6 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
           </button>
         )}
 
-        <ol className="pm-steps" aria-label="How your free week works">
-          <li><b>Today</b><span>Full access to your {x.title} team. You pay nothing.</span></li>
-          <li><b>Any time this week</b><span>Cancel in two taps and you&rsquo;re never charged.</span></li>
-          <li><b>{due}</b><span>Your first {x.price} + GST charge, only if you keep it.</span></li>
-        </ol>
         {wide && (on
           ? <a className="pm-cta" href={x.href}>Start my free week on {x.title}</a>
           : <span className="pm-cta pm-cta-ghost" aria-hidden="true">Choose {x.title}</span>)}
