@@ -868,3 +868,11 @@
   .plans-page .pm-row .pm-cta { min-height: 48px; font-size: 1rem; }
   .plans-page .pm-desk { gap: 10px; }
 }
+
+/* Phones: Plans page starts just under the header. */
+@media (max-width: 899px) {
+  .cells-plain .cells-info:has(> .plans-page) { padding-top: 88px; }
+  .cells-info .plans-page { padding-top: 0; }
+  .plans-page > .cells-label { display: none; } /* the menu already says Plans */
+  .cells .plans-page h1 { margin-top: 0; }
+}
