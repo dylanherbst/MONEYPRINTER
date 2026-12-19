@@ -720,6 +720,7 @@
 /* ---- Plan picker (every screen size): one plan at a time, "A$0 today", trial timeline, button in reach ---- */
 @media all {
   .pm { display: grid; gap: 14px; text-align: left; }
+  .pm-phone { display: grid; gap: 14px; }
   .pm-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px;
     background: color-mix(in srgb, var(--cells-bg) 55%, transparent); border: 1px solid var(--cells-line);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -776,10 +777,24 @@
   .pm-cta:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 3px; }
   .pm-bar p { margin: 0; text-align: center; font-size: .78rem; color: var(--cells-ink-2); }
 }
-@media (prefers-reduced-motion: reduce) { .pm-card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-card { animation: none; transition: none !important; } }
+@media (max-width: 899px) { .pm-desk { display: none; } }
 /* Wide screens: the same single card as on phones, centred. */
 @media (min-width: 900px) {
-  .pm { width: min(100%, 480px); margin: 18px auto 0; }
+  .pm { width: min(100%, 1120px); margin: 22px auto 0; }
+  .pm-phone { display: none; }
+  .pm-desk { display: grid; gap: 18px; }
+  .pm-row { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: center; transition: grid-template-columns .35s ease; gap: 18px; padding: 18px 0; }
+  .pm-row .pm-card { position: relative; animation: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s ease, opacity .35s ease, box-shadow .35s ease; }
+  .pm-row .pm-card.is-chosen { z-index: 2; transform: scale(1.04); border: 2px solid #a78bfa;
+    box-shadow: 0 24px 70px rgb(124 58 237 / .35); }
+  .pm-row .pm-card.is-dim { transform: scale(.94); filter: blur(2.5px) saturate(.8); opacity: .6; border: 1px solid var(--cells-line); box-shadow: none; }
+  .pm-row .pm-card.is-dim:hover, .pm-row .pm-card.is-dim:focus-within { filter: blur(.6px); opacity: .85; transform: scale(.96); }
+  .pm-pick { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  .pm-pick:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 4px; }
+  .pm-row .pm-cta { margin-top: 4px; }
+  .pm-cta-ghost { background: none !important; color: var(--cells-ink) !important; border: 1px solid var(--cells-line); box-shadow: none !important; }
+  .pm-desk-note { margin: 0; text-align: center; font-size: .88rem; color: var(--cells-ink-2); }
   .pm-switch button:hover:not(.is-on) { color: var(--cells-ink); background: color-mix(in srgb, var(--cells-accent) 10%, transparent); }
   .pm-cta { transition: transform .2s ease, filter .2s ease; }
   .pm-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }

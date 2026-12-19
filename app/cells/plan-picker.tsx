@@ -38,63 +38,84 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
     touch.current = null;
   };
 
-  const missing = features.length - p.tier;
-
-  return (
-    <div className="pm">
-      <div className="pm-switch" role="tablist" aria-label="Choose a plan" onKeyDown={onKey}>
-        {plans.map((x, n) => (
-          <button key={x.id} type="button" role="tab" id={`pm-tab-${x.id}`} aria-selected={n === i} aria-controls="pm-card"
-            tabIndex={n === i ? 0 : -1} className={n === i ? 'is-on' : ''} onClick={() => setI(n)}>
-            {x.title}
-            {x.popular && <span className="pm-pop">Popular</span>}
-          </button>
-        ))}
-      </div>
-
-      <div id="pm-card" key={p.id} role="tabpanel" aria-labelledby={`pm-tab-${p.id}`}
-        className={`pm-card${p.popular ? ' is-popular' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+  // One plan's card. On phones only the chosen plan shows (under the switcher); on desktop all three sit side by side.
+  const card = (x: PickerPlan, n: number, wide: boolean) => {
+    const on = n === i;
+    const missing = features.length - x.tier;
+    return (
+      <div key={x.id} id={wide ? undefined : 'pm-card'} role={wide ? undefined : 'tabpanel'} aria-labelledby={wide ? undefined : `pm-tab-${x.id}`}
+        className={`pm-card${x.popular ? ' is-popular' : ''}${wide ? (on ? ' is-chosen' : ' is-dim') : ''}`}
+        onTouchStart={wide ? undefined : onTouchStart} onTouchEnd={wide ? undefined : onTouchEnd}>
+        {wide && !on && (
+          <button type="button" className="pm-pick" onClick={() => setI(n)} aria-label={`Choose ${x.title}, ${x.price} a month after the free week`} />
+        )}
         <div className="pm-head">
           <div>
-            <H className="pm-name">{p.title}</H>
-            <p className="pm-for">{p.audience}</p>
+            <H className="pm-name">{x.title}</H>
+            <p className="pm-for">{x.audience}</p>
           </div>
-          {p.popular && <span className="pm-badge">Most chosen</span>}
+          {x.popular && <span className="pm-badge">Most chosen</span>}
         </div>
 
         <div className="pm-today">
           <span>Today</span>
           <b>A$0</b>
-          <span className="pm-then">then {p.price}/month + GST</span>
+          <span className="pm-then">then {x.price}/month + GST</span>
         </div>
-        <p className="pm-day">That&rsquo;s {p.perDay} a day after your free week</p>
+        <p className="pm-day">That&rsquo;s {x.perDay} a day after your free week</p>
 
-        <div className="pm-meter" aria-label={`${p.tier} of ${features.length} agents included`}>
-          <div className="pm-meter-top"><b>{p.tier} of {features.length} agents</b><span>{p.body}</span></div>
+        <div className="pm-meter" aria-label={`${x.tier} of ${features.length} agents included`}>
+          <div className="pm-meter-top"><b>{x.tier} of {features.length} agents</b><span>{x.body}</span></div>
           <div className="pm-dots" aria-hidden="true">
-            {features.map((f, n) => <i key={f} className={n < p.tier ? 'on' : ''} />)}
+            {features.map((f, k) => <i key={f} className={k < x.tier ? 'on' : ''} />)}
           </div>
         </div>
 
         <ul className="pm-list">
-          {features.slice(0, p.tier).map((f) => <li key={f}>{f.split(':')[0]}</li>)}
+          {features.slice(0, x.tier).map((f) => <li key={f}>{f.split(':')[0]}</li>)}
         </ul>
-        {missing > 0 && (
+        {missing > 0 && !wide && (
           <button type="button" className="pm-up" onClick={() => setI(plans.length - 1)}>
             +{missing} more agent{missing > 1 ? 's' : ''} on {top.title}, from {top.price}/month
           </button>
         )}
 
         <ol className="pm-steps" aria-label="How your free week works">
-          <li><b>Today</b><span>Full access to your {p.title} team. You pay nothing.</span></li>
+          <li><b>Today</b><span>Full access to your {x.title} team. You pay nothing.</span></li>
           <li><b>Any time this week</b><span>Cancel in two taps and you&rsquo;re never charged.</span></li>
-          <li><b>{due}</b><span>Your first {p.price} + GST charge, only if you keep it.</span></li>
+          <li><b>{due}</b><span>Your first {x.price} + GST charge, only if you keep it.</span></li>
         </ol>
+        {wide && (on
+          ? <a className="pm-cta" href={x.href}>Start my free week on {x.title}</a>
+          : <span className="pm-cta pm-cta-ghost" aria-hidden="true">Choose {x.title}</span>)}
+      </div>
+    );
+  };
+
+  return (
+    <div className="pm">
+      <div className="pm-phone">
+        <div className="pm-switch" role="tablist" aria-label="Choose a plan" onKeyDown={onKey}>
+          {plans.map((x, n) => (
+            <button key={x.id} type="button" role="tab" id={`pm-tab-${x.id}`} aria-selected={n === i} aria-controls="pm-card"
+              tabIndex={n === i ? 0 : -1} className={n === i ? 'is-on' : ''} onClick={() => setI(n)}>
+              {x.title}
+              {x.popular && <span className="pm-pop">Popular</span>}
+            </button>
+          ))}
+        </div>
+
+        {card(p, i, false)}
+
+        <div className="pm-bar">
+          <a className="pm-cta" href={p.href}>Start my free week on {p.title}</a>
+          <p>No charge today · cancel any time · {p.price}/month + GST after {trialDays} days</p>
+        </div>
       </div>
 
-      <div className="pm-bar">
-        <a className="pm-cta" href={p.href}>Start my free week on {p.title}</a>
-        <p>No charge today · cancel any time · {p.price}/month + GST after {trialDays} days</p>
+      <div className="pm-desk">
+        <div className="pm-row" style={{ gridTemplateColumns: plans.map((_, n) => (n === i ? '1.15fr' : '1fr')).join(' ') }}>{plans.map((x, n) => card(x, n, true))}</div>
+        <p className="pm-desk-note">No charge today · cancel any time · first charge after {trialDays} days, only if you keep it</p>
       </div>
     </div>
   );
