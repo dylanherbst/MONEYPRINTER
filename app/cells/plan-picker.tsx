@@ -38,13 +38,15 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
     touch.current = null;
   };
 
-  // One plan's card. On phones only the chosen plan shows (under the switcher); on desktop all three sit side by side.
+  // One plan's card. On phones only the chosen plan shows (under the switcher); on desktop all three sit side by side,
+  // the same size, with the chosen one moved to the middle and brought forward.
   const card = (x: PickerPlan, n: number, wide: boolean) => {
     const on = n === i;
     const missing = features.length - x.tier;
     return (
       <div key={x.id} id={wide ? undefined : 'pm-card'} role={wide ? undefined : 'tabpanel'} aria-labelledby={wide ? undefined : `pm-tab-${x.id}`}
         className={`pm-card${x.popular ? ' is-popular' : ''}${wide ? (on ? ' is-chosen' : ' is-dim') : ''}`}
+        data-slot={wide ? ['mid', 'right', 'left'][(n - i + plans.length) % plans.length] : undefined}
         onTouchStart={wide ? undefined : onTouchStart} onTouchEnd={wide ? undefined : onTouchEnd}>
         {wide && !on && (
           <button type="button" className="pm-pick" onClick={() => setI(n)} aria-label={`Choose ${x.title}, ${x.price} a month after the free week`} />
@@ -114,7 +116,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
       </div>
 
       <div className="pm-desk">
-        <div className="pm-row" style={{ gridTemplateColumns: plans.map((_, n) => (n === i ? '1.15fr' : '1fr')).join(' ') }}>{plans.map((x, n) => card(x, n, true))}</div>
+        <div className="pm-row">{plans.map((x, n) => card(x, n, true))}</div>
         <p className="pm-desk-note">No charge today · cancel any time · first charge after {trialDays} days, only if you keep it</p>
       </div>
     </div>

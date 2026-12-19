@@ -784,15 +784,19 @@
   .pm { width: min(100%, 1120px); margin: 22px auto 0; }
   .pm-phone { display: none; }
   .pm-desk { display: grid; gap: 18px; }
-  .pm-row { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: center; transition: grid-template-columns .35s ease; gap: 18px; padding: 18px 0; }
-  .pm-row .pm-card { position: relative; animation: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s ease, opacity .35s ease, box-shadow .35s ease; }
-  .pm-row .pm-card.is-chosen { z-index: 2; transform: scale(1.04); border: 2px solid #a78bfa;
-    box-shadow: 0 24px 70px rgb(124 58 237 / .35); }
-  .pm-row .pm-card.is-dim { transform: scale(.94); filter: blur(2.5px) saturate(.8); opacity: .6; border: 1px solid var(--cells-line); box-shadow: none; }
-  .pm-row .pm-card.is-dim:hover, .pm-row .pm-card.is-dim:focus-within { filter: blur(.6px); opacity: .85; transform: scale(.96); }
+  /* All three cards share one grid cell and slide into left / middle / right, so the chosen plan can move to the middle. */
+  .pm-row { display: grid; justify-items: center; align-items: stretch; padding: 28px 0 18px; }
+  .pm-row .pm-card { display: flex; flex-direction: column; gap: 14px; }
+  .pm-row .pm-card > .pm-cta { margin-top: auto; }
+  .pm-row .pm-card { grid-area: 1 / 1; width: min(340px, 31vw); position: relative; animation: none;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s ease, opacity .4s ease, box-shadow .4s ease; }
+  .pm-row .pm-card[data-slot='left'] { transform: translateX(-104%) scale(.92); }
+  .pm-row .pm-card[data-slot='right'] { transform: translateX(104%) scale(.92); }
+  .pm-row .pm-card.is-chosen { z-index: 2; transform: scale(1.04); border: 2px solid #a78bfa; box-shadow: 0 24px 70px rgb(124 58 237 / .35); }
+  .pm-row .pm-card.is-dim { z-index: 1; filter: blur(2.5px) saturate(.8); opacity: .55; border: 2px solid var(--cells-line); box-shadow: none; }
+  .pm-row .pm-card.is-dim:hover, .pm-row .pm-card.is-dim:focus-within { filter: blur(1px); opacity: .8; }
   .pm-pick { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: inherit; background: none; cursor: pointer; }
   .pm-pick:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 4px; }
-  .pm-row .pm-cta { margin-top: 4px; }
   .pm-cta-ghost { background: none !important; color: var(--cells-ink) !important; border: 1px solid var(--cells-line); box-shadow: none !important; }
   .pm-desk-note { margin: 0; text-align: center; font-size: .88rem; color: var(--cells-ink-2); }
   .pm-switch button:hover:not(.is-on) { color: var(--cells-ink); background: color-mix(in srgb, var(--cells-accent) 10%, transparent); }
