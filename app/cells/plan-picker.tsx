@@ -89,7 +89,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
       <div className="pm-phone">
         <div className="pm-switch" role="tablist" aria-label="Choose a plan" onKeyDown={onKey}>
           {plans.map((x, n) => (
-            <button key={x.id} type="button" role="tab" id={`pm-tab-${x.id}`} aria-selected={n === i} aria-controls="pm-card"
+            <button key={x.id} type="button" role="tab" id={`pm-tab-${x.id}`} data-plan={x.id} aria-selected={n === i} aria-controls="pm-card"
               tabIndex={n === i ? 0 : -1} className={n === i ? 'is-on' : ''} onClick={() => setI(n)}>
               {x.title}
               {x.popular && <span className="pm-pop">Popular</span>}
