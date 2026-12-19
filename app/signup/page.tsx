@@ -41,7 +41,7 @@ export default function SignupPage() {
           <EarlyAccessForm />
           <p className="cells-note">Every plan starts with a 7-day free trial: nothing is charged until day 8. Then billed monthly, plus GST, cancel any time. By continuing you agree to our <a href="/policies">Policies</a>.</p>
         </section>
-        <p className="cells-more"><a href="/how-it-works">How it works</a><span aria-hidden="true">·</span><a href="/faq">FAQs</a><span aria-hidden="true">·</span><a href="/about">About us</a><span aria-hidden="true">·</span><a href="/policies">Policies</a></p>
+        <p className="cells-more">{/* How it works hidden: <a href="/how-it-works">How it works</a><span aria-hidden="true">·</span> */}<a href="/faq">FAQs</a><span aria-hidden="true">·</span><a href="/about">About us</a><span aria-hidden="true">·</span><a href="/policies">Policies</a></p>
       </main>
     </div>
   );

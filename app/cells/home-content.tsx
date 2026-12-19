@@ -26,7 +26,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
             <p className="cells-lede">A team of AI agents that answer enquiries, quote, chase payments and find where your business is losing money. Built for sole traders and small businesses.</p>
             <div className="cells-actions">
               <a className="cells-btn" href={SIGNUP}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>
-              <a className="cells-link" href="/how-it-works">See how it works</a>
+              {/* How it works hidden: <a className="cells-link" href="/how-it-works">See how it works</a> */}
             </div>
           </div>
         </section>
@@ -71,7 +71,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
           </div>
           <div className="cells-copy cells-copy-low">
             <a className="cells-btn" href={SIGNUP}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>
-            <p className="cells-more"><a href="/how-it-works">How it works</a><span aria-hidden="true">·</span><a href="/faq">FAQs</a><span aria-hidden="true">·</span><a href="/about">About us</a><span aria-hidden="true">·</span><a href="/policies">Policies</a></p>
+            <p className="cells-more">{/* How it works hidden: <a href="/how-it-works">How it works</a><span aria-hidden="true">·</span> */}<a href="/faq">FAQs</a><span aria-hidden="true">·</span><a href="/about">About us</a><span aria-hidden="true">·</span><a href="/policies">Policies</a></p>
           </div>
         </section>
 

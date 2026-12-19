@@ -9,7 +9,8 @@ export const HOME_HREF = '/';
 export const NAV = [
   { href: HOME_HREF, label: 'Home' },
   { href: '/ecosystem', label: 'Ecosystem' },
-  { href: '/how-it-works', label: 'How it works' },
+  // How it works is hidden for now. To bring it back, restore this line, the links marked "How it works hidden" and HIDDEN in app/how-it-works/page.tsx.
+  // { href: '/how-it-works', label: 'How it works' },
   { href: '/plans', label: 'Plans' },
   { href: '/faq', label: 'FAQs' },
   { href: '/about', label: 'About us' },

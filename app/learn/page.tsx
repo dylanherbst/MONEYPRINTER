@@ -1,6 +1,6 @@
-import { permanentRedirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 
-// The old Learn more address now opens How it works.
+// The old Learn more address opens How it works; while that page is hidden it opens the home page.
 export default function LearnPage() {
-  permanentRedirect('/how-it-works');
+  redirect('/'); // How it works hidden: was permanentRedirect('/how-it-works')
 }

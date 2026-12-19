@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { redirect } from 'next/navigation';
 import { indexable, site, siteUrl } from '../../lib/aimp/site-config';
 import { InfoShell } from '../cells/info-shell';
 import { PricingCards } from '../cells/pricing-cards';
@@ -14,7 +15,11 @@ export const viewport: Viewport = { themeColor: '#05070e' };
 
 const ComingSoon = () => <em className="cells-tag">Coming soon</em>;
 
+/** How it works is hidden for now: visitors are sent to the home page. Set to false to show the page again. */
+const HIDDEN = true;
+
 export default function HowItWorksPage() {
+  if (HIDDEN) redirect('/');
   return (
     <InfoShell closing="More time for your customers. Less time chasing admin." current="/how-it-works">
       <section className="cells-sec cells-intro" data-chapter="" aria-labelledby="how-h1">
