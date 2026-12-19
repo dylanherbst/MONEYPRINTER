@@ -972,3 +972,6 @@
   box-shadow: 0 0 0 1px rgb(167 139 250 / .35), 0 0 18px rgb(139 92 246 / .42), 0 0 42px rgb(124 58 237 / .28), 0 20px 50px rgb(124 58 237 / .16);
 }
 .pm-row .pm-card.is-chosen[data-plan='starter'] { box-shadow: 0 20px 50px rgb(10 6 30 / .3); }
+/* Unpicked Growth label: a faint glow, softer than Pro's. */
+.pm-switch button[data-plan='growth']:not(.is-on) { color: #d8ccff; text-shadow: 0 0 6px rgb(167 139 250 / .55), 0 0 12px rgb(139 92 246 / .3); }
+.cells[data-tone='light'] .pm-switch button[data-plan='growth']:not(.is-on) { color: #5b21b6; text-shadow: 0 0 6px rgb(139 92 246 / .3); }
