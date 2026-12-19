@@ -777,24 +777,11 @@
   .pm-bar p { margin: 0; text-align: center; font-size: .78rem; color: var(--cells-ink-2); }
 }
 @media (prefers-reduced-motion: reduce) { .pm-card { animation: none; } }
-/* Wide screens: plan details on the left, the free-week timeline on the right; the button sits under the card. */
+/* Wide screens: the same single card as on phones, centred. */
 @media (min-width: 900px) {
-  .pm { width: min(100%, 940px); margin: 18px auto 0; gap: 18px; }
-  .pm-switch { width: min(100%, 520px); justify-self: center; }
-  .pm-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: 40px; row-gap: 14px; padding: 34px 36px 30px;
-    grid-template-areas: 'head steps' 'today steps' 'day steps' 'meter steps' 'list steps' 'up steps'; align-items: start; }
-  .pm-head { grid-area: head; } .pm-today { grid-area: today; } .pm-day { grid-area: day; } .pm-meter { grid-area: meter; }
-  .pm-list { grid-area: list; } .pm-up { grid-area: up; }
-  .pm-steps { grid-area: steps; align-self: stretch; align-content: center; padding: 26px 22px 12px; border-radius: 22px;
-    background: color-mix(in srgb, var(--cells-ink) 5%, transparent); border: 1px solid var(--cells-line); }
-  .pm-steps::before { content: 'How your free week works'; display: block; margin-bottom: 18px; font: 700 1.05rem var(--cells-head); color: var(--cells-ink); }
-  .pm-steps li { padding-bottom: 22px; }
-  .cells .pm-name { font-size: 2rem; }
-  .pm-today b { font-size: 3rem; }
-  .pm-bar { position: static; width: min(100%, 520px); justify-self: center; background: none; border: 0; box-shadow: none; padding: 0;
-    -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pm { width: min(100%, 480px); margin: 18px auto 0; }
   .pm-switch button:hover:not(.is-on) { color: var(--cells-ink); background: color-mix(in srgb, var(--cells-accent) 10%, transparent); }
-  .pm-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
   .pm-cta { transition: transform .2s ease, filter .2s ease; }
+  .pm-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 }
 .plans > .plans-note { width: min(100%, 620px); margin: 6px auto 0; text-align: center; }
