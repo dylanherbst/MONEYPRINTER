@@ -144,6 +144,8 @@ export class CellsScene {
   private solidMaterial: THREE.ShaderMaterial;
   private solid: THREE.Mesh;
   private cellOpacity = 0.85;
+  /** Below 1, the page colour is see-through (forest backdrop); it and the cells then fade in over the hero. */
+  private bgAlpha = 1;
   private sideShift = 0;
   private shapes: Float32Array[] = [];
   private segment = -1;
@@ -230,7 +232,8 @@ export class CellsScene {
     w.uBg.value.set(`#${s.bg}`);
     w.uWave.value.set(`#${s.wave}`);
     w.uAmt.value = s.waveAmt;
-    w.uAlpha.value = s.bgAlpha ?? 1;
+    this.bgAlpha = s.bgAlpha ?? 1;
+    w.uAlpha.value = this.bgAlpha;
     // On a light page cells are drawn as solid dots; on a dark page they add up to a glow.
     const blending = darkBackground ? THREE.AdditiveBlending : THREE.NormalBlending;
     if (this.material.blending !== blending) { this.material.blending = blending; this.material.needsUpdate = true; }
@@ -315,7 +318,11 @@ export class CellsScene {
     s.uLift.value = b.lift;
     s.uShift.value = b.side ? this.sideShift : 0;
     s.uScale.value = u.uScale.value;
-    u.uOpacity.value = this.cellOpacity * (1 - fused);
+    // With the see-through backdrop the hero forest is behind the canvas, so the page colour and the cells fade in
+    // while the hero tree dissolves, instead of being uncovered by the hero scrolling away.
+    const intro = this.bgAlpha < 1 ? smooth01(0.3, 0.95, p) : 1;
+    if (this.bgAlpha < 1) this.waveMaterial.uniforms.uAlpha.value = this.bgAlpha * smooth01(0.05, 0.9, p);
+    u.uOpacity.value = this.cellOpacity * (1 - fused) * intro;
     u.uTime.value = time;
     u.uSpinA.value = a.spin; u.uSpinB.value = b.spin;
     u.uSwayA.value = a.sway ?? 0; u.uSwayB.value = b.sway ?? 0;

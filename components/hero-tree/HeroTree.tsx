@@ -27,6 +27,8 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
     const el = root.current, cv = canvas.current, im = img.current;
     if (!el || !cv || !im) return;
     const hero = el.parentElement as HTMLElement;
+    // Parallax and scroll values go on the page root, so the fixed forest backdrop can use them too.
+    const page = (hero.closest('.cells') as HTMLElement | null) ?? hero;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
     const mobile = coarse || window.innerWidth < 900;
@@ -41,6 +43,8 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
     const onScroll = () => {
       const r = hero.getBoundingClientRect();
       scene?.setScroll(-r.top / (r.height * 0.55));
+      // 0..1 over the first 70% of a screen: the forest backdrop blurs as you scroll.
+      page.style.setProperty('--bgp', Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7))).toFixed(3));
       setTone();
     };
     const setTone = () => {
@@ -57,7 +61,7 @@ export function HeroTree({ tone: initialTone = 'dark' }: { tone?: Tone }) {
     const step = () => {
       raf = 0;
       cur.x += (want.x - cur.x) * 0.06; cur.y += (want.y - cur.y) * 0.06;
-      hero.style.setProperty('--px', cur.x.toFixed(4)); hero.style.setProperty('--py', cur.y.toFixed(4));
+      page.style.setProperty('--px', cur.x.toFixed(4)); page.style.setProperty('--py', cur.y.toFixed(4));
       scene?.setParallax(cur.x, cur.y);
       if (Math.abs(want.x - cur.x) + Math.abs(want.y - cur.y) > 0.001) raf = requestAnimationFrame(step);
     };

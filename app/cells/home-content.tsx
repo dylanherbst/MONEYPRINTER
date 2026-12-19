@@ -13,7 +13,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
   return (
     <div className={`cells ${fontVars}`} data-tone={tone}>
       {/* Background test: the hero forest, blurred, stays fixed behind the whole page; the cells' page colour is see-through. */}
-      <div className="v2-backdrop" data-tone={tone} aria-hidden="true"><div className="v2-backdrop-img" /></div>
+      <div className="v2-backdrop" data-tone={tone} aria-hidden="true"><div className="v2-backdrop-img" /><div className="v2-backdrop-sharp" /></div>
       <CellsStage tuneByDefault={tuneByDefault} tone={tone} />
 
       <SiteHeader current="/" end={<ToneToggle initial={tone} />} />
