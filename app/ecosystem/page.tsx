@@ -26,7 +26,7 @@ const BUSINESS = ['Services and prices', 'Customers', 'Jobs and bookings', 'Quot
 
 export default function EcosystemPage() {
   return (
-    <InfoShell closing="Eleven AI employees. One team behind your business." current="/ecosystem" forest>
+    <InfoShell closing="Eleven AI employees. One team behind your business." current="/ecosystem">
       <section className="cells-sec cells-intro" data-chapter="" aria-labelledby="eco-h1">
         <p className="cells-label">Ecosystem</p>
         <h1 id="eco-h1">Eleven AI employees. One connected team.</h1>
