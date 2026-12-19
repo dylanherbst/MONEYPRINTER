@@ -8,6 +8,9 @@ export interface CellSettings {
   c1: string;
   /** Second cell colour; each cell gets a random mix of c1 and c2. */
   c2: string;
+  /** Optional lighter colours the cells start in (matching the hero tree's particles), fading to c1/c2 as you scroll. */
+  l1?: string;
+  l2?: string;
   /** Number of cells, in thousands. */
   count: number;
   /** Cell size multiplier. */
@@ -25,8 +28,8 @@ export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd'
 /** V2 home looks that follow the hero's light/dark switch: the page matches the hero and the cells take the
  * colour of the tree's blossoms (blue-violet at night, purple on white in the morning). */
 export const toneLooks: Record<'dark' | 'light', Partial<CellSettings>> = {
-  dark: { bg: '05070e', c1: '7c6cf6', c2: '6aa6ff', wave: '161538' },
-  light: { bg: 'ffffff', c1: '7c3aed', c2: 'b9a2ff', wave: 'f3f0ff', waveAmt: 0.3 },
+  dark: { bg: '05070e', c1: '7c6cf6', c2: '6aa6ff', l1: 'c9bfff', l2: 'd2e4ff', wave: '161538' },
+  light: { bg: 'ffffff', c1: '7c3aed', c2: 'b9a2ff', l1: 'b18cff', l2: 'd9ccff', wave: 'f3f0ff', waveAmt: 0.3 },
 };
 
 export const presets: { name: string; values: Partial<CellSettings> }[] = [
@@ -59,6 +62,8 @@ export function readSettings(search: string, base: CellSettings = defaults): Cel
   return {
     bg: hex('bg'), c1: hex('c1'), c2: hex('c2'), count: num('count'), size: num('size'), speed: num('speed'),
     wave: hex('wave'), waveAmt: num('waveAmt'),
+    // Start colours follow the tone's look; a colour set in the address (tune panel) replaces them.
+    l1: p.has('c1') ? undefined : base.l1, l2: p.has('c2') ? undefined : base.l2,
   };
 }
 

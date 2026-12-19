@@ -47,15 +47,15 @@ const vertex = /* glsl */ `
 `;
 
 const fragment = /* glsl */ `
-  uniform vec3 uC1, uC2;
-  uniform float uOpacity;
+  uniform vec3 uC1, uC2, uL1, uL2;
+  uniform float uOpacity, uLight;
   varying float vTone;
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
     float a = smoothstep(0.5, 0.18, d) * vAlpha * uOpacity;
-    gl_FragColor = vec4(mix(uC1, uC2, vTone), a);
+    gl_FragColor = vec4(mix(mix(uC1, uC2, vTone), mix(uL1, uL2, vTone), uLight), a);
   }
 `;
 
@@ -164,6 +164,7 @@ export class CellsScene {
         uLiftA: { value: 0 }, uLiftB: { value: 0 },
         uSize: { value: 1 }, uDpr: { value: 1 }, uScale: { value: 1 }, uOpacity: { value: 0.9 },
         uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() },
+        uL1: { value: new THREE.Color() }, uL2: { value: new THREE.Color() }, uLight: { value: 0 },
       },
     });
     this.waveMaterial = new THREE.ShaderMaterial({
@@ -220,6 +221,9 @@ export class CellsScene {
     const u = this.material.uniforms;
     u.uC1.value.set(`#${s.c1}`);
     u.uC2.value.set(`#${s.c2}`);
+    // Start colours: the tree's lighter particle colours (or the main colours when a look has none).
+    u.uL1.value.set(`#${s.l1 ?? s.c1}`);
+    u.uL2.value.set(`#${s.l2 ?? s.c2}`);
     u.uSize.value = s.size;
     const w = this.waveMaterial.uniforms;
     w.uBg.value.set(`#${s.bg}`);
@@ -292,6 +296,8 @@ export class CellsScene {
     const u = this.material.uniforms;
     const a = formations[this.seq[seg]]; const b = formations[this.seq[seg + 1]];
     u.uMix.value = p - seg;
+    // Cells leave the tree in its light particle colours and deepen to the main colours as the strand forms.
+    u.uLight.value = 1 - smooth01(0.15, 1.2, p);
     this.waveMaterial.uniforms.uTime.value = time;
     this.waveMaterial.uniforms.uProg.value = p;
 
