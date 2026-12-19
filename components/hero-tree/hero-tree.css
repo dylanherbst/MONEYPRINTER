@@ -141,3 +141,7 @@
 /* The hero no longer draws its own forest; the backdrop does. */
 .cells .v2-hero .v2-scenery { background: transparent; }
 .cells .v2-hero .v2-bg { display: none; }
+
+/* Inner pages (Ecosystem): the same forest, blurred from the start, with the page colour laid over it. */
+.v2-backdrop-dim { position: absolute; inset: 0; background: rgb(5 7 14 / .55); }
+.cells[data-tone='light'] .v2-backdrop-dim { background: rgb(255 255 255 / .55); }

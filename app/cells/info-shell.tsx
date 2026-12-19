@@ -5,16 +5,20 @@ import { CTA, FOOTER_NOTE, SIGNUP } from './content';
 import { SiteHeader } from './site-header';
 import { ToneRoot } from './tone-root';
 import { PageGlow } from './page-glow';
+import '@/components/hero-tree/hero-tree.css';
 import { ToneToggle } from '@/components/hero-tree/ToneToggle';
 import './cells.css';
 
 /** Inner pages in the site's look (How it works, Ecosystem, FAQs, About us, Policies), on the glowing wave background. */
-export function InfoShell({ children, closing, current }: { children: ReactNode; closing?: string; current?: string }) {
+/** forest: show the home page's forest, blurred, behind the page instead of the purple wave (background test). */
+export function InfoShell({ children, closing, current, forest }: { children: ReactNode; closing?: string; current?: string; forest?: boolean }) {
   return (
     <div className={`cells cells-plain ${fontVars}`} data-tone="dark">
       {/* Inner pages: no particle animation (that is the home page's); a glowing purple wave background instead. */}
       <ToneRoot initial="dark" />
-      <PageGlow />
+      {forest ? (
+        <div className="v2-backdrop v2-backdrop-still" aria-hidden="true"><div className="v2-backdrop-img" /><div className="v2-backdrop-dim" /></div>
+      ) : <PageGlow />}
       <SiteHeader solid current={current} end={<ToneToggle initial="dark" />} />
       <main className="cells-info">
         {children}
