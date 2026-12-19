@@ -39,6 +39,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
     return (
       <div key={x.id} id={wide ? undefined : 'pm-card'} role={wide ? undefined : 'tabpanel'} aria-labelledby={wide ? undefined : `pm-tab-${x.id}`}
         className={`pm-card${x.popular ? ' is-popular' : ''}${wide ? (on ? ' is-chosen' : ' is-dim') : ''}`}
+        data-plan={x.id}
         data-slot={wide ? ['mid', 'right', 'left'][(n - i + plans.length) % plans.length] : undefined}
         onTouchStart={wide ? undefined : onTouchStart} onTouchEnd={wide ? undefined : onTouchEnd}>
         {wide && !on && (
@@ -97,7 +98,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
 
         {card(p, i, false)}
 
-        <div className={`pm-bar${p.popular ? ' is-popular' : ''}`}>
+        <div className="pm-bar" data-plan={p.id}>
           <a className="pm-cta" href={p.href}>Start my free week on {p.title}</a>
           <p>No charge today · cancel any time · {p.price}/month + GST after {trialDays} days</p>
         </div>
