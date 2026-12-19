@@ -961,3 +961,13 @@
 @keyframes pm-sheen { 0%, 40% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
 .cells[data-tone='light'] .pm-switch button[data-plan='pro'].is-on { animation-name: pm-shift, pm-breathe-light; }
 @media (prefers-reduced-motion: reduce) { .pm-switch button[data-plan='pro'], .pm-switch button[data-plan='pro']::after { animation: none !important; } }
+/* Desktop: the chosen Growth card keeps its glow (the generic chosen-card shadow was winning). */
+.pm-row .pm-card.is-chosen[data-plan='growth'] {
+  border-color: #c4b5fd;
+  box-shadow: 0 0 0 1px rgb(185 162 255 / .6), 0 0 22px rgb(167 139 250 / .8), 0 0 60px rgb(124 58 237 / .6), 0 24px 80px rgb(124 58 237 / .35);
+}
+.cells[data-tone='light'] .pm-row .pm-card.is-chosen[data-plan='growth'] {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 1px rgb(167 139 250 / .35), 0 0 18px rgb(139 92 246 / .42), 0 0 42px rgb(124 58 237 / .28), 0 20px 50px rgb(124 58 237 / .16);
+}
+.pm-row .pm-card.is-chosen[data-plan='starter'] { box-shadow: 0 20px 50px rgb(10 6 30 / .3); }
