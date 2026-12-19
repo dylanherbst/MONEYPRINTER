@@ -16,8 +16,8 @@ export default function WelcomePage() {
         <p className="cells-label">You&apos;re in</p>
         <h1 id="welcome-h1">Welcome to your ecosystem.</h1>
         <p className="cells-body">
-          Your payment is through and your receipt is on its way to your email. Now create your account with the same
-          email you paid with, and your Agentic AI team is ready. You can cancel any time.
+          Your 7-day free trial has started, and Stripe has emailed you the details. Now create your account with the same
+          email you signed up with, and your Agentic AI team is ready. Nothing is charged until day 8, and you can cancel any time.
         </p>
         {site.appUrl && <p><a className="cells-btn" href={`${site.appUrl}/#signup`}>Create your account<span className="cells-go" aria-hidden="true">→</span></a></p>}
       </section>

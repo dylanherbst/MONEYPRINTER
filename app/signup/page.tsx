@@ -39,7 +39,7 @@ export default function SignupPage() {
           <h2 id={APP_READY && HAS_CHECKOUT ? undefined : 'signup-line'}>{HAS_CHECKOUT ? 'Not sure which plan? Leave your email and we’ll help you choose.'
             : 'Leave your email and we’ll set up your ecosystem with you.'}</h2>
           <EarlyAccessForm />
-          <p className="cells-note">Prices are plus GST, billed monthly, cancel any time. By continuing you agree to our <a href="/policies">Policies</a>.</p>
+          <p className="cells-note">Every plan starts with a 7-day free trial: nothing is charged until day 8. Then billed monthly, plus GST, cancel any time. By continuing you agree to our <a href="/policies">Policies</a>.</p>
         </section>
         <p className="cells-more"><a href="/how-it-works">How it works</a><span aria-hidden="true">·</span><a href="/faq">FAQs</a><span aria-hidden="true">·</span><a href="/about">About us</a><span aria-hidden="true">·</span><a href="/policies">Policies</a></p>
       </main>

@@ -5,9 +5,11 @@ import { site } from '../../lib/aimp/site-config';
 /** The app is live once its address is configured; until then the site offers early access instead of sign-up. */
 export const APP_READY = Boolean(site.appUrl);
 
-export const CTA = 'Create your ecosystem';
+export const CTA = 'Start your 7-day free trial';
+/** Every plan starts with a 7-day free trial (set on the Stripe Payment Links, 19 Dec 2026): card taken at sign-up, first charge on day 8, cancel before then and pay nothing. */
+export const TRIAL_DAYS = 7;
 
-/** Stripe Payment Links, one per plan (monthly, plus GST, no trial; live since 17 Dec 2026). Not secret.
+/** Stripe Payment Links, one per plan (monthly, plus GST, 7-day free trial; live since 17 Dec 2026, trial added 19 Dec 2026). Not secret.
  *  After paying, Stripe sends the buyer to the app's sign-up, where they create their account with the same email. */
 export const PLAN_CHECKOUT: Record<string, string> = {
   starter: 'https://buy.stripe.com/14A00ja1jcQRdhB6oKejK00',
@@ -89,8 +91,8 @@ export const PLAN_FEATURES = [
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
 /** Small print under the plan cards (the trial and cancel points are shown as ticks above it). */
-export const PRICES_NOTE = 'Prices are per month in AUD, plus GST. Cancel any time.';
-export const OFFER_NOTE = 'Prices are per month in AUD, plus GST. Billed monthly, cancel any time.';
+export const PRICES_NOTE = 'Every plan starts with a 7-day free trial. You won’t be charged until day 8, and if you cancel before then you pay nothing. Prices are per month in AUD, plus GST.';
+export const OFFER_NOTE = '7-day free trial, then billed monthly in AUD plus GST. Cancel any time.';
 
 /** Public link to the website and logo brief (its token is listed in lib/client-briefs.ts). */
 const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
@@ -101,7 +103,8 @@ export const FAQS: { q: string; a: string; link?: { href: string; label: string 
   { q: 'Can I move off Xero?', a: 'Yes. Integration & Migration brings your Xero contacts and invoices across. You see a dry run first, nothing imports until you confirm, and you can undo it. If you’d rather keep Xero, the team works alongside it.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },
-  { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD plus GST. You’re billed monthly and can cancel any time.' },
+  { q: 'How much does it cost?', a: 'Starter is A$249/month, Growth is A$299/month and Pro is A$349/month, in AUD plus GST. Every plan starts with a 7-day free trial: you add a card when you sign up, you’re not charged until day 8, and if you cancel before then you pay nothing. After that you’re billed monthly and can cancel any time.' },
+  { q: 'Is there a free trial?', a: 'Yes. Every plan starts with 7 days free. You’ll need a card to start, but nothing is charged until day 8, and you can cancel in two taps before then.' },
   { q: 'Do I need technical skills?', a: 'No. Choose a plan, create your account with the same email, answer two quick questions and your AI team is ready, with a sample of its work.' },
   { q: `Does ${site.name} guarantee results?`, a: `No. Results depend on your business, customers and offer. ${site.name} helps you respond faster, quote and get paid, and shows you where money is slipping.` },
   { q: 'Is my business and customer information safe?', a: 'We take it seriously. You connect tools like Stripe, Google Calendar and Xero through each provider’s own secure sign-in, we ask for the least access needed, and you can disconnect any of them at any time. Access tokens are encrypted, card details are handled by Stripe and never stored by us, and we never ask for passwords or keys in chat. Nothing is sent, booked or charged until you approve it, and one switch pauses your whole AI team. We handle personal information under the Australian Privacy Principles, never sell it, and delete a connected account’s data within a reasonable time after you disconnect it or close your workspace.',
