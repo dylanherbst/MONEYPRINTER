@@ -11,11 +11,11 @@ const day = (offset: number) =>
   new Date(Date.now() + offset * 86400000).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
 
 /**
- * Phone layout for the plans: one plan at a time, Growth picked first. A switcher (tap or swipe) changes plan;
+ * The plans, one at a time, Growth picked first. A switcher (tap or swipe) changes plan;
  * the card leads with what today costs (nothing), shows how many of the agents you get, a short trial timeline
  * with real dates, and a button that stays in reach while you scroll the plans.
  */
-export function PlanPicker({ plans, features, trialDays }: { plans: PickerPlan[]; features: string[]; trialDays: number }) {
+export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }: { plans: PickerPlan[]; features: string[]; trialDays: number; headingTag?: 'h2' | 'h3' }) {
   const start = Math.max(0, plans.findIndex((p) => p.popular));
   const [i, setI] = useState(start);
   const p = plans[i];
@@ -56,7 +56,7 @@ export function PlanPicker({ plans, features, trialDays }: { plans: PickerPlan[]
         className={`pm-card${p.popular ? ' is-popular' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <div className="pm-head">
           <div>
-            <h3 className="pm-name">{p.title}</h3>
+            <H className="pm-name">{p.title}</H>
             <p className="pm-for">{p.audience}</p>
           </div>
           {p.popular && <span className="pm-badge">Most chosen</span>}
