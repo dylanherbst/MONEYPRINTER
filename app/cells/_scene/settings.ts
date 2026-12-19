@@ -21,6 +21,8 @@ export interface CellSettings {
   wave: string;
   /** How strongly the waves show, 0 (off) to 1. */
   waveAmt: number;
+  /** How solid the page colour behind the cells is (0..1). Below 1 the blurred forest backdrop shows through. */
+  bgAlpha?: number;
 }
 
 export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd', count: 14, size: 1, speed: 1, wave: 'ece6ff', waveAmt: 0.8 };
@@ -29,8 +31,8 @@ export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd'
  * colour of the tree's blossoms (blue-violet at night, purple on white in the morning). */
 export const toneLooks: Record<'dark' | 'light', Partial<CellSettings>> = {
   // Cell colours are taken from the hero tree's blossoms (deep violet to light lavender), so the scroll animation matches the tree.
-  dark: { bg: '05070e', c1: '7458ec', c2: 'a99cfc', wave: '161538' },
-  light: { bg: 'ffffff', c1: '6c48e4', c2: '9c88f6', wave: 'f3f0ff', waveAmt: 0.3 },
+  dark: { bg: '05070e', c1: '7458ec', c2: 'a99cfc', wave: '161538', bgAlpha: 0.55 },
+  light: { bg: 'ffffff', c1: '6c48e4', c2: '9c88f6', wave: 'f3f0ff', waveAmt: 0.3, bgAlpha: 0.55 },
 };
 
 export const presets: { name: string; values: Partial<CellSettings> }[] = [
@@ -65,6 +67,7 @@ export function readSettings(search: string, base: CellSettings = defaults): Cel
     wave: hex('wave'), waveAmt: num('waveAmt'),
     // Start colours follow the tone's look; a colour set in the address (tune panel) replaces them.
     l1: p.has('c1') ? undefined : base.l1, l2: p.has('c2') ? undefined : base.l2,
+    bgAlpha: base.bgAlpha,
   };
 }
 

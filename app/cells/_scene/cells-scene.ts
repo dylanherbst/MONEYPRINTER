@@ -66,7 +66,7 @@ const waveVertex = /* glsl */ `
 `;
 const waveFragment = /* glsl */ `
   uniform vec3 uBg, uWave;
-  uniform float uAmt, uTime, uProg;
+  uniform float uAmt, uTime, uProg, uAlpha;
   uniform vec2 uRes;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main() {
@@ -86,7 +86,7 @@ const waveFragment = /* glsl */ `
     w = clamp(w, 0.0, 1.0) * uAmt;
     vec3 col = mix(uBg, uWave, w);
     col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col, uAlpha);
   }
 `;
 
@@ -172,8 +172,9 @@ export class CellsScene {
       fragmentShader: waveFragment,
       depthTest: false,
       depthWrite: false,
+      transparent: true,
       uniforms: {
-        uBg: { value: new THREE.Color() }, uWave: { value: new THREE.Color() },
+        uBg: { value: new THREE.Color() }, uWave: { value: new THREE.Color() }, uAlpha: { value: 1 },
         uAmt: { value: 0 }, uTime: { value: 0 }, uProg: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
       },
     });
@@ -229,6 +230,7 @@ export class CellsScene {
     w.uBg.value.set(`#${s.bg}`);
     w.uWave.value.set(`#${s.wave}`);
     w.uAmt.value = s.waveAmt;
+    w.uAlpha.value = s.bgAlpha ?? 1;
     // On a light page cells are drawn as solid dots; on a dark page they add up to a glow.
     const blending = darkBackground ? THREE.AdditiveBlending : THREE.NormalBlending;
     if (this.material.blending !== blending) { this.material.blending = blending; this.material.needsUpdate = true; }

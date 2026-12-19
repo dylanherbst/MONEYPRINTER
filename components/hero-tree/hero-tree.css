@@ -114,3 +114,19 @@
   background: linear-gradient(180deg, rgb(5 7 14 / 0) 0%, rgb(5 7 14 / .55) 55%, #05070e 100%); }
 .v2-scenery[data-tone='light'] .v2-fade { background: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / .6) 55%, #ffffff 100%); }
 @media (max-width: 899px) { .v2-fade { height: 18%; } }
+
+/* Background test: the forest stays behind the page, blurred, after the hero scrolls away.
+   The hero's own scenery fades out at the bottom into this blurred copy instead of into a solid colour. */
+.v2-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #05070e; }
+.v2-backdrop-img { position: absolute; inset: -8%; background: #05070e url('/v2/forest.webp') center 62% / cover no-repeat;
+  filter: blur(22px) saturate(1.15); transform: scale(1.04); }
+.v2-backdrop[data-tone='light'] { background: #fff; }
+.v2-backdrop[data-tone='light'] .v2-backdrop-img { background-color: #fff; background-image: url('/v2/forest-light.webp'); }
+@media (max-width: 899px) {
+  .v2-backdrop-img { background-image: url('/v2/forest-sm.webp'); background-position: 58% 60%; }
+  .v2-backdrop[data-tone='light'] .v2-backdrop-img { background-image: url('/v2/forest-light-sm.webp'); }
+}
+.cells .v2-hero, .cells .v2-hero[data-tone], .cells .v2-band, .cells .v2-band[data-tone] { background: transparent; }
+.v2-hero .v2-scenery { -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); }
+.v2-hero .v2-fade { display: none; }
+.cells .v2-band::before { display: none; } /* no solid fade: the blurred forest carries on behind */
