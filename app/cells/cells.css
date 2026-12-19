@@ -793,7 +793,9 @@
   .pm-row .pm-card[data-slot='left'] { transform: translateX(-104%) scale(.92); }
   .pm-row .pm-card[data-slot='right'] { transform: translateX(104%) scale(.92); }
   .pm-row .pm-card.is-chosen { z-index: 2; transform: scale(1.04); border: 2px solid #a78bfa; box-shadow: 0 24px 70px rgb(124 58 237 / .35); }
-  .pm-row .pm-card.is-dim { z-index: 1; filter: blur(2.5px) saturate(.8); opacity: .55; border: 2px solid var(--cells-line); box-shadow: none; }
+  .pm-row .pm-card.is-dim { z-index: 1; filter: blur(2.5px) saturate(.8); opacity: .55; }
+  /* Pro keeps its glow and turning border even while it waits at the side, a little clearer than Starter. */
+  .pm-row .pm-card.is-dim[data-plan='pro'] { filter: blur(1.6px); opacity: .8; }
   .pm-row .pm-card.is-dim:hover, .pm-row .pm-card.is-dim:focus-within { filter: blur(1px); opacity: .8; }
   .pm-pick { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: inherit; background: none; cursor: pointer; }
   .pm-pick:focus-visible { outline: 3px solid var(--cells-accent); outline-offset: 4px; }
@@ -878,47 +880,46 @@
 }
 
 /* The chosen plan's border, matched on the phone start-button bar: Starter a plain purple line, Growth a glow, Pro a stronger glow. */
-.pm-card:not(.is-dim)[data-plan], .pm-bar[data-plan] { border: 2px solid #a78bfa; box-shadow: none; }
+.pm-card[data-plan], .pm-bar[data-plan] { border: 2px solid #a78bfa; box-shadow: none; }
 .pm-bar[data-plan='starter'] { box-shadow: 0 14px 40px rgb(10 6 30 / .35); }
-.pm-card:not(.is-dim)[data-plan='growth'], .pm-bar[data-plan='growth'] {
+.pm-card[data-plan='growth'], .pm-bar[data-plan='growth'] {
   border-color: #b9a2ff;
   box-shadow: 0 0 0 1px rgb(167 139 250 / .35), 0 0 14px rgb(167 139 250 / .55), 0 0 38px rgb(124 58 237 / .4), 0 18px 50px rgb(124 58 237 / .25);
 }
-.pm-card:not(.is-dim)[data-plan='pro'], .pm-bar[data-plan='pro'] {
+.pm-card[data-plan='pro'], .pm-bar[data-plan='pro'] {
   border-color: #d4c7ff;
   box-shadow: 0 0 0 1px rgb(196 181 253 / .6), 0 0 18px rgb(167 139 250 / .85), 0 0 50px rgb(139 92 246 / .65), 0 0 100px rgb(124 58 237 / .45);
 }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='growth'], .cells[data-tone='light'] .pm-bar[data-plan='growth'] {
+.cells[data-tone='light'] .pm-card[data-plan='growth'], .cells[data-tone='light'] .pm-bar[data-plan='growth'] {
   border-color: #a78bfa;
   box-shadow: 0 0 0 1px rgb(167 139 250 / .3), 0 0 14px rgb(139 92 246 / .35), 0 0 34px rgb(124 58 237 / .22), 0 16px 40px rgb(124 58 237 / .15);
 }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='pro'], .cells[data-tone='light'] .pm-bar[data-plan='pro'] {
+.cells[data-tone='light'] .pm-card[data-plan='pro'], .cells[data-tone='light'] .pm-bar[data-plan='pro'] {
   border-color: #8b5cf6;
   box-shadow: 0 0 0 1px rgb(139 92 246 / .45), 0 0 18px rgb(139 92 246 / .55), 0 0 46px rgb(124 58 237 / .38), 0 0 90px rgb(124 58 237 / .22);
 }
-.pm-row .pm-card.is-dim { box-shadow: none; }
 
 /* Each plan steps up the look: Starter plain, Growth tinted with a glow, Pro the full treatment —
    a slowly turning gradient border, a richer card, gradient name and a breathing glow. */
 @property --pm-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.pm-card:not(.is-dim)[data-plan='growth'] { background: color-mix(in srgb, var(--cells-bg) 66%, #8b5cf6 14%); }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='growth'] { background: linear-gradient(170deg, #fff, #faf7ff); }
-.pm-card:not(.is-dim)[data-plan='pro'] {
+.pm-card[data-plan='growth'] { background: color-mix(in srgb, var(--cells-bg) 66%, #8b5cf6 14%); }
+.cells[data-tone='light'] .pm-card[data-plan='growth'] { background: linear-gradient(170deg, #fff, #faf7ff); }
+.pm-card[data-plan='pro'] {
   border: 2px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--cells-bg) 58%, #8b5cf6 26%), color-mix(in srgb, var(--cells-bg) 68%, #6366f1 14%)) padding-box,
     conic-gradient(from var(--pm-turn), #a78bfa, #f0abfc, #93c5fd, #c4b5fd, #a78bfa) border-box;
   animation: pm-turn 6s linear infinite, pm-breathe 3.2s ease-in-out infinite;
 }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='pro'] {
+.cells[data-tone='light'] .pm-card[data-plan='pro'] {
   background:
     linear-gradient(165deg, #ffffff, #f3edff 70%, #ece4ff) padding-box,
     conic-gradient(from var(--pm-turn), #7c3aed, #d946ef, #3b82f6, #8b5cf6, #7c3aed) border-box;
 }
-.pm-card:not(.is-dim)[data-plan='pro'] .pm-name {
+.pm-card[data-plan='pro'] .pm-name {
   background: linear-gradient(90deg, #c4b5fd, #f0abfc, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='pro'] .pm-name { background-image: linear-gradient(90deg, #6d28d9, #c026d3, #2563eb); }
+.cells[data-tone='light'] .pm-card[data-plan='pro'] .pm-name { background-image: linear-gradient(90deg, #6d28d9, #c026d3, #2563eb); }
 .pm-badge-full { background: linear-gradient(135deg, #7c3aed, #c026d3 55%, #2563eb); box-shadow: 0 0 16px rgb(192 38 211 / .45); }
 .pm-card[data-plan='pro'] .pm-dots i.on { background: linear-gradient(90deg, #8b5cf6, #d946ef, #60a5fa); }
 .pm-bar[data-plan='pro'] { animation: pm-breathe 3.2s ease-in-out infinite; }
@@ -927,7 +928,7 @@
   0%, 100% { box-shadow: 0 0 0 1px rgb(196 181 253 / .55), 0 0 16px rgb(167 139 250 / .7), 0 0 44px rgb(139 92 246 / .55), 0 0 90px rgb(124 58 237 / .35); }
   50% { box-shadow: 0 0 0 1px rgb(240 171 252 / .7), 0 0 24px rgb(217 70 239 / .75), 0 0 64px rgb(139 92 246 / .7), 0 0 120px rgb(124 58 237 / .5); }
 }
-.cells[data-tone='light'] .pm-card:not(.is-dim)[data-plan='pro'], .cells[data-tone='light'] .pm-bar[data-plan='pro'] { animation-name: pm-turn, pm-breathe-light; }
+.cells[data-tone='light'] .pm-card[data-plan='pro'], .cells[data-tone='light'] .pm-bar[data-plan='pro'] { animation-name: pm-turn, pm-breathe-light; }
 .cells[data-tone='light'] .pm-bar[data-plan='pro'] { animation-name: pm-breathe-light; }
 @keyframes pm-breathe-light {
   0%, 100% { box-shadow: 0 0 0 1px rgb(139 92 246 / .4), 0 0 16px rgb(139 92 246 / .45), 0 0 40px rgb(124 58 237 / .3); }
@@ -936,4 +937,4 @@
 @media (prefers-reduced-motion: reduce) {
   .pm-card[data-plan='pro'], .pm-bar[data-plan='pro'] { animation: none !important; }
 }
-.pm-card[data-plan='pro']:not(.is-dim) .pm-cta, .pm-bar[data-plan='pro'] .pm-cta { background: linear-gradient(135deg, #7c3aed, #c026d3 55%, #6366f1); box-shadow: 0 10px 30px rgb(192 38 211 / .35); }
+.pm-card[data-plan='pro'] .pm-cta, .pm-bar[data-plan='pro'] .pm-cta { background: linear-gradient(135deg, #7c3aed, #c026d3 55%, #6366f1); box-shadow: 0 10px 30px rgb(192 38 211 / .35); }
