@@ -105,7 +105,6 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
 
       <div className="pm-desk">
         <div className="pm-row">{plans.map((x, n) => card(x, n, true))}</div>
-        <p className="pm-desk-note">No charge today · cancel any time · first charge after {trialDays} days, only if you keep it</p>
       </div>
     </div>
   );
