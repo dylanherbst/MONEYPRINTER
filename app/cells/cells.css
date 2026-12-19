@@ -874,6 +874,8 @@
   .cells-plain .cells-info:has(> .plans-page) { padding-top: 88px; }
   .cells-info .plans-page { padding-top: 0; }
   .cells .plans-page h1 { margin-top: 0; }
+  .plans-page > .cells-body { font-size: .95rem; line-height: 1.45; }
+  .cells-info .plans-page { gap: 8px; }
 }
 
 /* The chosen plan's border glows, on the card and on the phone start-button bar. */
