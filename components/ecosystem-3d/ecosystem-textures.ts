@@ -20,6 +20,8 @@ export const ICONS: Record<IconName, string> = {
   tag: 'M3.5 11.5v-8h8l9 9-8 8z M8 8h.01',
   folder: 'M3.5 6h6l2 2h9v11.5h-17z',
   rules: 'M5.5 3.5h13v17h-13z M8.5 8.5h7 M8.5 12.5h7 M8.5 16.5h4.5',
+  code: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 4.5l-3 15',
+  team: 'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20a6 6 0 0 1 12 0 M15.5 4.5a3.2 3.2 0 1 1 0 6.4 M17 14a5.5 5.5 0 0 1 4.5 6',
 }
 
 export interface Palette { ink: string; muted: string; badge: string; badgeInk: string; layerLabel: string }

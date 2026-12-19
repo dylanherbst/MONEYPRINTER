@@ -13,19 +13,19 @@ type Status = 'live' | 'soon';
 type Agent = { id: string; name: string; status: Status; does: string; with: string[]; withNames: string[]; icon: ReactNode };
 
 type Layout = { w: number; h: number; cx: number; cy: number; hubR: number; ringR: number; font: number; pos: Record<string, [number, number, number]> };
-// [x, y, pill width] per agent, for wide screens and for phones. Ten specialists sit around your business (an
-// ellipse, 36° apart, Recruitment and Integration & Migration side by side at the bottom); the Growth Manager (the
-// team lead) is the turning ring around the hub.
-const WIDE: Layout = { w: 900, h: 600, cx: 450, cy: 300, hubR: 104, ringR: 150, font: 16, pos: {
-  sales: [562, 67, 196], jobs: [705, 156, 206], niche: [765, 300, 230], bookkeeper: [705, 444, 200], recruitment: [590, 535, 190],
-  integrations: [330, 535, 280], optimise: [195, 444, 214], social: [135, 300, 170], marketing: [195, 156, 190], receptionist: [338, 67, 214] } };
+// [x, y, pill width] per agent, for wide screens and for phones. Twelve specialists sit around your business (two at
+// the top and bottom, four down each side); the Growth Manager (the team lead) is the turning ring around the hub.
+const WIDE: Layout = { w: 1000, h: 620, cx: 500, cy: 310, hubR: 104, ringR: 150, font: 16, pos: {
+  receptionist: [385, 62, 214], sales: [615, 62, 196], jobs: [792, 150, 206], niche: [868, 262, 230], bookkeeper: [868, 372, 200],
+  people: [792, 480, 214], recruitment: [618, 560, 190], engineer: [372, 560, 248], integrations: [208, 480, 280],
+  optimise: [132, 372, 214], social: [132, 262, 170], marketing: [208, 150, 190] } };
 // Phones: specialists in rows above and below the hub, so every card stays readable at 320px.
-const TALL: Layout = { w: 340, h: 710, cx: 170, cy: 285, hubR: 80, ringR: 100, font: 14, pos: {
+const TALL: Layout = { w: 340, h: 790, cx: 170, cy: 285, hubR: 80, ringR: 100, font: 14, pos: {
   sales: [170, 42, 194], receptionist: [82, 112, 150], jobs: [258, 112, 150],
   marketing: [82, 458, 150], social: [258, 458, 150], optimise: [82, 528, 150], integrations: [258, 528, 150],
-  niche: [82, 598, 150], bookkeeper: [258, 598, 150], recruitment: [170, 668, 194] } };
+  niche: [82, 598, 150], bookkeeper: [258, 598, 150], recruitment: [82, 668, 150], people: [258, 668, 150], engineer: [170, 738, 194] } };
 // Names that need two lines inside the narrower phone cards.
-const TALL_LINES: Record<string, string[]> = { integrations: ['Integration &', 'Migration'] };
+const TALL_LINES: Record<string, string[]> = { integrations: ['Integration &', 'Migration'], people: ['Payroll &', 'People'] };
 // Growth Manager detail (same copy as the ecosystem page).
 const GM = { id: 'growth', name: 'Growth Manager', does: 'The team lead. Sets priorities, sends each piece of work to the right specialist and keeps track of results.' };
 
@@ -40,6 +40,8 @@ const I = { // 24px line icons, drawn around (0,0)
   niche: <path d="M-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0" />,
   bookkeeper: <><rect x="-8" y="-10" width="16" height="20" rx="2" /><path d="M-4-10v20M0-5h5M0 0h5M0 5h3" /></>,
   recruitment: <><path d="M-3-9h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3v-1a2 2 0 0 1 2-2z" /><path d="M-10 0h20" /></>,
+  people: <><path d="M-8-4a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M-11 9a6.5 6.5 0 0 1 13 0" /><path d="M5-7a3 3 0 1 1 0 6M6 3a6 6 0 0 1 5 6" /></>,
+  engineer: <path d="M-5-7l-6 7 6 7M5-7l6 7-6 7M2-10l-4 20" />,
 };
 
 // Copy comes from the shared agent list; ids and pills are this map's own.
@@ -51,7 +53,7 @@ const BY_ID = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
 
 // Agent-to-agent hand-offs, drawn as arcs bowed away from the hub.
 const PEERS: [string, string][] = [
-  ['receptionist', 'sales'], ['sales', 'jobs'], ['jobs', 'niche'], ['niche', 'bookkeeper'], ['bookkeeper', 'recruitment'], ['recruitment', 'integrations'], ['optimise', 'integrations'], ['social', 'marketing'], ['marketing', 'receptionist'],
+  ['receptionist', 'sales'], ['sales', 'jobs'], ['jobs', 'niche'], ['niche', 'bookkeeper'], ['bookkeeper', 'people'], ['people', 'recruitment'], ['recruitment', 'engineer'], ['engineer', 'integrations'], ['optimise', 'integrations'], ['social', 'marketing'], ['marketing', 'receptionist'],
 ];
 function arc(L: Layout, a: string, b: string) {
   const [ax, ay] = L.pos[a];

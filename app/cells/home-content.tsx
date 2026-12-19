@@ -36,7 +36,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
           <div className="cells-points">
             <p className="cells-label" id="cells-points-h">A smarter way to grow your business</p>
             <ul>
-              <li><b>11 AI agents</b><span>Receptionist, Sales, Job Manager, Marketing and more, led by a Growth Manager.</span></li>
+              <li><b>13 AI agents</b><span>Receptionist, Sales, Job Manager, Marketing, Payroll and more, led by a Growth Manager.</span></li>
               <li><b>1 platform</b><span>Your prices, jobs, quotes and approvals in one place.</span></li>
               <li><b>Less admin</b><span>Your AI team drafts the work and you approve it, so you spend more time with customers.</span></li>
             </ul>
@@ -50,7 +50,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
         <section className="cells-pain cells-eco" id="ecosystem" data-chapter="helix" data-logo="" aria-labelledby="cells-h-eco">
           <div className="cells-copy">
             <p className="cells-label">Your AI team</p>
-            <h2 id="cells-h-eco">Eleven AI employees. One connected team.</h2>
+            <h2 id="cells-h-eco">Thirteen AI employees. One connected team.</h2>
           </div>
           <div className="cells-eco3d">
             <EcosystemSection tone={tone} />

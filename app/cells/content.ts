@@ -28,7 +28,7 @@ export const SIGNUP_TARGET = APP_READY
 /** Sign in to the app; empty (hidden) until the app is live. */
 export const SIGN_IN = APP_READY ? `${site.appUrl}/` : '';
 
-/** The eleven-agent team, from the InsertAgentic-Pro app (`launch` branch, 17 Dec 2026; Recruitment added). The app still marks every agent
+/** The thirteen-agent team, from the InsertAgentic-Pro app (`launch` branch, 20 Dec 2026; Software Engineering and Payroll & People added). The app still marks every agent
  *  provisional, so names and roles may change before launch. `with` lists who each agent hands work to. */
 export type Agent = { id: string; title: string; body: string; with: string[] };
 export const AGENTS: Agent[] = [
@@ -41,8 +41,10 @@ export const AGENTS: Agent[] = [
   { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
   { id: 'integrations', title: 'Integration & Migration', body: 'Checks your connections and brings your contacts over from a spreadsheet, or your contacts and invoices from Xero if you’re moving off it. It shows a dry run first, imports only after you confirm, and can undo an import.', with: ['Job Manager', 'Receptionist', 'Optimisation'] },
   { id: 'niche', title: 'Niche Operations', body: 'Handles the work specific to your industry, like attendance, class timetables and members who stop coming, for gyms and similar businesses.', with: ['Job Manager', 'Marketing'] },
-  { id: 'recruitment', title: 'Recruitment', body: 'Writes job ads with the pay checked against the award, puts them on your careers page and Google, ranks applicants against what the job needs and books interviews. You decide who moves on. On Pro.', with: ['Growth Manager', 'Job Manager'] },
-  { id: 'bookkeeper', title: 'Bookkeeper', body: 'Keeps your books up to date: matches bank lines, turns receipts into bills, and prepares payment batches, month-end and BAS figures. You approve every step. It never moves money or lodges anything. On Pro.', with: ['Job Manager', 'Optimisation', 'Integration & Migration'] },
+  { id: 'recruitment', title: 'Recruitment', body: 'Writes job ads with the pay checked against the award, puts them on your careers page and Google, ranks applicants against what the job needs and books interviews. You decide who moves on. On Pro.', with: ['Growth Manager', 'Job Manager', 'Payroll & People'] },
+  { id: 'people', title: 'Payroll & People', body: 'Keeps your team paid right: new-starter checklists, rosters, timesheets and leave, pay checked against the minimum wage and award, and every pay run checked before it goes. Your staff get their own app to clock on and off and ask for leave. Pay runs go through Employment Hero, and you approve and pay. On Pro.', with: ['Recruitment', 'Bookkeeper', 'Job Manager'] },
+  { id: 'engineer', title: 'Software Engineering', body: 'Builds the tools your business needs that the app doesn’t have yet, like a calculator, tracker, form or dashboard, from a request in plain English. You preview it, ask for changes and publish it when you’re happy. On Pro.', with: ['Growth Manager', 'Integration & Migration'] },
+  { id: 'bookkeeper', title: 'Bookkeeper', body: 'Keeps your books up to date: matches bank lines, turns receipts into bills, and prepares payment batches, month-end and BAS figures. You approve every step. It never moves money or lodges anything. On Pro.', with: ['Job Manager', 'Optimisation', 'Integration & Migration', 'Payroll & People'] },
 ];
 
 /** Features around the agents (InsertAgentic-Pro app, Dec 2026), shown on How it works under "Also in the app". */
@@ -53,6 +55,12 @@ export const EXTRAS: { title: string; body: string }[] = [
   { title: 'Marketing tools', body: 'Landing pages and funnels with checkout on your own domain, Facebook and Instagram ads, email sequences and newsletters, a campaign planner and a weekly report.' },
   { title: 'Media Studio', body: 'Your brand kit, high-quality AI pictures with 3–4 options to choose from and change in words, and photos turned into Reels. AI-made posts are labelled.' },
   { title: 'Your view, your way', body: 'Switch between Simple, Advanced and Approvals views. Running on autopilot? Approvals view shows just what needs your OK.' },
+  { title: 'Team & Payroll', body: 'Your team in one place: new starters, rosters, timesheets, leave and pay runs through Employment Hero. Staff get their own app to clock on and off. On Pro.' },
+  { title: 'Hiring', body: 'Job ads with the pay checked against the award, your own careers page, ranked applicants and interview bookings. Hire someone and they move straight into Team & Payroll. On Pro.' },
+  { title: 'Accounts', body: 'Bank matching, bills from receipts, payment batches, month-end and BAS figures, all prepared for you to approve. On Pro.' },
+  { title: 'Custom tools', body: 'Need something the app doesn’t do? Describe it and the Software Engineering agent builds it, like a calculator, tracker or form, for you to preview and publish. On Pro.' },
+  { title: 'Calendars and bookings', body: 'Your availability, bookings and who’s working each day in one calendar, with Google Calendar kept in sync.' },
+  { title: 'Approvals and autopilot', body: 'Choose what needs your OK and what can run on its own. One switch pauses your whole AI team.' },
 ];
 
 /** What the team handles today. */
@@ -78,8 +86,8 @@ export const PLANS: Plan[] = [
     body: 'Answer every enquiry, quote fast, get paid and bring your contacts over.', includes: ['Sales', 'Job Manager', 'Optimisation', 'Integration & Migration'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 7, popular: true, audience: 'For growing businesses',
     body: 'Answer every call and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Marketing', 'Social', 'Receptionist'] },
-  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 11, audience: 'For businesses that want the whole team',
-    body: 'Your full eleven-agent team, books and hiring included.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 13, audience: 'For businesses that want the whole team',
+    body: 'Your full thirteen-agent team, with books, hiring, payroll and custom tools.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Payroll & People', 'Software Engineering', 'Growth Manager leading all thirteen agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
@@ -88,6 +96,7 @@ export const PLAN_FEATURES = [
   'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
   'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
   'Recruitment: job ads, careers page, ranked applicants',
+  'Payroll & People: rosters, timesheets, leave and pay runs', 'Software Engineering: custom tools built for you',
 ];
 /** What each plan costs per day, averaged over a year (e.g. A$299 a month is A$9.83 a day). */
 export const perDay = (amount: number) => `A$${(amount * 12 / 365).toFixed(2)}`;
@@ -100,7 +109,8 @@ const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
 
 export const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
-  { q: 'What does it do today?', a: 'Eleven agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve and Recruitment writes your job ads, puts them on Google and ranks applicants for you to choose from.' },
+  { q: 'What does it do today?', a: 'Thirteen agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social drafts and schedules posts, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve and Recruitment writes your job ads, puts them on Google and ranks applicants for you to choose from, Payroll & People runs rosters, timesheets, leave and pay-run checks, and Software Engineering builds custom tools the app doesn’t have yet.' },
+  { q: 'Can it do my payroll?', a: 'Yes, on Pro. Payroll & People handles new-starter checklists, rosters, timesheets and leave, checks pay against the minimum wage and award, and checks every pay run before it goes. Pay runs go through Employment Hero, which lodges Single Touch Payroll and sends payslips. You approve and pay; the agent never does. Your staff get their own app to clock on and off, see their shifts and ask for leave. We never store tax file numbers or bank details.' },
   { q: 'Can I move off Xero?', a: 'Yes. Integration & Migration brings your Xero contacts and invoices across. You see a dry run first, nothing imports until you confirm, and you can undo it. If you’d rather keep Xero, the team works alongside it.' },
   { q: 'Will it send anything without me?', a: 'No. Every customer message, quote and action is a draft until you approve it, and one switch pauses everything.' },
   { q: 'Will it make up prices or numbers?', a: 'No. Prices come only from your confirmed price list. Anything it can’t measure shows “Not measured yet”.' },

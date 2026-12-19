@@ -3,7 +3,7 @@
 
 export type IconName =
   | 'spark' | 'chat' | 'clipboard' | 'chart' | 'plug' | 'phone' | 'megaphone'
-  | 'mail' | 'calendar' | 'card' | 'grid' | 'person' | 'tag' | 'folder' | 'rules' | 'share' | 'target'
+  | 'mail' | 'calendar' | 'card' | 'grid' | 'person' | 'tag' | 'folder' | 'rules' | 'share' | 'target' | 'code' | 'team'
 
 export type Availability = 'available' | 'soon' | 'none'
 
@@ -49,18 +49,20 @@ export const LAYERS: EcoLayer[] = [
     ],
   },
   {
-    id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Ten specialist agents',
+    id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Twelve specialist agents',
     tiles: [
-      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.8, z: -0.45, w: 0.185, availability: 'available', blurb: 'Answers calls and messages and books appointments.' },
-      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.4, z: -0.45, w: 0.185, availability: 'available', blurb: 'Qualifies leads, drafts quotes and follows up.' },
-      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: 0, z: -0.45, w: 0.185, availability: 'available', blurb: 'Runs each job from quote to paid.' },
-      { id: 'niche', label: 'Niche Operations', icon: 'target', x: 0.4, z: -0.45, w: 0.185, availability: 'available', blurb: 'Attendance, timetables and members who stop coming.' },
-      { id: 'bookkeeper', label: 'Bookkeeper', icon: 'card', x: 0.8, z: -0.45, w: 0.185, availability: 'available', blurb: 'Keeps your books up to date for you to approve. On Pro.' },
-      { id: 'marketing', label: 'Marketing', icon: 'megaphone', x: -0.8, z: 0.55, w: 0.185, availability: 'available', blurb: 'Campaigns you approve, and review requests.' },
-      { id: 'social', label: 'Social', icon: 'share', x: -0.4, z: 0.55, w: 0.185, availability: 'available', blurb: 'Drafts and schedules posts you approve.' },
-      { id: 'optimisation', label: 'Optimisation', icon: 'chart', x: 0, z: 0.55, w: 0.185, availability: 'available', blurb: 'Reads your records and reports what’s slipping.' },
-      { id: 'integrations', label: 'Integration & Migration', icon: 'plug', x: 0.4, z: 0.55, w: 0.185, availability: 'available', blurb: 'Checks connections and imports your contacts.' },
-      { id: 'recruitment', label: 'Recruitment', icon: 'person', x: 0.8, z: 0.55, w: 0.185, availability: 'available', blurb: 'Job ads, your careers page and ranked applicants. On Pro.' },
+      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.835, z: -0.45, w: 0.155, availability: 'available', blurb: 'Answers calls and messages and books appointments.' },
+      { id: 'sales', label: 'Sales', icon: 'chat', x: -0.5, z: -0.45, w: 0.155, availability: 'available', blurb: 'Qualifies leads, drafts quotes and follows up.' },
+      { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: -0.167, z: -0.45, w: 0.155, availability: 'available', blurb: 'Runs each job from quote to paid.' },
+      { id: 'niche', label: 'Niche Operations', icon: 'target', x: 0.167, z: -0.45, w: 0.155, availability: 'available', blurb: 'Attendance, timetables and members who stop coming.' },
+      { id: 'bookkeeper', label: 'Bookkeeper', icon: 'card', x: 0.5, z: -0.45, w: 0.155, availability: 'available', blurb: 'Keeps your books up to date for you to approve. On Pro.' },
+      { id: 'people', label: 'Payroll & People', icon: 'team', x: 0.835, z: -0.45, w: 0.155, availability: 'available', blurb: 'Rosters, timesheets, leave and pay-run checks. On Pro.' },
+      { id: 'marketing', label: 'Marketing', icon: 'megaphone', x: -0.835, z: 0.55, w: 0.155, availability: 'available', blurb: 'Campaigns you approve, and review requests.' },
+      { id: 'social', label: 'Social', icon: 'share', x: -0.5, z: 0.55, w: 0.155, availability: 'available', blurb: 'Drafts and schedules posts you approve.' },
+      { id: 'optimisation', label: 'Optimisation', icon: 'chart', x: -0.167, z: 0.55, w: 0.155, availability: 'available', blurb: 'Reads your records and reports what’s slipping.' },
+      { id: 'integrations', label: 'Integration & Migration', icon: 'plug', x: 0.167, z: 0.55, w: 0.155, availability: 'available', blurb: 'Checks connections and imports your contacts.' },
+      { id: 'recruitment', label: 'Recruitment', icon: 'person', x: 0.5, z: 0.55, w: 0.155, availability: 'available', blurb: 'Job ads, your careers page and ranked applicants. On Pro.' },
+      { id: 'engineer', label: 'Software Engineering', icon: 'code', x: 0.835, z: 0.55, w: 0.155, availability: 'available', blurb: 'Builds custom tools the app doesn’t have yet. On Pro.' },
     ],
   },
   {
@@ -74,7 +76,8 @@ export const LAYERS: EcoLayer[] = [
 /** Illustrative links (agent → tools and information it may use). Traced both ways when a tile is selected. */
 export const LINKS: [string, string][] = [
   ['growth', 'receptionist'], ['growth', 'sales'], ['growth', 'jobmanager'], ['growth', 'niche'],
-  ['growth', 'marketing'], ['growth', 'social'], ['growth', 'optimisation'], ['growth', 'integrations'], ['growth', 'bookkeeper'], ['growth', 'recruitment'],
+  ['growth', 'marketing'], ['growth', 'social'], ['growth', 'optimisation'], ['growth', 'integrations'], ['growth', 'bookkeeper'], ['growth', 'recruitment'], ['growth', 'people'], ['growth', 'engineer'],
+  ['people', 'calendar'], ['people', 'payments'], ['people', 'rules'], ['engineer', 'tools'], ['engineer', 'jobs'],
   ['bookkeeper', 'payments'], ['bookkeeper', 'jobs'], ['bookkeeper', 'rules'],
   ['receptionist', 'messages'], ['receptionist', 'calendar'], ['receptionist', 'customers'],
   ['sales', 'messages'], ['sales', 'customers'], ['sales', 'services'],

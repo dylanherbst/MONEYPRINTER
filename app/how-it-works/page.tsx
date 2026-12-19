@@ -7,7 +7,7 @@ import { AGENTS, EXTRAS, ROUTES, SIGNUP, STEPS, checkoutHref } from '../cells/co
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
-  description: 'Eleven AI agents led by a Growth Manager: answer calls, qualify leads, quote, invoice and find what’s slipping. You approve everything. Plans from A$249/month.',
+  description: 'Thirteen AI agents led by a Growth Manager: answer calls, qualify leads, quote, invoice and find what’s slipping. You approve everything. Plans from A$249/month.',
   alternates: siteUrl() ? { canonical: siteUrl('/how-it-works') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
 
       <section className="cells-sec" data-chapter="" id="what-you-get" aria-labelledby="cells-h-output">
         <p className="cells-label">Meet the team</p>
-        <h2 id="cells-h-output">Eleven agents, one team, working from your real prices and records.</h2>
+        <h2 id="cells-h-output">Thirteen agents, one team, working from your real prices and records.</h2>
         <ul className="cells-cards cells-cards-3">
           {AGENTS.map((a) => (
             <li key={a.id} className="cells-card"><b>{a.title}</b><span>{a.body}</span></li>
