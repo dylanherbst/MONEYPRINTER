@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 
 export type PickerPlan = {
   id: string; title: string; price: string; amount: number; audience: string; body: string;
-  tier: number; popular?: boolean; perDay: string; href: string;
+  tier: number; popular?: boolean; href: string;
 };
 
 /**
@@ -59,7 +59,6 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
           <b>A$0</b>
           <span className="pm-then">then {x.price}/month + GST</span>
         </div>
-        <p className="pm-day">That&rsquo;s {x.perDay} a day after your free week</p>
 
         <div className="pm-meter" aria-label={`${x.tier} of ${features.length} agents included`}>
           <div className="pm-meter-top"><b>{x.tier} of {features.length} agents</b><span>{x.body}</span></div>

@@ -1,4 +1,4 @@
-import { PLANS, PLAN_FEATURES, PRICES_NOTE, TRIAL_DAYS, perDay } from './content';
+import { PLANS, PLAN_FEATURES, PRICES_NOTE, TRIAL_DAYS } from './content';
 import { PlanPicker } from './plan-picker';
 
 /**
@@ -12,7 +12,7 @@ export function PricingCards({ href, headingTag: H = 'h3' }: { href: (planId: st
       {/* One plan at a time, the same card on every screen size (PlanPicker). */}
       <PlanPicker trialDays={TRIAL_DAYS} features={PLAN_FEATURES} headingTag={H}
         plans={PLANS.map((p) => ({ id: p.id, title: p.title, price: p.price, amount: p.amount, audience: p.audience, body: p.body,
-          tier: p.tier, popular: p.popular, perDay: perDay(p.amount), href: href(p.id) }))} />
+          tier: p.tier, popular: p.popular, href: href(p.id) }))} />
       <p className="plans-note">{PRICES_NOTE}</p>
     </div>
   );
