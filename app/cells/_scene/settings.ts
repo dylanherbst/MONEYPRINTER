@@ -28,8 +28,9 @@ export const defaults: CellSettings = { bg: 'ffffff', c1: '6d28d9', c2: 'c4b5fd'
 /** V2 home looks that follow the hero's light/dark switch: the page matches the hero and the cells take the
  * colour of the tree's blossoms (blue-violet at night, purple on white in the morning). */
 export const toneLooks: Record<'dark' | 'light', Partial<CellSettings>> = {
-  dark: { bg: '05070e', c1: '7c6cf6', c2: '6aa6ff', l1: 'c9bfff', l2: 'd2e4ff', wave: '161538' },
-  light: { bg: 'ffffff', c1: '7c3aed', c2: 'b9a2ff', l1: 'b18cff', l2: 'd9ccff', wave: 'f3f0ff', waveAmt: 0.3 },
+  // Cell colours are taken from the hero tree's blossoms (deep violet to light lavender), so the scroll animation matches the tree.
+  dark: { bg: '05070e', c1: '7458ec', c2: 'a99cfc', wave: '161538' },
+  light: { bg: 'ffffff', c1: '6c48e4', c2: '9c88f6', wave: 'f3f0ff', waveAmt: 0.3 },
 };
 
 export const presets: { name: string; values: Partial<CellSettings> }[] = [
