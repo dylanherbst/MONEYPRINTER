@@ -76,10 +76,10 @@ export type Plan = { id: string; title: string; price: string; amount: number; a
 export const PLANS: Plan[] = [
   { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 3, audience: 'For sole traders getting started',
     body: 'Answer every enquiry, quote fast and get paid.', includes: ['Sales', 'Job Manager', 'Optimisation'] },
-  { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 6, popular: true, audience: 'For growing businesses',
-    body: 'Bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social'] },
-  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 11, audience: 'For businesses that live on the phone',
-    body: 'Your full eleven-agent team, phones, books and hiring included.', includes: ['Everything in Growth', 'Receptionist', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
+  { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 7, popular: true, audience: 'For growing businesses',
+    body: 'Answer every call, bring your contacts over and keep your marketing and socials busy.', includes: ['Everything in Starter', 'Integration & Migration', 'Marketing', 'Social', 'Receptionist'] },
+  { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 11, audience: 'For businesses that want the whole team',
+    body: 'Your full eleven-agent team, books and hiring included.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Growth Manager leading all eleven agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
