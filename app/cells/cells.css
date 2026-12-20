@@ -985,3 +985,12 @@
   border-color: rgb(167 139 250 / .5);
   box-shadow: 0 0 0 1px rgb(167 139 250 / .2), 0 0 20px rgb(139 92 246 / .2), 0 0 50px rgb(124 58 237 / .12);
 }
+
+/* Home: Social and Growth Engine band — four points, a heading, and the plain-English small print. */
+.v2-band-social { padding-top: 40px; }
+.v2-band-social h2 { margin: 2px 0 14px; font-family: var(--cells-head); font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--cells-ink); }
+.cells-points-4 b { font-size: 1.35rem; }
+@media (min-width: 900px) {
+  .v2-band-social { padding-top: 64px; }
+  .cells-points-4 ul { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+}

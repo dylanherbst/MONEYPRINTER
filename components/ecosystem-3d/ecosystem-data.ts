@@ -58,7 +58,7 @@ export const LAYERS: EcoLayer[] = [
       { id: 'bookkeeper', label: 'Bookkeeper', icon: 'card', x: 0.5, z: -0.45, w: 0.155, availability: 'available', blurb: 'Keeps your books up to date for you to approve. On Pro.' },
       { id: 'people', label: 'Payroll & People', icon: 'team', x: 0.835, z: -0.45, w: 0.155, availability: 'available', blurb: 'Rosters, timesheets, leave and pay-run checks. On Pro.' },
       { id: 'marketing', label: 'Marketing', icon: 'megaphone', x: -0.835, z: 0.55, w: 0.155, availability: 'available', blurb: 'Campaigns you approve, and review requests.' },
-      { id: 'social', label: 'Social', icon: 'share', x: -0.5, z: 0.55, w: 0.155, availability: 'available', blurb: 'Drafts and schedules posts you approve.' },
+      { id: 'social', label: 'Social', icon: 'share', x: -0.5, z: 0.55, w: 0.155, availability: 'available', blurb: 'Posts to Instagram and Facebook once you approve, and shows what each post brought in.' },
       { id: 'optimisation', label: 'Optimisation', icon: 'chart', x: -0.167, z: 0.55, w: 0.155, availability: 'available', blurb: 'Reads your records and reports what’s slipping.' },
       { id: 'integrations', label: 'Integration & Migration', icon: 'plug', x: 0.167, z: 0.55, w: 0.155, availability: 'available', blurb: 'Checks connections and imports your contacts.' },
       { id: 'recruitment', label: 'Recruitment', icon: 'person', x: 0.5, z: 0.55, w: 0.155, availability: 'available', blurb: 'Job ads, your careers page and ranked applicants. On Pro.' },
