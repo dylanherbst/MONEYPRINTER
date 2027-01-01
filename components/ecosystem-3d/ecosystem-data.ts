@@ -51,7 +51,7 @@ export const LAYERS: EcoLayer[] = [
   {
     id: 'workforce', num: '03', title: 'Agentic Team', subtitle: 'Twelve specialist agents',
     tiles: [
-      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.835, z: -0.45, w: 0.155, availability: 'available', blurb: 'Answers calls and messages and books appointments.' },
+      { id: 'receptionist', label: 'Receptionist', icon: 'phone', x: -0.835, z: -0.45, w: 0.155, availability: 'soon', blurb: 'Answers calls and messages and books appointments.' },
       { id: 'sales', label: 'Sales', icon: 'chat', x: -0.5, z: -0.45, w: 0.155, availability: 'available', blurb: 'Qualifies leads, drafts quotes and follows up.' },
       { id: 'jobmanager', label: 'Job Manager', icon: 'clipboard', x: -0.167, z: -0.45, w: 0.155, availability: 'available', blurb: 'Runs each job from quote to paid.' },
       { id: 'niche', label: 'Niche Operations', icon: 'target', x: 0.167, z: -0.45, w: 0.155, availability: 'available', blurb: 'Attendance, timetables and members who stop coming.' },

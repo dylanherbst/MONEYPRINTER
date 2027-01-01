@@ -68,7 +68,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
         </div>
 
         <ul className="pm-list">
-          {features.slice(0, x.tier).map((f) => <li key={f}>{f.split(':')[0]}</li>)}
+          {features.slice(0, x.tier).map((f) => <li key={f}>{f.split(':')[0]}{f.endsWith('coming soon)') ? ` ${f.slice(f.lastIndexOf('('))}` : ''}</li>)}
         </ul>
         {missing > 0 && !wide && (
           <button type="button" className="pm-up" onClick={() => setI(plans.length - 1)}>

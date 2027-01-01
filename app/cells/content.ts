@@ -33,9 +33,9 @@ export const SIGN_IN = APP_READY ? `${site.appUrl}/` : '';
 export type Agent = { id: string; title: string; body: string; with: string[] };
 export const AGENTS: Agent[] = [
   { id: 'growth', title: 'Growth Manager', body: 'The team lead. Sets priorities, builds your 90-day plan, sends each piece of work to the right specialist and keeps track of results.', with: ['Every agent'] },
-  { id: 'receptionist', title: 'Receptionist', body: 'Answers incoming calls and messages, checks your availability, and books, reschedules and cancels appointments.', with: ['Sales', 'Job Manager', 'Integration & Migration'] },
+  { id: 'receptionist', title: 'Receptionist', body: 'Coming soon. It will answer incoming calls, check your availability, and book, reschedule and cancel appointments. Until then, Sales replies to messages and books from one inbox.', with: ['Sales', 'Job Manager', 'Integration & Migration'] },
   { id: 'sales', title: 'Sales', body: 'Replies to Instagram and Facebook messages, texts and email from one inbox, qualifies leads, drafts quotes and follows up.', with: ['Receptionist', 'Job Manager', 'Marketing', 'Social'] },
-  { id: 'marketing', title: 'Marketing', body: 'Plans campaigns, builds landing pages with checkout, runs Facebook and Instagram ads and email newsletters once you approve, turns your best posts into ad drafts you start yourself, asks for reviews and sends a weekly report that now covers your social posts too.', with: ['Social', 'Sales', 'Niche Operations'] },
+  { id: 'marketing', title: 'Marketing', body: 'Plans campaigns, builds landing pages with checkout, sends email newsletters once you approve, turns your best posts into ad drafts, asks for reviews and sends a weekly report that covers your social posts too. Running Facebook and Instagram ads is coming soon.', with: ['Social', 'Sales', 'Niche Operations'] },
   { id: 'social', title: 'Social', body: 'Creates posts, carousels, Stories and branded Reels with a voiceover, all in your brand, checks each one before it goes out, and posts to Instagram and Facebook once you approve. Its Growth Engine shows what each post brought in, from views to enquiries and sales, and turns what worked into new versions.', with: ['Marketing', 'Sales'] },
   { id: 'jobs', title: 'Job Manager', body: 'Runs each job from start to finish: quotes, invoices, chasing overdue payments and memberships.', with: ['Sales', 'Receptionist', 'Integration & Migration', 'Niche Operations'] },
   { id: 'optimise', title: 'Optimisation', body: 'Reads your reports and records only, and can’t change anything. What it finds goes to the Growth Manager.', with: ['Growth Manager', 'Job Manager', 'Integration & Migration'] },
@@ -53,7 +53,7 @@ export const EXTRAS: { title: string; body: string }[] = [
   { title: 'One inbox', body: 'Instagram and Facebook messages, texts and email in one place, with replies drafted by your Sales agent.' },
   { title: 'Leads that don’t slip', body: 'Ad and organic leads side by side, win-back messages, referral asks with tracked links, follow-ups and automatic STOP opt-outs.' },
   { title: 'Growth Engine', body: 'Real views and engagement for every post, simple tests between versions, what’s worked so far, next steps based on your results, and enquiries, bookings and sales per post. Numbers you don’t have yet say “Not measured yet”.' },
-  { title: 'Marketing tools', body: 'Landing pages and funnels with checkout on your own domain, Facebook and Instagram ads, email sequences and newsletters, a campaign planner and a weekly report that includes your social posts.' },
+  { title: 'Marketing tools', body: 'Landing pages and funnels with checkout on your own domain, email sequences and newsletters, a campaign planner and a weekly report that includes your social posts. Facebook and Instagram ads are coming soon.' },
   { title: 'Media Studio', body: 'Your brand kit, high-quality AI pictures with 3–4 options to choose from and change in words, carousels and Stories, and branded Reels with your logo, colours and an Australian voiceover. AI-made posts are labelled.' },
   { title: 'Check before posting', body: 'Every post is checked before you approve it: length, Instagram’s hashtag limit, a clear next step, and any claim your business details don’t back up.' },
   { title: 'Your view, your way', body: 'Switch between Simple, Advanced and Approvals views. Running on autopilot? Approvals view shows just what needs your OK.' },
@@ -67,14 +67,14 @@ export const EXTRAS: { title: string; body: string }[] = [
 
 /** What the team handles today. */
 export const ROUTES = [
-  { title: 'Answer every enquiry', body: 'The Receptionist answers calls and messages and books the appointment. Sales qualifies the lead and follows up.' },
+  { title: 'Answer every enquiry', body: 'Sales replies to messages from one inbox, qualifies the lead, books the appointment and follows up. Answering phone calls with the Receptionist is coming soon.' },
   { title: 'Quote and get paid', body: 'Job Manager drafts quotes, invoices and payment reminders. Customers accept quotes through a link.' },
   { title: 'Find where you’re losing money', body: 'Optimisation reads your records, spots what’s slipping and tells the Growth Manager, who sends each fix to the right agent.' },
 ];
 
 /** How it works for the owner. */
 export const STEPS = [
-  { title: 'A customer enquires', body: 'The Receptionist answers and books a time. Sales qualifies the lead and follows up.' },
+  { title: 'A customer enquires', body: 'Sales replies, qualifies the lead, books a time and follows up.' },
   { title: 'The job is booked', body: 'Job Manager drafts the quote from your confirmed prices. The customer accepts through a link.' },
   { title: 'The work is done', body: 'Job Manager drafts the invoice and payment reminders. Stripe and Xero stay in sync.' },
   { title: 'In the background', body: 'Optimisation finds what’s slipping. The Growth Manager sets priorities and hands each fix to the right agent.' },
@@ -87,15 +87,15 @@ export const PLANS: Plan[] = [
   { id: 'starter', title: 'Starter', price: 'A$249', amount: 249, tier: 5, audience: 'For sole traders getting started',
     body: 'Answer every enquiry, quote fast, get paid, bring your contacts over and keep your socials going.', includes: ['Sales', 'Job Manager', 'Optimisation', 'Integration & Migration', 'Social'] },
   { id: 'growth', title: 'Growth', price: 'A$299', amount: 299, tier: 7, popular: true, audience: 'For growing businesses',
-    body: 'Answer every call and run your marketing.', includes: ['Everything in Starter', 'Marketing', 'Receptionist'] },
+    body: 'Run your marketing, with the Receptionist coming soon.', includes: ['Everything in Starter', 'Marketing', 'Receptionist (coming soon)'] },
   { id: 'pro', title: 'Pro', price: 'A$349', amount: 349, tier: 13, audience: 'For businesses that want the whole team',
     body: 'Your full thirteen-agent team, with books, hiring, payroll and custom tools.', includes: ['Everything in Growth', 'Niche Operations', 'Bookkeeper', 'Recruitment', 'Payroll & People', 'Software Engineering', 'Growth Manager leading all thirteen agents'] },
 ];
 /** Every plan lists the same features in this order; a plan includes the first `tier` of them. */
 export const PLAN_FEATURES = [
   'Sales: one inbox, qualifies leads, quotes and follows up', 'Job Manager: quotes, invoices, overdue payments', 'Optimisation: finds what’s slipping',
-  'Integration & Migration: spreadsheet and Xero import', 'Social: posts, carousels, Stories and Reels, with results per post', 'Marketing: campaigns, ads, landing pages and email',
-  'Receptionist: answers calls and books', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
+  'Integration & Migration: spreadsheet and Xero import', 'Social: posts, carousels, Stories and Reels, with results per post', 'Marketing: campaigns, landing pages and email (Meta ads coming soon)',
+  'Receptionist: answers calls and books (coming soon)', 'Niche Operations: attendance, timetables, memberships', 'Growth Manager: team lead for every agent',
   'Bookkeeper: bank matching, bills from receipts, month-end and BAS prep',
   'Recruitment: job ads, careers page, ranked applicants',
   'Payroll & People: rosters, timesheets, leave and pay runs', 'Software Engineering: custom tools built for you',
@@ -111,7 +111,7 @@ const FAQ_BRIEF_PATH = '/brief/8PkbMzbGXu_y-wpbATcDjA';
 
 export const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   { q: `Who is ${site.name} for?`, a: 'Australian sole traders and small businesses in beauty, fitness, trades, retail and professional services.' },
-  { q: 'What does it do today?', a: 'Thirteen agents work as one team. The Growth Manager leads it. The Receptionist answers calls and messages and books appointments, Sales qualifies leads and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews, Social creates and checks posts, posts them to Instagram and Facebook once you approve and shows which posts bring in enquiries and sales, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve and Recruitment writes your job ads, puts them on Google and ranks applicants for you to choose from, Payroll & People runs rosters, timesheets, leave and pay-run checks, and Software Engineering builds custom tools the app doesn’t have yet.' },
+  { q: 'What does it do today?', a: 'Thirteen agents work as one team. The Growth Manager leads it. Sales replies to messages, qualifies leads, books and follows up, Job Manager quotes, invoices and chases overdue payments, Marketing runs campaigns and asks for reviews (Facebook and Instagram ads are coming soon), Social creates and checks posts, posts them to Instagram and Facebook once you approve and shows which posts bring in enquiries and sales, Optimisation finds what’s slipping, Integration & Migration checks your connections and imports your contacts, Niche Operations handles industry work like class timetables and attendance, and on Pro the Bookkeeper keeps your books up to date for you to approve and Recruitment writes your job ads, puts them on Google and ranks applicants for you to choose from, Payroll & People runs rosters, timesheets, leave and pay-run checks, and Software Engineering builds custom tools the app doesn’t have yet. The Receptionist, which will answer your phone calls, is coming soon.' },
   { q: 'Which social platforms does it post to?', a: 'Instagram and Facebook: single posts, carousels, Stories and Reels. By default nothing is posted until you approve it.' },
   { q: 'Are AI-made posts labelled?', a: 'Yes. Posts made with AI pictures, video or voiceover are labelled as AI-made using Instagram’s and Facebook’s own labels.' },
   { q: 'Can it do my payroll?', a: 'Yes, on Pro. Payroll & People handles new-starter checklists, rosters, timesheets and leave, checks pay against the minimum wage and award, and checks every pay run before it goes. Pay runs go through Employment Hero, which lodges Single Touch Payroll and sends payslips. You approve and pay; the agent never does. Your staff get their own app to clock on and off, see their shifts and ask for leave. We never store tax file numbers or bank details.' },

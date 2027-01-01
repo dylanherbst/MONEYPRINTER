@@ -7,7 +7,7 @@ import { AGENTS, EXTRAS, ROUTES, SIGNUP, STEPS, checkoutHref } from '../cells/co
 
 export const metadata: Metadata = {
   title: `How it works · ${site.name}`,
-  description: 'Thirteen AI agents led by a Growth Manager: answer calls, qualify leads, quote, invoice and find what’s slipping. You approve everything. Plans from A$249/month.',
+  description: 'Thirteen AI agents led by a Growth Manager: answer messages, qualify leads, quote, invoice and find what’s slipping. You approve everything. Plans from A$249/month.',
   alternates: siteUrl() ? { canonical: siteUrl('/how-it-works') } : undefined,
   robots: indexable ? undefined : { index: false, follow: false },
 };
