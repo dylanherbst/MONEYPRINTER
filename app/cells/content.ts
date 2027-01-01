@@ -16,6 +16,15 @@ export const PLAN_CHECKOUT: Record<string, string> = {
   growth: 'https://buy.stripe.com/14A5kD7Tb2cdcdxcN8ejK01',
   pro: 'https://buy.stripe.com/28E9AT7Tb9EFelF3cyejK02',
 };
+/** New Year offer (owner decision 1 Jan 2027): 50% off the first 3 paid months on every plan, for sign-ups until 31 Jan 2027.
+ *  Stripe: a 50%-off coupon (repeating, 3 months, redeem by 31 Jan) with promotion code NEWYEAR50; the plan buttons prefill it. */
+export const OFFER = { code: 'NEWYEAR50', percent: 50, months: 3, endsAt: '2027-01-31T23:59:59+08:00', endsLabel: '31 January' };
+/** True while new sign-ups can still get the offer. */
+export const offerLive = (now: number = Date.now()) => now < Date.parse(OFFER.endsAt);
+/** A plan's discounted monthly price, e.g. 299 -> "A$149.50". */
+export const offerPrice = (amount: number) => `A$${(amount * (100 - OFFER.percent) / 100).toFixed(2)}`;
+/** Adds the offer's code to a Stripe checkout link, so it's already applied when the page opens. */
+export const withOffer = (href: string) => (href.startsWith('https://buy.stripe.com/') ? `${href}${href.includes('?') ? '&' : '?'}prefilled_promo_code=${OFFER.code}` : href);
 /** Where a plan's button goes: its Stripe checkout, or `fallback` (the sign-up page) until the link is added. */
 export const checkoutHref = (planId: string, fallback: string) => PLAN_CHECKOUT[planId] || fallback;
 export const HAS_CHECKOUT = Object.values(PLAN_CHECKOUT).some(Boolean);

@@ -994,3 +994,15 @@
   .v2-band-social { padding-top: 64px; }
   .cells-points-4 ul { grid-template-columns: repeat(4, 1fr); gap: 22px; }
 }
+
+/* New Year offer: a small announcement line, and the half price on the plan cards. */
+.offer-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 14px 0 0; padding: 7px 14px 7px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, rgb(124 58 237 / .22), rgb(192 38 211 / .18)); border: 1px solid rgb(240 171 252 / .45);
+  box-shadow: 0 0 18px rgb(192 38 211 / .28); font-size: .9rem; color: var(--cells-ink); }
+@media (max-width: 899px) { .offer-note { border-radius: 16px; padding: 8px 12px; font-size: .85rem; } }
+.offer-note b { padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #7c3aed, #c026d3); color: #fff; font-size: .78rem; font-weight: 650; }
+.cells[data-tone='light'] .offer-note { background: linear-gradient(135deg, rgb(124 58 237 / .1), rgb(192 38 211 / .08)); border-color: rgb(192 38 211 / .35); box-shadow: 0 0 14px rgb(192 38 211 / .15); }
+.pm-then s { opacity: .6; }
+.pm-then strong { color: var(--cells-ink); font-weight: 700; }
+.pm-offer { margin: -4px 0 0; font-size: .82rem; font-weight: 600; color: #e9a8f8; }
+.cells[data-tone='light'] .pm-offer { color: #a21caf; }

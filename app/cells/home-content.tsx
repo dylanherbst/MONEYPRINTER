@@ -2,6 +2,7 @@ import { site } from '../../lib/aimp/site-config';
 import { fontVars } from '../plant-lab/fonts';
 import { CellsStage } from './cells-stage';
 import { CTA, SIGNUP } from './content';
+import { OfferNote } from './offer';
 import { EcosystemSection } from '@/components/ecosystem-3d/EcosystemSection';
 import { HeroTree } from '@/components/hero-tree/HeroTree';
 import { SiteHeader } from './site-header';
@@ -30,6 +31,7 @@ export function HomeContent({ tone = 'dark', tuneByDefault }: { tone?: 'dark' | 
               <a className="cells-btn" href={SIGNUP}>{CTA}<span className="cells-go" aria-hidden="true">→</span></a>
               {/* How it works hidden: <a className="cells-link" href="/how-it-works">See how it works</a> */}
             </div>
+            <OfferNote />
           </div>
         </section>
         <section className="v2-band" data-tone={tone} aria-labelledby="cells-points-h">

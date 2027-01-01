@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import { OFFER, offerPrice, withOffer } from './content';
+import { useOfferLive } from './offer';
 
 export type PickerPlan = {
   id: string; title: string; price: string; amount: number; audience: string; body: string;
@@ -18,6 +20,9 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
   const top = plans[plans.length - 1];
   const touch = useRef<number | null>(null);
   const go = (n: number) => setI((n + plans.length) % plans.length);
+  // New Year offer: half price for the first months, with the code already applied at checkout.
+  const offer = useOfferLive();
+  const link = (x: PickerPlan) => (offer ? withOffer(x.href) : x.href);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
@@ -57,7 +62,9 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
         <div className="pm-today">
           <span>Today</span>
           <b>A$0</b>
-          <span className="pm-then">then {x.price}/month + GST</span>
+          {offer ? (
+            <span className="pm-then">then <s>{x.price}</s> <strong>{offerPrice(x.amount)}</strong>/month + GST for {OFFER.months} months</span>
+          ) : <span className="pm-then">then {x.price}/month + GST</span>}
         </div>
 
         <div className="pm-meter" aria-label={`${x.tier} of ${features.length} agents included`}>
@@ -77,7 +84,7 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
         )}
 
         {wide && (on
-          ? <a className="pm-cta" href={x.href}>Start my free week on {x.title}</a>
+          ? <a className="pm-cta" href={link(x)}>Start my free week on {x.title}</a>
           : <span className="pm-cta pm-cta-ghost" aria-hidden="true">Choose {x.title}</span>)}
       </div>
     );
@@ -98,8 +105,8 @@ export function PlanPicker({ plans, features, trialDays, headingTag: H = 'h3' }:
         {card(p, i, false)}
 
         <div className="pm-bar" data-plan={p.id}>
-          <a className="pm-cta" href={p.href}>Start my free week on {p.title}</a>
-          <p>No charge today · cancel any time · {p.price}/month + GST after {trialDays} days</p>
+          <a className="pm-cta" href={link(p)}>Start my free week on {p.title}</a>
+          <p>No charge today · cancel any time · {offer ? `${offerPrice(p.amount)}/month + GST for ${OFFER.months} months` : `${p.price}/month + GST`} after {trialDays} days</p>
         </div>
       </div>
 
