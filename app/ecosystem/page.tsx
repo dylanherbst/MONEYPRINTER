@@ -16,13 +16,13 @@ export const viewport: Viewport = { themeColor: '#05070e' };
 
 const FLOWS = [
   { title: 'Enquiry to booking', body: 'Sales replies to messages, qualifies the lead, books the appointment, drafts the quote and follows up. The Receptionist, for phone calls, is coming soon.' },
-  { title: 'Booking to paid', body: 'Job Manager runs the job from start to finish: quote, invoice and chasing overdue payments. Integration & Migration keeps your connections working.' },
+  { title: 'Booking to paid', body: 'Job Manager runs the job from start to finish: quote, invoice and chasing overdue payments. Setup & Imports keeps your connections working.' },
   { title: 'Getting found', body: 'Social creates and posts your content once you approve. Marketing runs campaigns and landing pages and asks for reviews, with Facebook and Instagram ads coming soon. New enquiries land in one inbox for Sales.' },
   { title: 'Your books', body: 'On Pro, the Bookkeeper matches bank lines, turns receipts into bills and prepares payment batches, month-end and BAS figures. You approve every step.' },
   { title: 'Your team', body: 'On Pro, Recruitment finds the right person and hands them to Payroll & People, which runs rosters, timesheets, leave and pay-run checks. You approve and pay.' },
-  { title: 'Your industry', body: 'Niche Operations handles attendance, class timetables and members who stop coming, for gyms and similar businesses.' },
-  { title: 'Something the app doesn’t do', body: 'On Pro, describe it and the Software Engineering agent builds it as a custom tool for you to preview and publish.' },
-  { title: 'One team lead', body: 'Optimisation reads your records and reports what’s slipping to the Growth Manager, which sets priorities and sends each fix to the right agent.' },
+  { title: 'Your industry', body: 'The Industry Specialist handles attendance, class timetables and members who stop coming, for gyms and similar businesses.' },
+  { title: 'Something the app doesn’t do', body: 'On Pro, describe it and the App Builder agent builds it as a custom tool for you to preview and publish.' },
+  { title: 'One team lead', body: 'Insights reads your records and reports what’s slipping to the Growth Manager, which sets priorities and sends each fix to the right agent.' },
 ];
 const BUSINESS = ['Services and prices', 'Customers', 'Jobs and bookings', 'Quotes and invoices', 'Calendar', 'Payment records'];
 
